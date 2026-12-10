@@ -3,6 +3,7 @@
 import * as pg from "pg-promise-strict";
 import * as MiniTools from "mini-tools";
 import * as Assert from "assert";
+import { testsDelDM } from "./dm-db";
 
 function toRows(rowsInMultilineString:string):(string|null)[][]{
     var rows = rowsInMultilineString.split(/\r?\n/g).filter(x=>!/^\s*$/.test(x)).map(row=>
@@ -29,6 +30,7 @@ var tablas:TablaInfo[] = ([
     {nombre:'forprod'     , nombreNombre:'(select nombreproducto   from productos   where producto   = x.producto  )'},
     {nombre:'prodatr'     , nombreNombre:'(select nombreproducto   from productos   where producto   = x.producto  )'},
     {nombre:'atributos'   ,},
+    {nombre:'especificaciones', whereDelete:`nombreespecificacion like 'TEST %'`},
     {nombre:'formularios' ,},
     {nombre:'informantes' ,},
     {nombre:'rubros'      ,},
@@ -53,16 +55,19 @@ describe("relevamiento", function(){
     before(async function(){
         this.timeout(40000);
         var config = await MiniTools.readConfig([{
+            db:{},
             "db-test":{
                 schema:'cvp',
                 database:'cvp_test_db'
             }
         },'local-config',{
+            db:{},
             "db-test":{
                 database:'cvp_test_db' // sí o sí quiero que sea en esta DB para estar seguro de no pifiarla en el local-config
             }
         }]);
-        client = await pg.connect(config['db-test']);
+        // la conexión sale de la sección db, db-test sólo redefine lo que cambia
+        client = await pg.connect({...config.db, ...config['db-test']});
         await client.executeSentences(`
             BEGIN TRANSACTION;
             SET CONSTRAINTS ALL DEFERRED;
@@ -95,6 +100,15 @@ describe("relevamiento", function(){
                 P01,TEST Producto 1
                 P02,TEST Producto 2
                 P03,TEST Producto 3
+            `)
+        })
+        await client.bulkInsert({
+            table:'especificaciones',
+            columns:['producto','especificacion','nombreespecificacion'],
+            rows:toRows(`
+                P01,1,TEST Especificacion 1
+                P02,1,TEST Especificacion 2
+                P03,1,TEST Especificacion 3
             `)
         })
         await client.bulkInsert({
@@ -195,8 +209,9 @@ describe("relevamiento", function(){
     it("insert P S O", async ()=>{
         var where=`periodo='a1900m01' AND informante=888001`
         await client.query(`UPDATE relvis SET razon=1 WHERE ${where}`).execute();
-        await client.query(`UPDATE relpre SET tipoprecio='P', precio=12.5 WHERE ${where} and producto='P01'`).execute();
-        var normalizado = await client.query(`SELECT precionormalizado FROM relpre WHERE ${where} and producto='P01'`).fetchUniqueValue();
-        Assert.equal(normalizado,12.5);
+        await client.query(`UPDATE relpre SET tipoprecio='P', precio=12.5 WHERE ${where} and producto='P01' and observacion=1`).execute();
+        var normalizado = await client.query(`SELECT precionormalizado FROM relpre WHERE ${where} and producto='P01' and observacion=1`).fetchUniqueValue();
+        Assert.equal(normalizado.value,12.5);
     })
+    testsDelDM(()=>client);
 })

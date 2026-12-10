@@ -1,0 +1,5694 @@
+{
+ "agrupaciones": {
+  "editable": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "admin",
+   "migracion",
+   "programador"
+  ]
+ },
+ "agrupaciones_ccc": {
+  "editable": [
+   "admin",
+   "migracion",
+   "programador"
+  ]
+ },
+ "anulanapre": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "app_agrupaciones": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "app_calculo_grupos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "app_calculo_productos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "app_grupos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "app_grupos_producto": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "app_periodos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "app_productos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "atributos": {
+  "editable": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "admin",
+   "migracion",
+   "programador"
+  ]
+ },
+ "barrios": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo barrio": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombrebarrio": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "blaatr": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "blapre": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calbase_div": {
+  "editable": [
+   "admin",
+   "programador"
+  ],
+  "insert": [
+   "admin",
+   "programador"
+  ],
+  "update": [
+   "admin",
+   "programador"
+  ],
+  "delete": [
+   "admin",
+   "programador"
+  ]
+ },
+ "calbase_obs": {
+  "editable": [
+   "admin",
+   "programador"
+  ],
+  "insert": [
+   "admin",
+   "programador"
+  ],
+  "update": [
+   "admin",
+   "programador"
+  ],
+  "delete": [
+   "admin",
+   "programador"
+  ]
+ },
+ "calbase_prod": {
+  "editable": [
+   "admin",
+   "programador"
+  ],
+  "insert": [
+   "admin",
+   "programador"
+  ],
+  "update": [
+   "admin",
+   "programador"
+  ],
+  "delete": [
+   "admin",
+   "programador"
+  ]
+ },
+ "calculos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo periodo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo calculo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo estimacion": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo abierto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo transmitir_canastas": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo hasta_panel": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo esperiodobase": [
+   "migracion",
+   "programador"
+  ],
+  "campo pb_calculobase": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "calculos_ccc": {
+  "editable": [
+   "ccc_analista",
+   "programador"
+  ],
+  "update": [
+   "ccc_analista",
+   "programador"
+  ],
+  "campo abierto_ccc": [
+   "ccc_analista",
+   "programador"
+  ]
+ },
+ "calculos_def": {
+  "editable": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "admin",
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "admin",
+   "migracion",
+   "programador"
+  ]
+ },
+ "caldiv": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calgru": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calgru_b1112_b21_vw": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calgru_vw": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calgruper": {
+  "editable": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "calhoggru": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calhogsubtotales": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calles": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo calle": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombrecalle": [
+   "migracion",
+   "programador"
+  ],
+  "campo alturadesde": [
+   "migracion",
+   "programador"
+  ],
+  "campo alturahasta": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "calobs": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calprod": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calprodagr": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "calprodresp": {
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo revisado": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "cambiopantar_det": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo id_lote": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo periodo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo panel": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo tarea": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo panel_nuevo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo tarea_nueva": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ]
+ },
+ "cambiopantar_lote": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "cierre_periodos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "conjuntomuestral": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo conjuntomuestral": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo encuestador": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo panel": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo tiponegociomuestra": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "contactos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo contacto": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo tipo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo referente": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo fechaalta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo fechabaja": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ],
+  "campo visibleparaencuestador": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador"
+  ]
+ },
+ "control_anulados_mes_anterior": {
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo revisados": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "control_anulados_recep": {
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "control_comentariosrelpre": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ]
+ },
+ "control_comentariosrelvis": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo codcomentarios": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo comentarios": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ]
+ },
+ "control_diccionario_atributos": {
+  "campo valor": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ]
+ },
+ "control_verificar_precio": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "cuadros": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo descripcion": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo encabezado": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo pie": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo pie1": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "cuadros_funciones_ccc": {
+  "editable": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "cuagru": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "divisiones": {
+  "editable": [
+   "admin",
+   "migracion"
+  ],
+  "insert": [
+   "admin",
+   "migracion"
+  ],
+  "update": [
+   "admin",
+   "migracion"
+  ],
+  "delete": [
+   "admin",
+   "migracion"
+  ],
+  "campo division": [
+   "admin",
+   "migracion"
+  ],
+  "campo nombre_division": [
+   "admin",
+   "migracion"
+  ],
+  "campo incluye_supermercados": [
+   "admin",
+   "migracion"
+  ],
+  "campo incluye_tradicionales": [
+   "admin",
+   "migracion"
+  ],
+  "campo tipoinformante": [
+   "admin",
+   "migracion"
+  ],
+  "campo sindividir": [
+   "admin",
+   "migracion"
+  ],
+  "campo otradivision": [
+   "admin",
+   "migracion"
+  ]
+ },
+ "especificaciones": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo nombreespecificacion": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo envase": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo excluir": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo destacada": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo producto": [
+   "migracion",
+   "programador"
+  ],
+  "campo especificacion": [
+   "migracion",
+   "programador"
+  ],
+  "campo tamannonormal": [
+   "migracion",
+   "programador"
+  ],
+  "campo ponderadoresp": [
+   "migracion",
+   "programador"
+  ],
+  "campo cantidad": [
+   "migracion",
+   "programador"
+  ],
+  "campo unidaddemedida": [
+   "migracion",
+   "programador"
+  ],
+  "campo pesovolumenporunidad": [
+   "migracion",
+   "programador"
+  ],
+  "campo mostrar_cant_um": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "fechas": {
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo visible_planificacion": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo seleccionada_planificacion": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo visible_ingreso": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ]
+ },
+ "forinf": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo formulario": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cantobs": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo generar": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualperiodo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "formularios": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo pie": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo formulario": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombreformulario": [
+   "migracion",
+   "programador"
+  ],
+  "campo soloparatipo": [
+   "migracion",
+   "programador"
+  ],
+  "campo operativo": [
+   "migracion",
+   "programador"
+  ],
+  "campo activo": [
+   "migracion",
+   "programador"
+  ],
+  "campo despacho": [
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualdesdeperiodo": [
+   "migracion",
+   "programador"
+  ],
+  "campo orden": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "forprod": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo orden": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo ordenimpresion": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo formulario": [
+   "migracion",
+   "programador"
+  ],
+  "campo producto": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "grupos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombregrupo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo explicaciongrupo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo agrupacion": [
+   "migracion",
+   "programador"
+  ],
+  "campo grupo": [
+   "migracion",
+   "programador"
+  ],
+  "campo cluster": [
+   "migracion",
+   "programador"
+  ],
+  "campo grupopadre": [
+   "migracion",
+   "programador"
+  ],
+  "campo ponderador": [
+   "migracion",
+   "programador"
+  ],
+  "campo nivel": [
+   "migracion",
+   "programador"
+  ],
+  "campo esproducto": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombrecanasta": [
+   "migracion",
+   "programador"
+  ],
+  "campo agrupacionorigen": [
+   "migracion",
+   "programador"
+  ],
+  "campo detallarcanasta": [
+   "migracion",
+   "programador"
+  ],
+  "campo responsable": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "grupos_resp": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo grupopadre": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "hdrexportarcierretemporal": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo recuperos": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "hogares": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "hogparagr": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "hogper": {
+  "editable": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "informantes": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombreinformante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo tipoinformante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo rubroclanae": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cadena": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo calle": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo provincia": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualperiodo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualpanel": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualtarea": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualconfirmar": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo razonsocial": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombrecalle": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altura": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo piso": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo departamento": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cp": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo distrito": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo fraccion_ant": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo obs_listador": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nr_listador": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo fecha_listado": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo grupo_listado": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo conjuntomuestral": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo rubro": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo ordenhdr": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo muestra": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo contacto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo telcontacto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo web": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo email": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo modi_fec": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo barrio": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo grupo_prioridad": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo circunselectoral": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo comuna": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cuit": [
+   "migracion",
+   "programador"
+  ],
+  "campo naecba": [
+   "migracion",
+   "programador"
+  ],
+  "campo totalpers": [
+   "migracion",
+   "programador"
+  ],
+  "campo radio_ant": [
+   "migracion",
+   "programador"
+  ],
+  "campo manzana_ant": [
+   "migracion",
+   "programador"
+  ],
+  "campo lado": [
+   "migracion",
+   "programador"
+  ],
+  "campo longitud": [
+   "migracion",
+   "programador"
+  ],
+  "campo latitud": [
+   "migracion",
+   "programador"
+  ],
+  "campo cue": [
+   "migracion",
+   "programador"
+  ],
+  "campo idlocal": [
+   "migracion",
+   "programador"
+  ],
+  "campo fraccion": [
+   "migracion",
+   "programador"
+  ],
+  "campo radio": [
+   "migracion",
+   "programador"
+  ],
+  "campo manzana": [
+   "migracion",
+   "programador"
+  ],
+  "campo depto": [
+   "migracion",
+   "programador"
+  ],
+  "campo pc_anio": [
+   "migracion",
+   "programador"
+  ],
+  "campo cluster": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "informantes_altamanual": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo nombreinformante": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo altamanualperiodo": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo altamanualpanel": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo altamanualtarea": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo tipoinformante": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo rubro": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo provincia": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo calle": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo nombrecalle": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altura": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo barrio": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo circunselectoral": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo comuna": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo fraccion": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo radio": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo manzana": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo conjuntomuestral": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo contacto": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo telcontacto": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo web": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo email": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo cluster": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo altamanualconfirmar": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo cadena": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "informantes_grid": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombreinformante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo tipoinformante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo rubroclanae": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cadena": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo calle": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo provincia": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualperiodo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualpanel": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualtarea": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altamanualconfirmar": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo razonsocial": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombrecalle": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo altura": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo piso": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo departamento": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cp": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo distrito": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo fraccion_ant": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo obs_listador": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nr_listador": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo fecha_listado": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo grupo_listado": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo conjuntomuestral": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo rubro": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo ordenhdr": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo muestra": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo contacto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo telcontacto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo web": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo email": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo modi_fec": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo barrio": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo grupo_prioridad": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo circunselectoral": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo comuna": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cuit": [
+   "migracion",
+   "programador"
+  ],
+  "campo naecba": [
+   "migracion",
+   "programador"
+  ],
+  "campo totalpers": [
+   "migracion",
+   "programador"
+  ],
+  "campo radio_ant": [
+   "migracion",
+   "programador"
+  ],
+  "campo manzana_ant": [
+   "migracion",
+   "programador"
+  ],
+  "campo lado": [
+   "migracion",
+   "programador"
+  ],
+  "campo longitud": [
+   "migracion",
+   "programador"
+  ],
+  "campo latitud": [
+   "migracion",
+   "programador"
+  ],
+  "campo cue": [
+   "migracion",
+   "programador"
+  ],
+  "campo idlocal": [
+   "migracion",
+   "programador"
+  ],
+  "campo fraccion": [
+   "migracion",
+   "programador"
+  ],
+  "campo radio": [
+   "migracion",
+   "programador"
+  ],
+  "campo manzana": [
+   "migracion",
+   "programador"
+  ],
+  "campo depto": [
+   "migracion",
+   "programador"
+  ],
+  "campo pc_anio": [
+   "migracion",
+   "programador"
+  ],
+  "campo cluster": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "infreemp": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo direccionalternativa": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo nombreinformantealternativo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo comentariorecep": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo comentarioana": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo reemplazo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "infreempdir": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo direccionalternativa": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo comentariorecep": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo nombreinformantealternativo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo reemplazo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo comentarioana": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "ipcba_usuarios": {
+  "editable": [
+   "programador"
+  ]
+ },
+ "licencias": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo persona": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo fechadesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo fechahasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo motivo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ]
+ },
+ "magnitudes": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo magnitud": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo nombremagnitud": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo unidadprincipalsingular": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo unidadprincipalplural": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ]
+ },
+ "matriz_de_un_producto": {
+  "campo celda1": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo celda2": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo celda3": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo celda4": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo celda5": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo celda6": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "migra_relatr": {
+  "editable": [
+   "migracion"
+  ],
+  "insert": [
+   "migracion"
+  ],
+  "update": [
+   "migracion"
+  ],
+  "delete": [
+   "migracion"
+  ],
+  "campo periodo": [
+   "migracion"
+  ],
+  "campo producto": [
+   "migracion"
+  ],
+  "campo observacion": [
+   "migracion"
+  ],
+  "campo informante": [
+   "migracion"
+  ],
+  "campo atributo": [
+   "migracion"
+  ],
+  "campo valor": [
+   "migracion"
+  ],
+  "campo visita": [
+   "migracion"
+  ],
+  "campo validar_con_valvalatr": [
+   "migracion"
+  ]
+ },
+ "migra_relpre": {
+  "editable": [
+   "migracion"
+  ],
+  "insert": [
+   "migracion"
+  ],
+  "update": [
+   "migracion"
+  ],
+  "delete": [
+   "migracion"
+  ],
+  "campo periodo": [
+   "migracion"
+  ],
+  "campo producto": [
+   "migracion"
+  ],
+  "campo observacion": [
+   "migracion"
+  ],
+  "campo informante": [
+   "migracion"
+  ],
+  "campo formulario": [
+   "migracion"
+  ],
+  "campo precio": [
+   "migracion"
+  ],
+  "campo tipoprecio": [
+   "migracion"
+  ],
+  "campo visita": [
+   "migracion"
+  ],
+  "campo comentariosrelpre": [
+   "migracion"
+  ],
+  "campo cambio": [
+   "migracion"
+  ],
+  "campo precionormalizado": [
+   "migracion"
+  ],
+  "campo especificacion": [
+   "migracion"
+  ],
+  "campo ultima_visita": [
+   "migracion"
+  ],
+  "campo observaciones": [
+   "migracion"
+  ]
+ },
+ "mobile_atributos": {
+  "update": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo panel": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo tarea": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "mobile_hoja_de_ruta": {
+  "editable": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "update": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo panel": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo tarea": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo nombreencuestador": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo encuestador": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo informantecompleto": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo direccion": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "mobile_precios": {
+  "update": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo panel": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo tarea": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo cambio": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "mobile_visita": {
+  "editable": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "update": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo panel": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo tarea": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo razon": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo nombreencuestador": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "campo comentarios": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ]
+ },
+ "monedas": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo moneda": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo nombre_moneda": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo es_nacional": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ]
+ },
+ "muestras": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo muestra": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo descripcion": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo alta_inmediata_hasta_periodo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ]
+ },
+ "novdelobs": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador",
+   "recep_gabinete"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador",
+   "recep_gabinete"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador",
+   "recep_gabinete"
+  ]
+ },
+ "novdelvis": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador",
+   "recep_gabinete"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador",
+   "recep_gabinete"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador",
+   "recep_gabinete"
+  ]
+ },
+ "novobs": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "import": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo periodo": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo calculo": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo producto": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo observacion": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo estado": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo revisar_recep": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo comentarios": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo comentarios_recep": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "novobs_recep": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista"
+  ],
+  "campo comentarios_recep": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista"
+  ]
+ },
+ "novpre": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "import": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo periodo": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo producto": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo informante": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo observacion": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo visita": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo confirma": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo revisar_recep": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo comentarios_recep": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "novpre_recep": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo comentarios_recep": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "novprod": {
+  "editable": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "delete": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo producto": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo promedioext": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo variacion": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo tipoexterno": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "novservdom": {
+  "editable": [
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "programador"
+  ],
+  "import": [
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "pantar": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo panel": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo tarea": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo activa": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo grupozonal": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo panel2009": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo tamannosupervision": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "parametros": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo solo_cluster": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "parhog": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "parhoggru": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "periodos": {
+  "editable": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo periodo": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo ano": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo mes": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo ingresando": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo habilitado": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "periodos_ingreso": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "personal": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo persona": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo labor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombre": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo apellido": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo username": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo activo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo super_labor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "personal_supervisores": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo persona": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo labor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombre": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo apellido": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo username": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo activo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo super_labor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "prerep": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "prodagr": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "prodatr": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo orden": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo rangodesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo rangohasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "campo validaropciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo producto": [
+   "migracion",
+   "programador"
+  ],
+  "campo atributo": [
+   "migracion",
+   "programador"
+  ],
+  "campo valornormal": [
+   "migracion",
+   "programador"
+  ],
+  "campo normalizable": [
+   "migracion",
+   "programador"
+  ],
+  "campo tiponormalizacion": [
+   "migracion",
+   "programador"
+  ],
+  "campo alterable": [
+   "migracion",
+   "programador"
+  ],
+  "campo prioridad": [
+   "migracion",
+   "programador"
+  ],
+  "campo operacion": [
+   "migracion",
+   "programador"
+  ],
+  "campo orden_calculo_especial": [
+   "migracion",
+   "programador"
+  ],
+  "campo tipo_promedio": [
+   "migracion",
+   "programador"
+  ],
+  "campo esprincipal": [
+   "migracion",
+   "programador"
+  ],
+  "campo visible": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "prodatrval_edit": {
+  "insert": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "proddiv": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo umbralpriimp": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo umbraldescarte": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo umbralbajaauto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "campo producto": [
+   "migracion",
+   "programador"
+  ],
+  "campo division": [
+   "migracion",
+   "programador"
+  ],
+  "campo ponderadordiv": [
+   "migracion",
+   "programador"
+  ],
+  "campo incluye_supermercados": [
+   "migracion",
+   "programador"
+  ],
+  "campo incluye_tradicionales": [
+   "migracion",
+   "programador"
+  ],
+  "campo tipoinformante": [
+   "migracion",
+   "programador"
+  ],
+  "campo sindividir": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "proddivestimac": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo umbralpriimp": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo umbraldescarte": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo umbralbajaauto": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "productos": {
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo imputacon": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cantperaltaauto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo cantperbajaauto": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo unidadmedidaabreviada": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo porc_adv_inf": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo porc_adv_sup": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo tipoexterno": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo serepregunta": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo excluir_control_precios_maxmin": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo controlar_precios_sin_normalizar": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo prioritario": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo divisionhibrido": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombreproducto": [
+   "migracion",
+   "programador"
+  ],
+  "campo unidadmedidaporunidcons": [
+   "migracion",
+   "programador"
+  ],
+  "campo esexternohabitual": [
+   "migracion",
+   "programador"
+  ],
+  "campo cantobs": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombreparapublicar": [
+   "migracion",
+   "programador"
+  ],
+  "campo calculo_desvios": [
+   "migracion",
+   "programador"
+  ],
+  "campo cluster": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "provincias": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo provincia": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombreprovincia": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "razones": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo razon": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombrerazon": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo espositivoinformante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo espositivoformulario": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo escierredefinitivoinf": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo escierredefinitivofor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo visibleparaencuestador": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo escierretemporalfor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "razones_encuestador": {
+  "campo razon": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo nombrerazon": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo espositivoinformante": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo espositivoformulario": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo escierredefinitivoinf": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo escierredefinitivofor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo visibleparaencuestador": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo escierretemporalfor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "relatr": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo valor": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ]
+ },
+ "relenc": {
+  "editable": [
+   "admin"
+  ]
+ },
+ "relinf": {
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidadesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidahasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo codobservaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo recuperos": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "relinf_fechassalida": {
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidadesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidahasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo codobservaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones_campo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "relinf_observaciones": {
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo codobservaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo observaciones_campo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo recuperos": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo supervisor": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo observaciones_supervisor": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ]
+ },
+ "relmon": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo valor_pesos": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "relpan": {
+  "editable": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "insert": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo periodo": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo panel": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalida": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechageneracionpanel": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo periodoparapanelrotativo": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo generacionsupervisiones": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidadesde": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidahasta": [
+   "admin",
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "relpantar": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "supervisor"
+  ],
+  "campo encuestador": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo fechasalidadesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo fechasalidahasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo visiblepararelevamiento": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo supervisor": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "supervisor"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "supervisor"
+  ]
+ },
+ "relpantarinf": {
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones_campo": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidadesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo fechasalidahasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo codobservaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo recuperos": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "relpre": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo precio": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo tipoprecio": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo agregarvisita": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista"
+  ]
+ },
+ "relpre_control_atr1_diccionario_atributos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ]
+ },
+ "relpre_control_atr2_diccionario_atributos": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador"
+  ]
+ },
+ "relpre_control_rangos_analisis": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo precio": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo tipoprecio": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo cambio": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo comentariosrelpre": [
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "relpre_control_rangos_recepcion": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo precio": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo tipoprecio": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo cambio": [
+   "analista",
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "programador"
+  ],
+  "campo comentariosrelpre": [
+   "coordinador",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "relpre_control_sinvariacion": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo comentariosrelpre": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo esvisiblecomentarioendm": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "programador"
+  ]
+ },
+ "relsup": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "programador",
+   "supervisor"
+  ]
+ },
+ "relsup_a_elegir": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo disponible": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo motivonodisponible": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ]
+ },
+ "reltar": {
+  "campo encuestador": [
+   "admin",
+   "analista",
+   "ccc_analista",
+   "coordinador",
+   "encuestador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor",
+   "sin_rol"
+  ],
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo supervisor": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo realizada": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo resultado": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo fechasalidadesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo fechasalidahasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo modalidad": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo visiblepararelevamiento": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "campo periodo": [
+   "migracion",
+   "programador"
+  ],
+  "campo panel": [
+   "migracion",
+   "programador"
+  ],
+  "campo tarea": [
+   "migracion",
+   "programador"
+  ],
+  "campo cargado": [
+   "migracion",
+   "programador"
+  ],
+  "campo descargado": [
+   "migracion",
+   "programador"
+  ],
+  "campo vencimiento_sincronizacion": [
+   "migracion",
+   "programador"
+  ],
+  "campo vencimiento_sincronizacion2": [
+   "migracion",
+   "programador"
+  ],
+  "campo id_instalacion": [
+   "programador"
+  ]
+ },
+ "reltar_candidatas": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo supervisor": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo realizada": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo resultado": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista",
+   "supervisor"
+  ]
+ },
+ "reltar_planificacion": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo encuestador": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo fechasalidadesde": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo fechasalidahasta": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ],
+  "campo observaciones": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador"
+  ]
+ },
+ "relvis": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo panel": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo tarea": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo fechasalida": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo fechaingreso": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo encuestador": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo ingresador": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo recepcionista": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo razon": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo codcomentarios": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo comentarios": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo verificado_rec": [
+   "analista",
+   "coordinador",
+   "ingresador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "migracion",
+   "programador",
+   "recep_gabinete",
+   "recepcionista",
+   "supervisor"
+  ],
+  "campo token_relevamiento": [
+   "analista",
+   "coordinador",
+   "jefe_campo",
+   "jefe_recepcion",
+   "programador",
+   "recepcionista"
+  ]
+ },
+ "relvis_pt": {
+  "editable": [
+   "programador"
+  ],
+  "insert": [
+   "programador"
+  ],
+  "update": [
+   "programador"
+  ],
+  "campo panel": [
+   "programador"
+  ],
+  "campo tarea": [
+   "programador"
+  ],
+  "campo otropanel": [
+   "programador"
+  ],
+  "campo otratarea": [
+   "programador"
+  ]
+ },
+ "rubfor": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "campo formulario": [
+   "migracion",
+   "programador"
+  ],
+  "campo rubro": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "rubros": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "campo rubro": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombrerubro": [
+   "migracion",
+   "programador"
+  ],
+  "campo tipoinformante": [
+   "migracion",
+   "programador"
+  ],
+  "campo despacho": [
+   "migracion",
+   "programador"
+  ],
+  "campo grupozonal": [
+   "migracion",
+   "programador"
+  ],
+  "campo telefonico": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "tareas": {
+  "editable": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo tarea": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo encuestador": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo activa": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo periodobaja": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo operativo": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ],
+  "campo recepcionista": [
+   "analista",
+   "coordinador",
+   "migracion",
+   "programador"
+  ]
+ },
+ "tipoinf": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "campo tipoinformante": [
+   "migracion",
+   "programador"
+  ],
+  "campo otrotipoinformante": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombretipoinformante": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "tipopre": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "campo tipoprecio": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombretipoprecio": [
+   "migracion",
+   "programador"
+  ],
+  "campo espositivo": [
+   "migracion",
+   "programador"
+  ],
+  "campo visibleparaencuestador": [
+   "migracion",
+   "programador"
+  ],
+  "campo registrablanqueo": [
+   "migracion",
+   "programador"
+  ],
+  "campo activo": [
+   "migracion",
+   "programador"
+  ],
+  "campo puedecopiar": [
+   "migracion",
+   "programador"
+  ],
+  "campo orden": [
+   "migracion",
+   "programador"
+  ],
+  "campo puedecambiaratributos": [
+   "migracion",
+   "programador"
+  ],
+  "campo inconsistente": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "tipopre_encuestador": {
+  "campo tipoprecio": [
+   "migracion",
+   "programador"
+  ],
+  "campo nombretipoprecio": [
+   "migracion",
+   "programador"
+  ],
+  "campo espositivo": [
+   "migracion",
+   "programador"
+  ],
+  "campo visibleparaencuestador": [
+   "migracion",
+   "programador"
+  ],
+  "campo registrablanqueo": [
+   "migracion",
+   "programador"
+  ],
+  "campo activo": [
+   "migracion",
+   "programador"
+  ],
+  "campo puedecopiar": [
+   "migracion",
+   "programador"
+  ],
+  "campo orden": [
+   "migracion",
+   "programador"
+  ],
+  "campo puedecambiaratributos": [
+   "migracion",
+   "programador"
+  ],
+  "campo inconsistente": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "unidades": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "delete": [
+   "migracion",
+   "programador"
+  ],
+  "campo unidad": [
+   "migracion",
+   "programador"
+  ],
+  "campo magnitud": [
+   "migracion",
+   "programador"
+  ],
+  "campo factor": [
+   "migracion",
+   "programador"
+  ],
+  "campo morfologia": [
+   "migracion",
+   "programador"
+  ],
+  "campo abreviaturaestandar": [
+   "migracion",
+   "programador"
+  ]
+ },
+ "valvalatr": {
+  "editable": [
+   "migracion",
+   "programador"
+  ],
+  "insert": [
+   "migracion",
+   "programador"
+  ],
+  "update": [
+   "migracion",
+   "programador"
+  ],
+  "campo producto": [
+   "migracion",
+   "programador"
+  ],
+  "campo atributo": [
+   "migracion",
+   "programador"
+  ],
+  "campo valor": [
+   "migracion",
+   "programador"
+  ],
+  "campo validar": [
+   "migracion",
+   "programador"
+  ],
+  "campo ponderadoratr": [
+   "migracion",
+   "programador"
+  ]
+ }
+}
