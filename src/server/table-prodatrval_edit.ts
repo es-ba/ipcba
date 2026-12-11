@@ -20,7 +20,7 @@ export const prodatrval_edit = (context:Context):TableDefinition => {
             {name:'orden'                     , typeName:'integer'  },
             {name:'atributo_2'                , typeName:'integer'  },
             {name:'valor_2'                   , typeName:'text'     , postInput:'upperSpanish'},
-            {name:'modi_usu'                  , typeName:'text'     , title:'usuario'    , allow:{update:false}    },
+            {name:'modi_usu'                  , typeName:'text', dataLength:30     , title:'usuario'    , allow:{update:false}    },
             {name:'modi_fec'                  , typeName:'timestamp', title:'fecha'     , allow:{update:false}    },
             {name:'activo'                    , typeName:'boolean'  , defaultValue:true},
         ],

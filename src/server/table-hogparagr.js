@@ -6,10 +6,10 @@ module.exports = function(context){
         name:'hogparagr',
         editable:puedeEditar,
         fields:[
-            {name:'parametro'                    , typeName:'text'    , nullable:false},
-            {name:'hogar'                        , typeName:'text'    , nullable:false},
-            {name:'coefhogpar'                   , typeName:'decimal' , nullable:false},
-            {name:'agrupacion'                   , typeName:'text'    , nullable:false},
+            {name:'parametro'                    , typeName:'text', dataLength:30    , nullable:false},
+            {name:'hogar'                        , typeName:'text', dataLength:9    , nullable:false},
+            {name:'coefhogpar'                   , typeName:'double' , nullable:false},
+            {name:'agrupacion'                   , typeName:'text', dataLength:9    , nullable:false},
         ],
         primaryKey:['parametro','hogar','agrupacion'],
         foreignKeys:[

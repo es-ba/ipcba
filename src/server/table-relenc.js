@@ -7,10 +7,10 @@ module.exports = function(context){
         //title:'Relenc',
         editable:puedeEditar,
         fields:[
-            {name:'periodo'            , typeName:'text'    , nullable:false, inTable:true},
+            {name:'periodo'            , typeName:'text', dataLength:10    , nullable:false, inTable:true},
             {name:'panel'              , typeName:'integer' , nullable:false, inTable:true},
             {name:'tarea'              , typeName:'integer' , nullable:false, inTable:true},
-            {name:'encuestador'        , typeName:'text'    , nullable:false, inTable:true},
+            {name:'encuestador'        , typeName:'text', dataLength:10    , nullable:false, inTable:true},
             {name:'encuestadornombre'  , typeName:'text'    , nullable:false, inTable:false},
             {name:'titular'            , typeName:'text'    , nullable:false, inTable:false},
             {name:'titularnombre'      , typeName:'text'    , nullable:false, inTable:false},

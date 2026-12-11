@@ -1,7 +1,7 @@
 CREATE OR REPLACE VIEW ParaImpresionFormulariosAtributos AS 
   SELECT v.periodo, v.panel, v.tarea, v.informante, v.formulario, f.nombreformulario, v.fechasalida,
         v.razon, v.fechageneracion, v.visita, v.ultimavisita, fo.producto, coalesce(d.nombreparaformulario,d.nombreproducto) nombreproducto, fo.observacion,
-        p.precio, p.tipoprecio, t.atributo, a.nombreatributo, ra.valor, t.orden
+        p.precio, p.tipoprecio, t.atributo, a.nombreatributo, ra.valor, t.orden, i.ordenhdr, f.orden ordenformulario, fo.ordenimpresion ordenproducto
    FROM cvp.relvis v
       JOIN cvp.periodos per ON per.periodo=v.periodo
       JOIN cvp.formularios f ON v.formulario = f.formulario

@@ -13,13 +13,13 @@ module.exports = function(context){
         },
         hiddenColumns:['tipoexterno'],
         fields:[
-            {name:'periodo'                      , typeName:'text'    , nullable:false, allow:{update:false}, inTable: true},
+            {name:'periodo'                      , typeName:'text', dataLength:11    , nullable:false, allow:{update:false}, inTable: true},
             {name:'calculo'                      , typeName:'integer' , nullable:false, default:0, allow:{update:false}, inTable: true},
-            {name:'producto'                     , typeName:'text'    , nullable:false, allow:{update:puedeEditar}, inTable: true},
-            {name:'promedioext'                  , typeName:'decimal'  , allow:{update:puedeEditar}, inTable: true},
+            {name:'producto'                     , typeName:'text', dataLength:8    , nullable:false, allow:{update:puedeEditar}, inTable: true},
+            {name:'promedioext'                  , typeName:'double', dbNullable:false  , allow:{update:puedeEditar}, inTable: true},
             {name:'anterior'                     , typeName:'decimal'  , allow:{update:false}, inTable: false},
-            {name:'variacion'                    , typeName:'decimal'  , default:0, allow:{update:puedeEditar}, inTable: true},
-            {name:'tipoexterno'                  , typeName:'text'     , allow:{update:puedeEditar}, inTable: true},
+            {name:'variacion'                    , typeName:'double'  , default:0, allow:{update:puedeEditar}, inTable: true},
+            {name:'tipoexterno'                  , typeName:'text', dataLength:1     , allow:{update:puedeEditar}, inTable: true},
             {name:'responsable'                  , typeName:'text'     , allow:{update:false}, inTable: false},
         ],
         /*

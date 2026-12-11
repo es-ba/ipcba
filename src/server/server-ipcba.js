@@ -231,6 +231,12 @@ class AppIpcba extends backendPlus.AppBackend{
                 - fun-calgru_ccc_valorizar.sql
                 - fun-calprod_ccc_valorizar.sql
                 - fun-cal_ccc_variacion.sql
+                - seq-conjuntomuestral.sql
+                - fun-proximonumeroinformante.sql
+                - tablas-sin-definicion.sql
+                - columnas-sin-definicion.sql
+                - tipos-columnas.sql
+                - his-tablas.sql
                 - trg-actualizar_periodo_panelrotativo_trg.sql
                 - trg-actualizar_tarea_encuestador_trg.sql
                 - trg-adm_blanqueo_precios_trg.sql
@@ -247,10 +253,10 @@ class AppIpcba extends backendPlus.AppBackend{
                 - trg-controlar_existencia_visita_1_trg.sql
                 - trg-controlar_revision_trg.sql
                 - trg-correr_normalizacion_moneda_trg.sql
-                - trg-desp_actualizar_ultima_visita_trg.sql
+                - trg-desp_actualizar_ultima_viista_trg.sql
                 - trg-generar_direccion_informante_trg.sql
                 - trg-generar_visitas_reemplazo_trg.sql
-                - trg-insertat_atributos_trg.sql
+                - trg-insertar_atributos_trg.sql
                 - trg-modi_trg.sql
                 - trg-novobs_validacion_trg.sql
                 - trg-permitir_actualizar_valor_trg.sql
@@ -263,12 +269,12 @@ class AppIpcba extends backendPlus.AppBackend{
                 - trg-relpre_validacion_trg.sql
                 - trg-relvis_tarea_trg.sql
                 - trg-restaurar_atributos_trg.sql
-                - trg-revisar_cambio_trg.sql
-                - trg-setar_renglon_de_cal_mensajes_trg.sql
+                - trg_revisar_cambio_trg.sql
+                - trg-setear_renglon_de_cal_mensajes_trg.sql
                 - trg-validar_abrir_cerrar_calculo_trg.sql
                 - trg-validar_abrir_cerrar_calculo_ccc_trg.sql
                 - trg-validar_fechas_visita_trg.sql
-                - trg-validar_habilitado_trg.sql
+                - trg_validar_habilitado_trg.sql
                 - trg-validar_imputacon_trg.sql
                 - trg-validar_ingresando_trg.sql
                 - trg-validar_personal_trg.sql
@@ -281,9 +287,11 @@ class AppIpcba extends backendPlus.AppBackend{
                 - trg-verificar_generar_externos.sql
                 - trg-verificar_generar_formulario.sql
                 - trg-verificar_generar_panel.sql
-                - trg-verifiacr_generar_periodo.sql
+                - trg-setear_periodoanterior_trg.sql
+                - trg-setear_periodo_calculo_anterior_trg.sql
+                - trg-verificar_generar_periodo.sql
                 - trg-verificar_ingresando.sql
-                - trg-verificar_insersion_ultima_visita_trg.sql
+                - trg-verificar_insercion_ultima_visita_trg.sql
                 - trg-verificar_lanzamiento_calculo.sql
                 - trg-verificar_lanzamiento_calculo_ccc.sql
                 - trg-verificar_abierto_ccc.sql
@@ -295,6 +303,12 @@ class AppIpcba extends backendPlus.AppBackend{
                 - schema-ccc-enance.sql
                 - ../node_modules/pg-triggers/lib/enance.sql
                 - trg-changes_trg.sql
+                - trg-hisc.sql
+                - trg-modi_tablas.sql
+                - trg-otros.sql
+                - trg-tablas-sin-definicion.sql
+                - trg-deshabilitados.sql
+                - vw-prodatrval.sql
                 - vw-bienvenida.sql
                 - vw-gru_grupos.sql
                 - vw-caldiv_vw.sql
@@ -368,7 +382,7 @@ class AppIpcba extends backendPlus.AppBackend{
                 - vw-paralistadodecontroldeinformantes.sql
                 - vw-precios_maximos_vw.sql
                 - vw-precios_minimos_vw.sql
-                - vw-precios_porcentaje_positivos_y_anulados.sql
+                - vw_precios_porcentaje_positivos_y_anulados.sql
                 - vw-preciosmedios_albs.sql
                 - vw-preciosmedios_albs_var.sql
                 - vw-prod_for_rub.sql
@@ -380,16 +394,103 @@ class AppIpcba extends backendPlus.AppBackend{
                 - vw-variaciones_minimas_vw.sql
                 - vw-gru_grupos_ccc.sql
                 - seq-perfiles_perfil_seq.sql
+                - vw-transf_data.sql
+                - vw-transf_data_orig.sql
+                - vw-valorizacion_canasta.sql
+                - vw-valorizacion_canasta_cuadros.sql
+                - vw-calgru_ccc_empalme.sql
+                - vw-empalme_ccc_b1112_vw.sql
+                - vw-calgru_ccc_b1112_b21_vw.sql
+                - vw-valorizacion_canasta_ccc.sql
+                - vw-valorizacion_canasta_totales_ccc.sql
+                - vw-valorizacion_canasta_totales_var_ccc.sql
+                - vw-calgru_empalme.sql
+                - vw-calgru_b1112_b21_vw.sql
+                - vw-control_sinvariacion2.sql
+                - vw-periodos_a_copiar.sql
+                - vw-relpantarinf_hdr_vw.sql
+                - funciones-sin-validar-cuerpo.sql
+                - fun-actualizacion_precionormalizado.sql
+                - fun-calcular_puntos_tareas.sql
+                - fun-calhog_ccc_valorizar.sql
+                - fun-ccc_cuadro_matriz_hogar.sql
+                - fun-ccc_cuadro_matriz_perfil.sql
+                - fun-ccc_cuadro_up.sql
+                - fun-actualizacion_precionormalizado_ph.sql
+                - fun-periodo_mes_anterior.sql
+                - fun-adaptarestructura.sql
+                - fun-agregar_atributos.sql
+                - fun-analyse_schema.sql
+                - fun-aux_caldiv_corregir_cantincluidos.sql
+                - fun-calcular_grabarcalespinf.sql
+                - fun-calcular_ponderadorimplicito_hacia_atras.sql
+                - fun-calcular_precionormaliz_relatr_trg.sql
+                - fun-calcularotrasagrupaciones_haciaatras.sql
+                - fun-caldiv_cantreales_subir.sql
+                - fun-calculo_32_a2011m08.sql
+                - fun-calculo_borrartodos.sql
+                - fun-completar_indexacion_agrupacionr.sql
+                - fun-completar_indexacion_haciaatras.sql
+                - fun-completar_nueva_valorizacion.sql
+                - fun-completar_ponderadoresz.sql
+                - fun-calprod_contar.sql
+                - fun-cambio_codigo_inf_2009.sql
+                - fun-canastapobrezaunperiodo.sql
+                - fun-cb_borrar_atribagrup.sql
+                - fun-cb_borrar_precios_un_producto.sql
+                - fun-cb_borrar_precios_varios_productos.sql
+                - fun-cb_borrar_un_producto.sql
+                - fun-completar_valorizacion_nuevoshogares_haciaatras.sql
+                - fun-cb_cambiar_codigos.sql
+                - fun-cb_copiarcalculo_perbase.sql
+                - fun-cb_setear_calculos_anteriores.sql
+                - fun-cb_setear_umbrales.sql
+                - fun-completar_bebidas.sql
+                - fun-completar_calculo_canasta_alimentaria_haciaatras.sql
+                - fun-devolver_mes.sql
+                - fun-completar_valorizacion_unhogar.sql
+                - fun-completar_variacion_canasta.sql
+                - fun-concoeficientesnulos.sql
+                - fun-distanciaperiodos.sql
+                - fun-ejecuta_act_precios_normalizados.sql
+                - fun-ejecuta_act_precios_normalizados_ph.sql
+                - fun-hisc_formulariosimportados_trg.sql
+                - fun-elegir_tarea_aleatoria_con_criterio.sql
+                - fun-elegir_tarea_aleatoria_con_probabilidad_puntos.sql
+                - fun-generar_formulario.sql
+                - fun-generar_panel.sql
+                - fun-generar_para_supervisiones.sql
+                - fun-generar_periodo.sql
+                - fun-generarordenparaformulario.sql
+                - fun-hisc_foresp_trg.sql
+                - fun-hisc_novespinf_trg.sql
+                - fun-hisc_novext_trg.sql
+                - fun-hisc_pasoatraves_trg.sql
+                - fun-hisc_personalmigtemp_trg.sql
+                - fun-hisc_prodatrval_trg.sql
+                - fun-hisc_prodtipoinf_trg.sql
+                - fun-hisc_variedades_trg.sql
+                - fun-marcaratributoprincipal.sql
+                - fun-pasoatraves_trg.sql
+                - fun-periodo_diciembre_anterior.sql
+                - fun-periodobase_recalculo.sql
+                - fun-relpre_es_seleccionado.sql
+                - fun-razonesnr.sql
+                - fun-recal_valorgru_f.sql
+                - fun-recupera_labor.sql
+                - fun-relatr_tipico.sql
+                - fun-res_cuadro_ie.sql
+                - fun-revisorfilaspreparar.sql
+                - fun-seleccionar_supervisiones_aleatorias.sql
+                - fun-seleccionar_tareas_simultaneas.sql
+                - fun-tiposdeprecio.sql
+                - fun-tmp_validar_abrir_cerrar_calculo_trg.sql
+                - fun-validar_unidadmedidaabreviada.sql
+                - fun-voypor.sql
           logo:
             path: client/img
         `);
     }
-    /* falta agregar:
-    - vw-transf_data.sql
-    - vw-transf_data_orig.sql
-    - vw-valorizacion_canasta.sql
-    - vw-valorizacion_canasta_cuadros.sql
-    */
     addSchrödingerServices(mainApp, baseUrl){
         var be=this;
         mainApp.get(baseUrl+'/rescate',async function(req,res,_next){

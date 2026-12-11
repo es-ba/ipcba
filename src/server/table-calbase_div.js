@@ -12,9 +12,9 @@ module.exports = function(context){
         },        
         fields:[
             {name:'calculo'                      , typeName:'integer' , nullable:false},
-            {name:'producto'                     , typeName:'text'    , nullable:false},
-            {name:'division'                     , typeName:'text'    , nullable:false},
-            {name:'ultimo_mes_anterior_bajas'    , typeName:'text'                    },
+            {name:'producto'                     , typeName:'text', dataLength:8    , nullable:false},
+            {name:'division'                     , typeName:'text', dataLength:250    , nullable:false},
+            {name:'ultimo_mes_anterior_bajas'    , typeName:'text', dataLength:11                    },
         ],
         primaryKey:['producto','calculo','division'],
         foreignKeys:[

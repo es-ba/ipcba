@@ -3,7 +3,7 @@ CREATE FUNCTION verificar_generar_periodo() RETURNS trigger
     AS $$
 DECLARE
   dummy text;
-  vperiodoanterior text;
+  vperiodoanterior character varying(11);
   vexiste integer; 
 BEGIN
   vperiodoanterior := cvp.moverperiodos(NEW.periodo,-1);

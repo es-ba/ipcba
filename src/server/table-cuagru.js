@@ -6,9 +6,9 @@ module.exports = function(context){
         name:'cuagru',
         editable:puedeEditar,
         fields:[
-            {name:'cuadro'                  , typeName:'text'    , nullable:false},
-            {name:'agrupacion'              , typeName:'text'    , nullable:false},
-            {name:'grupo'                   , typeName:'text'    , nullable:false},
+            {name:'cuadro'                  , typeName:'text', dataLength:10    , nullable:false},
+            {name:'agrupacion'              , typeName:'text', dataLength:9    , nullable:false},
+            {name:'grupo'                   , typeName:'text', dataLength:9    , nullable:false},
             {name:'orden'                   , typeName:'integer'                  },
         ],
         primaryKey:['cuadro','agrupacion','grupo'],

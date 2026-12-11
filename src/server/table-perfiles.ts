@@ -8,7 +8,7 @@ export const perfiles = (): TableDefinition => {
     name: 'perfiles',
     schema: 'ccc',
     fields: [
-      { name: 'perfil', typeName: 'integer', editable: false, sequence: { name: 'perfil_seq', firstValue: 1 } },
+      { name: 'perfil', typeName: 'integer', editable: false, sequence: { name: '', firstValue: 1 } /* sin nombre: columna identity */ },
       { name: 'tipo', typeName: 'text', nullable: false },
       { name: 'genero', typeName: 'text', nullable: false },
       { name: 'edad', typeName: 'text', nullable: false },

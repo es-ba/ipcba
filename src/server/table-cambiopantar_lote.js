@@ -13,7 +13,7 @@ module.exports = function(context){
         },
         fields:[
             {name:'id_lote'       , typeName:'integer'  , sequence:{name: 'secuencia_cambiopantar_lote', firstValue: 1}, nullable:true, editable:false },
-            {name:'fecha_lote'    , typeName:'date'     , specialDefaultValue:'current_date', nullable:true, editable:false},
+            {name:'fecha_lote'    , typeName:'date', defaultDbValue:"CURRENT_DATE", dbNullable:false     , specialDefaultValue:'current_date', nullable:true, editable:false},
             {name:'fechaprocesado', typeName:'timestamp', allow:{update:false}},
             {name:'cantorigen'    , typeName:'integer'  , allow:{update:false}, inTable:false},
             {name:'cantdestino'   , typeName:'integer'  , allow:{update:false}, inTable:false},

@@ -7,9 +7,9 @@ module.exports = function(context){
         //title:'Prodagr',
         editable:puedeEditar,
         fields:[
-            {name:'producto'        , typeName:'text'    , nullable:false},
-            {name:'agrupacion'      , typeName:'text'    , nullable:false},
-            {name:'cantporunidcons' , typeName:'decimal'                  },
+            {name:'producto'        , typeName:'text', dataLength:8    , nullable:false},
+            {name:'agrupacion'      , typeName:'text', dataLength:9    , nullable:false},
+            {name:'cantporunidcons' , typeName:'double'                  },
         ],
         primaryKey:['producto','agrupacion'],
         foreignKeys:[

@@ -10,7 +10,7 @@ module.exports = function(context){
             update:puedeEditar,
         },
         fields:[
-            {name:'periodo'                  , typeName:'text'    , nullable:false, allow:{update:false}, inTable:true},
+            {name:'periodo'                  , typeName:'text', dataLength:11    , nullable:false, allow:{update:false}, inTable:true},
             {name:'informante'               , typeName:'integer' , nullable:false, allow:{update:false}, inTable:true},
             {name:'visita'                   , typeName:'integer'                 , allow:{update:false}, inTable:true},
             {name:'panel'                    , typeName:'integer'                 , allow:{update:false}, inTable:true},

@@ -12,11 +12,11 @@ module.exports = function(context){
             update:puedeEditar,
         },
         fields:[
-            {name:'producto'               , typeName:'text'    , nullable:false                                 , allow:{update:puedeEditar}},
+            {name:'producto'               , typeName:'text', dataLength:8    , nullable:false                                 , allow:{update:puedeEditar}},
             {name:'atributo'               , typeName:'integer' , nullable:false                                 , allow:{update:puedeEditar}},
-            {name:'valor'                  , typeName:'text'    , nullable:false                                 , allow:{update:puedeEditar}},
+            {name:'valor'                  , typeName:'text', dataLength:250    , nullable:false                                 , allow:{update:puedeEditar}},
             {name:'validar'                , typeName:'boolean' , nullable:false, default:true, defaultValue:true, allow:{update:puedeEditar}},
-            {name:'ponderadoratr'          , typeName:'decimal'                                                  , allow:{update:puedeEditar}},
+            {name:'ponderadoratr'          , typeName:'double'                                                  , allow:{update:puedeEditar}},
         ],
         primaryKey:['producto','atributo','valor'],
         foreignKeys:[

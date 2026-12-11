@@ -12,8 +12,8 @@ module.exports = function(context){
         },        
         fields:[
             {name:'calculo'                      , typeName:'integer' , nullable:false},
-            {name:'producto'                     , typeName:'text'    , nullable:false},
-            {name:'mes_inicio'                   , typeName:'text'                    },
+            {name:'producto'                     , typeName:'text', dataLength:8    , nullable:false},
+            {name:'mes_inicio'                   , typeName:'text', dataLength:11                    },
         ],
         primaryKey:['producto','calculo'],
         filterColumns:[

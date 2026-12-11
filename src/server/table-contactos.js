@@ -13,7 +13,7 @@ module.exports = function(context){
         fields:[
             {name:'informante'                , typeName:'integer' , nullable:false, allow:{update:puedeEditar}},
             {name:'contacto'                  , typeName:'text'    , nullable:false, allow:{update:puedeEditar}},
-            {name:'tipo'                      , typeName:'text'    , allow:{update:puedeEditar}, postInput:'upperSpanish'},
+            {name:'tipo'                      , typeName:'text', dataLength:1    , allow:{update:puedeEditar}, postInput:'upperSpanish'},
             {name:'referente'                 , typeName:'text'    , allow:{update:puedeEditar}, postInput:'upperSpanish'},
             {name:'fechaalta'                 , typeName:'date'    , allow:{update:puedeEditar}},
             {name:'fechabaja'                 , typeName:'date'    , allow:{update:puedeEditar}},

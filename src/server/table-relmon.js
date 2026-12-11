@@ -12,9 +12,9 @@ module.exports = function(context){
             update:puedeEditar,
         },	
         fields:[
-            {name:'periodo'                  , typeName:'text'    , nullable:false, allow:{update:false}},
-            {name:'moneda'                   , typeName:'text'    , nullable:false, allow:{update:false}},
-            {name:'valor_pesos'              , typeName:'decimal' , allow:{update:puedeEditar}},
+            {name:'periodo'                  , typeName:'text', dataLength:11    , nullable:false, allow:{update:false}},
+            {name:'moneda'                   , typeName:'text', dataLength:10    , nullable:false, allow:{update:false}},
+            {name:'valor_pesos'              , typeName:'double' , allow:{update:puedeEditar}},
         ],
         primaryKey:['periodo','moneda'],
         foreignKeys:[

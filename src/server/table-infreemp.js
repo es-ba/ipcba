@@ -18,7 +18,7 @@ module.exports = function(context){
             {name:'comentariorecep'            , typeName:'text'                                 , allow:{update:puedeEditar}},
             {name:'comentarioana'              , typeName:'text'                                 , allow:{update:puedeEditar}},
             {name:'reemplazo'                  , typeName:'integer'                              , allow:{update:puedeEditar}},
-            {name:'alta_fec'                   , typeName:'timestamp'                            , allow:{update:false}},
+            {name:'alta_fec'                   , typeName:'timestamp', defaultDbValue:"now()"                            , allow:{update:false}},
         ],
         primaryKey:['informante', 'direccionalternativa'],
         foreignKeys:[

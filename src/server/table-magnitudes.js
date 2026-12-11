@@ -11,10 +11,10 @@ module.exports = function(context){
             update:puedeEditar,
         },
         fields:[
-            {name:'magnitud'                  , typeName:'text'    , nullable:false, allow:{update:puedeEditar}},
-            {name:'nombremagnitud'            , typeName:'text'    , isName:true   , allow:{update:puedeEditar}},
-            {name:'unidadprincipalsingular'   , typeName:'text'                    , allow:{update:puedeEditar}},
-            {name:'unidadprincipalplural'     , typeName:'text'                    , allow:{update:puedeEditar}},
+            {name:'magnitud'                  , typeName:'text', dataLength:12    , nullable:false, allow:{update:puedeEditar}},
+            {name:'nombremagnitud'            , typeName:'text', dataLength:40    , isName:true   , allow:{update:puedeEditar}},
+            {name:'unidadprincipalsingular'   , typeName:'text', dataLength:40                    , allow:{update:puedeEditar}},
+            {name:'unidadprincipalplural'     , typeName:'text', dataLength:40                    , allow:{update:puedeEditar}},
         ],
         primaryKey:['magnitud'],
 

@@ -12,9 +12,9 @@ module.exports = function(context){
             update:puedeEditar,
         },
         fields:[
-            {name:'tipoinformante'         , typeName:'text' , nullable:false, allow:{update:puedeEditar}},
-            {name:'otrotipoinformante'     , typeName:'text' , nullable:false, allow:{update:puedeEditar}},
-            {name:'nombretipoinformante'   , typeName:'text' , isName:true   , allow:{update:puedeEditar}},
+            {name:'tipoinformante'         , typeName:'text', dataLength:1 , nullable:false, allow:{update:puedeEditar}},
+            {name:'otrotipoinformante'     , typeName:'text', dataLength:1 , nullable:false, allow:{update:puedeEditar}},
+            {name:'nombretipoinformante'   , typeName:'text', dataLength:30 , isName:true   , allow:{update:puedeEditar}},
         ],
         primaryKey:['tipoinformante']
     });

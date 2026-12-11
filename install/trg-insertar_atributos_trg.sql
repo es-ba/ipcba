@@ -10,7 +10,7 @@ IF new.visita>1 and NEW.ultima_visita = TRUE THEN
 
     insert into cvp.relatr(periodo, producto, observacion, informante, visita, atributo, valor, validar_con_valvalatr)
      select r.periodo, r.producto, r.observacion, r.informante, new.visita, r.atributo,
-              CASE WHEN a.Es_Vigencia THEN 0::text ELSE r.valor END, r.validar_con_valvalatr 
+              /*CASE WHEN a.Es_Vigencia THEN 0::text ELSE r.valor END,*/ r.valor, r.validar_con_valvalatr 
      from cvp.relatr r
           inner join cvp.atributos a on r.atributo = a.atributo
      where periodo = new.periodo and producto = new.producto and observacion = new.observacion and informante = new.informante and

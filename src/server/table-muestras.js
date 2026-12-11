@@ -13,7 +13,7 @@ module.exports = function(context){
         fields:[
             {name:'muestra'                      , typeName:'integer'    , nullable:false, allow:{update:puedeEditar}},
             {name:'descripcion'                  , typeName:'text'                       , allow:{update:puedeEditar}},
-            {name:'alta_inmediata_hasta_periodo' , typeName:'text'                       , allow:{update:puedeEditar}},
+            {name:'alta_inmediata_hasta_periodo' , typeName:'text', dataLength:11                       , allow:{update:puedeEditar}},
         ],
         primaryKey:['muestra'],
         foreignKeys:[

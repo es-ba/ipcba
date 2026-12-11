@@ -12,7 +12,7 @@ module.exports = function(context){
         },
         fields:[
             {name:'razon'                  , typeName:'integer' , nullable:false, allow:{update:puedeEditar}},
-            {name:'nombrerazon'            , typeName:'text'    , nullable:false, allow:{update:puedeEditar}, isName:true},
+            {name:'nombrerazon'            , typeName:'text', dataLength:250    , nullable:false, allow:{update:puedeEditar}, isName:true},
             {name:'espositivoinformante'   , typeName:'text'    , nullable:false, allow:{update:puedeEditar}},
             {name:'espositivoformulario'   , typeName:'text'    , nullable:false, allow:{update:puedeEditar}},
             {name:'escierredefinitivoinf'  , typeName:'text'    , nullable:false, allow:{update:puedeEditar}},

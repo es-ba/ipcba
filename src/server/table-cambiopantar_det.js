@@ -12,7 +12,7 @@ module.exports = function(context){
         },
         fields:[
             {name:'id_lote'         , typeName:'integer'  , nullable:false, allow:{update:puedeEditar}},
-            {name:'periodo'         , typeName:'text'     , nullable:false, allow:{update:puedeEditar}},
+            {name:'periodo'         , typeName:'text', dataLength:11     , nullable:false, allow:{update:puedeEditar}},
             {name:'informante'      , typeName:'integer'  , nullable:false, allow:{update:puedeEditar}},
             {name:'panel'           , typeName:'integer'  , nullable:false, allow:{update:puedeEditar}},
             {name:'tarea'           , typeName:'integer'  , nullable:false, allow:{update:puedeEditar}},

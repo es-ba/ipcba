@@ -13,7 +13,7 @@ module.exports = function(context){
         },        
         fields:[
             {name:'formulario'                  , typeName:'integer' , nullable:false, allow:{update:puedeEditarMigracion}},
-            {name:'producto'                    , typeName:'text'    , nullable:false, allow:{update:puedeEditarMigracion}},
+            {name:'producto'                    , typeName:'text', dataLength:8    , nullable:false, allow:{update:puedeEditarMigracion}},
             {name:'orden'                       , typeName:'integer'                 , allow:{update:puedeEditar||puedeEditarMigracion}},
             {name:'ordenimpresion'              , typeName:'integer'                 , allow:{update:puedeEditar||puedeEditarMigracion}},
         ],

@@ -8,7 +8,7 @@ export function cuadros_funciones_ccc():TableDefinition{
         name: 'cuadros_funciones_ccc',
         schema:'ccc',
         fields: [
-            {name:'funcion'            , typeName:'text'    , nullable:false},
+            {name:'funcion'            , typeName:'text', dataLength:30    , nullable:false},
             {name:'usa_parametro1'     , typeName:'boolean'                 },
             {name:'usa_periodo'        , typeName:'boolean'                 },
             {name:'usa_nivel'          , typeName:'boolean'                 },

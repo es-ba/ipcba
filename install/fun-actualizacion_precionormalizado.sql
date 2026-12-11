@@ -11,7 +11,6 @@ CREATE OR REPLACE FUNCTION cvp.actualizacion_precionormalizado(
     VOLATILE 
     
 AS $BODY$
-
 DECLARE
 vprecios RECORD;
 vprecioatr RECORD;
@@ -45,7 +44,7 @@ BEGIN
      LOOP
      --  raise notice 'Segundo cursor Inf % Vis % Producto % Obs % precio % valoratr % valornormal % ', vprecios.informante, vprecios.visita, vprecios.producto, vprecios.observacion, vprecios.precio, vprecioatr.valor, vprecioatr.valornormal;
        IF  vprecioatr.valor is not null THEN
-         IF (vprecioatr.prioridad=1 OR vprecioatr.prioridad is null) THEN
+         IF vprecioatr.prioridad=1 THEN
            vpnormalizado=vprecios.precio/vprecioatr.valor::double precision*vprecioatr.ValorNormal;
          ELSE 
            vpnormalizado=vpnormalizado/vprecioatr.valor::double precision*vprecioatr.ValorNormal;
@@ -65,7 +64,6 @@ BEGIN
  END LOOP;    
 RETURN cantnormalizados;
 END;
-
 $BODY$;
 
 ALTER FUNCTION cvp.actualizacion_precionormalizado(text)

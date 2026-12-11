@@ -11,11 +11,11 @@ module.exports = function(context){
             update:false,
         },
         fields:[
-            {name:'periodo'                , typeName:'text'    , nullable:false},
+            {name:'periodo'                , typeName:'text', dataLength:10    , nullable:false},
             {name:'panel'                  , typeName:'integer' , nullable:false},
-            {name:'supervisor'             , typeName:'text'    , nullable:false},
+            {name:'supervisor'             , typeName:'text', dataLength:10    , nullable:false},
             {name:'disponible'             , typeName:'text'                    },
-            {name:'motivonodisponible'     , typeName:'text'                    },
+            {name:'motivonodisponible'     , typeName:'text', dataLength:200                    },
         ],
         primaryKey:['periodo','panel','supervisor'],
         foreignKeys:[

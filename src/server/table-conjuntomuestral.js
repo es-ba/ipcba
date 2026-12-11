@@ -13,7 +13,7 @@ module.exports = function(context){
         },
         fields:[
             {name:'conjuntomuestral'            , typeName:'integer', nullable:false, allow:{update:puedeEditar}},
-            {name:'encuestador'                 , typeName:'text'   , allow:{update:puedeEditar}},
+            {name:'encuestador'                 , typeName:'text', dataLength:10   , allow:{update:puedeEditar}},
             {name:'panel'                       , typeName:'integer', allow:{update:puedeEditar}},
             {name:'tiponegociomuestra'          , typeName:'integer', allow:{update:puedeEditar}},
             {name:'paneles'                     , typeName:'text', allow:{update:false}, inTable:false},

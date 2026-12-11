@@ -15,7 +15,7 @@ module.exports = function(context){
             {name:'panel'                  , typeName:'integer' , nullable:false, allow:{update:puedeEditar}},
             {name:'tarea'                  , typeName:'integer' , nullable:false, allow:{update:puedeEditar}},
             {name:'activa'                 , typeName:'text'                    , allow:{update:puedeEditar}, postInput:'upperSpanish'},
-            {name:'grupozonal'             , typeName:'text'                    , allow:{update:puedeEditar}},
+            {name:'grupozonal'             , typeName:'text', dataLength:1                    , allow:{update:puedeEditar}},
             {name:'panel2009'              , typeName:'integer'                 , allow:{update:puedeEditar}},
             {name:'tamannosupervision'     , typeName:'integer'                 , allow:{update:puedeEditar}},
         ],

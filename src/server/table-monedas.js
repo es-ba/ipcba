@@ -11,8 +11,8 @@ module.exports = function(context){
             update:puedeEditar,
         },
         fields:[
-            {name:'moneda'                   , typeName:'text'    , nullable:false, allow:{update:puedeEditar}},
-            {name:'nombre_moneda'            , typeName:'text'    , isName:true   , allow:{update:puedeEditar}},
+            {name:'moneda'                   , typeName:'text', dataLength:10    , nullable:false, allow:{update:puedeEditar}},
+            {name:'nombre_moneda'            , typeName:'text', dataLength:100    , isName:true   , allow:{update:puedeEditar}},
             {name:'es_nacional'              , typeName:'boolean'                 , allow:{update:puedeEditar}},
         ],
         primaryKey:['moneda'],

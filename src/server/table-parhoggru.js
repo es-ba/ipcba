@@ -7,9 +7,9 @@ module.exports = function(context){
         //title:'Parhoggru',
         editable:puedeEditar,
         fields:[
-            {name:'parametro'         , typeName:'text'    , nullable:false},
-            {name:'agrupacion'        , typeName:'text'    , nullable:false},
-            {name:'grupo'             , typeName:'text'    , nullable:false},
+            {name:'parametro'         , typeName:'text', dataLength:30    , nullable:false},
+            {name:'agrupacion'        , typeName:'text', dataLength:9    , nullable:false},
+            {name:'grupo'             , typeName:'text', dataLength:9    , nullable:false},
         ],
         primaryKey:['parametro','agrupacion','grupo'],
         foreignKeys:[

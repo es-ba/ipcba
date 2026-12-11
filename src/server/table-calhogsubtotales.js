@@ -6,12 +6,12 @@ module.exports = function(context){
         name:'calhogsubtotales',
         editable:puedeEditar,
         fields:[
-            {name:'periodo'              , typeName:'text'    , nullable:false},
+            {name:'periodo'              , typeName:'text', dataLength:11    , nullable:false},
             {name:'calculo'              , typeName:'integer' , nullable:false},
-            {name:'hogar'                , typeName:'text'    , nullable:false},
-            {name:'agrupacion'           , typeName:'text'    , nullable:false},
-            {name:'grupo'                , typeName:'text'    , nullable:false},
-            {name:'valorhogsub'          , typeName:'decimal'                  },
+            {name:'hogar'                , typeName:'text', dataLength:9    , nullable:false},
+            {name:'agrupacion'           , typeName:'text', dataLength:9    , nullable:false},
+            {name:'grupo'                , typeName:'text', dataLength:9    , nullable:false},
+            {name:'valorhogsub'          , typeName:'double'                  },
             
         ],
         primaryKey:['periodo','calculo','hogar','agrupacion','grupo'],

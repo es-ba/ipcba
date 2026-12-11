@@ -11,12 +11,12 @@ module.exports = function(context){
             update:puedeEditar,
         },        
         fields:[
-            {name:'agrupacion'                  , typeName:'text'    , nullable:false, postInput:'upperSpanish'},
-            {name:'nombreagrupacion'            , typeName:'text'    , isName:true},
+            {name:'agrupacion'                  , typeName:'text', dataLength:9    , nullable:false, postInput:'upperSpanish'},
+            {name:'nombreagrupacion'            , typeName:'text', dataLength:250    , isName:true},
             {name:'paravarioshogares'           , typeName:'boolean' , nullable:false, defaultValue:false},
-            {name:'calcular_junto_grupo'        , typeName:'text'      },
+            {name:'calcular_junto_grupo'        , typeName:'text', dataLength:1      },
             {name:'valoriza'                    , typeName:'boolean'   ,  defaultValue:false},
-            {name:'tipo_agrupacion'             , typeName:'text'      , postInput:'upperSpanish', options:['INDICE', 'CANASTA', 'GENERAL'] },
+            {name:'tipo_agrupacion'             , typeName:'text', dataLength:10      , postInput:'upperSpanish', options:['INDICE', 'CANASTA', 'GENERAL'] },
         ],
         primaryKey:['agrupacion'],
         constraints:[

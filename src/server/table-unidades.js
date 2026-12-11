@@ -12,11 +12,11 @@ module.exports = function(context){
             update:puedeEditar,
         },
         fields:[
-            {name:'unidad'                 , typeName:'text' , nullable:false, allow:{update:puedeEditar}},
-            {name:'magnitud'               , typeName:'text' , nullable:false, allow:{update:puedeEditar}},
-            {name:'factor'                 , typeName:'decimal'              , allow:{update:puedeEditar}},
-            {name:'morfologia'             , typeName:'text'                 , allow:{update:puedeEditar}},
-            {name:'abreviaturaestandar'    , typeName:'text'                 , allow:{update:puedeEditar}},
+            {name:'unidad'                 , typeName:'text', dataLength:25 , nullable:false, allow:{update:puedeEditar}},
+            {name:'magnitud'               , typeName:'text', dataLength:12 , nullable:false, allow:{update:puedeEditar}},
+            {name:'factor'                 , typeName:'double'              , allow:{update:puedeEditar}},
+            {name:'morfologia'             , typeName:'text', dataLength:20                 , allow:{update:puedeEditar}},
+            {name:'abreviaturaestandar'    , typeName:'text', dataLength:20                 , allow:{update:puedeEditar}},
         ],
         primaryKey:['unidad'],
         foreignKeys:[

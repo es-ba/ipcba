@@ -7,8 +7,8 @@ module.exports = function(context){
         //title:'Parhog',
         editable:puedeEditar,
         fields:[
-            {name:'parametro'           , typeName:'text' , nullable:false},
-            {name:'nombreparametro'     , typeName:'text' , nullable:false, isName:true},
+            {name:'parametro'           , typeName:'text', dataLength:30 , nullable:false},
+            {name:'nombreparametro'     , typeName:'text', dataLength:300 , nullable:false, isName:true},
         ],
         primaryKey:['parametro'],
     });

@@ -7,7 +7,7 @@ CREATE OR REPLACE VIEW bienvenida AS
 UNION
  SELECT 10 AS orden,
     'version_cliente'::text AS codigo,
-    'V181227'::text AS dato, --'V180830'
+    'V190813'::text AS dato, --'V180830'
     'es la versión necesaria en el cliente'::text AS explicacion,
     'N9'::text AS nivel
 UNION

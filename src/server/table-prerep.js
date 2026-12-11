@@ -7,8 +7,8 @@ module.exports = function(context){
         //title:'Prerep',
         editable:puedeEditar,
         fields:[
-            {name:'periodo'           , typeName:'text'    , nullable:false},
-            {name:'producto'          , typeName:'text'    , nullable:false},
+            {name:'periodo'           , typeName:'text', dataLength:11    , nullable:false},
+            {name:'producto'          , typeName:'text', dataLength:8    , nullable:false},
             {name:'informante'        , typeName:'integer' , nullable:false},
         ],
         primaryKey:['periodo','producto','informante'],

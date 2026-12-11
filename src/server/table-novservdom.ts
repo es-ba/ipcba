@@ -17,7 +17,7 @@ export const novservdom = (context:Context):TableDefinition => {
         fields: [
             {name:'periodo', typeName:'text', nullable: false},
             {name:'producto', typeName:'text', nullable: false},
-            {name:'horas_convenio', typeName:'integer', nullable: false},
+            {name:'horas_convenio', typeName:'integer', defaultDbValue:"192", nullable: false},
             {name:'monto_hora_general', typeName:'double'},
             {name:'monto_hora_cuidado', typeName:'double'},
             {name:'monto_mes_cuidado', typeName:'double'},

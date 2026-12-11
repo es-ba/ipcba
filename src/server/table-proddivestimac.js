@@ -12,8 +12,8 @@ module.exports = function(context){
             update:puedeEditar,
         },	
         fields:[
-            {name:'producto'                    , typeName:'text'    , nullable:false, allow:{update:false}},
-            {name:'division'                    , typeName:'text'    , nullable:false, allow:{update:false}},
+            {name:'producto'                    , typeName:'text', dataLength:8    , nullable:false, allow:{update:false}},
+            {name:'division'                    , typeName:'text', dataLength:250    , nullable:false, allow:{update:false}},
             {name:'estimacion'                  , typeName:'integer' , nullable:false, allow:{update:false}},
             {name:'umbralpriimp'                , typeName:'integer' , allow:{update:puedeEditar}},
             {name:'umbraldescarte'              , typeName:'integer' , allow:{update:puedeEditar}},

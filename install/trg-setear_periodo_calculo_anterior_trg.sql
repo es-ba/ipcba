@@ -3,21 +3,21 @@ CREATE OR REPLACE FUNCTION setear_periodo_calculo_anterior_trg()
 $BODY$
 DECLARE
   vperiodoanterior character varying(11);
-  vcalculoanterior integer;
+  vcalculo integer;
 BEGIN
   vperiodoanterior := null;
   SELECT periodoanterior INTO vperiodoanterior
   FROM cvp.periodos
   WHERE periodo = NEW.periodo;
   IF vperiodoanterior IS NOT NULL THEN
-    SELECT calculoanterior INTO vcalculoanterior
-    FROM cvp.calculos
-    WHERE periodo = vperiodoanterior AND calculo = NEW.calculo;
+	SELECT calculo INTO vcalculo
+    FROM cvp.calculos_def
+    WHERE principal;
   ELSE
-     vcalculoanterior = null;
+     vcalculo = null;
   END IF;
   NEW.periodoanterior:= vperiodoanterior;
-  NEW.calculoanterior:= vcalculoanterior;
+  NEW.calculoanterior:= vcalculo;
   RETURN NEW;
 END;
 $BODY$
