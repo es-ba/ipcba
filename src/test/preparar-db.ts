@@ -16,20 +16,26 @@ import { Writable } from "stream";
 const BASE = 'cvp_test_db'; // el nombre está fijado en test.ts: nunca apuntar a una base en uso
 const ARCHIVO_DUMP = 'local-db-dump.sql';
 const SALIDA_NULA = process.platform === 'win32' ? 'NUL' : '/dev/null';
+const ESCAPE = '\x1b';
+const SALTO_DE_LINEA = '\r\n';
 
 type ConfigDb = {host?:string, port?:number|string, user?:string, password?:string};
 type Conexion = {host:string, port:string, usuario:string, clave:string};
 type ResultadoPsql = {estado:number|null, salida:string, errores:string};
-
 type Preguntador = {preguntar:(texto:string, oculto:boolean)=>Promise<string>, cerrar:()=>void};
 
-// una sola lectura de teclado para todas las preguntas; con oculto no se muestra lo que se escribe
+// una sola lectura de teclado para todas las preguntas; con oculto no se muestra lo que se escribe.
+// readline escribe la pregunta, los códigos de control y cada letra tipeada por separado: en modo oculto sólo se descartan las letras.
 function abrirPreguntador():Preguntador{
     var silenciar = false;
+    var pregunta = '';
     var salida = new Writable({
         write(trozo:Buffer|string, _codificacion:BufferEncoding, listo:(error?:Error|null)=>void):void{
-            if(!silenciar){
-                process.stdout.write(trozo.toString());
+            var texto = trozo.toString();
+            if(!silenciar || texto.startsWith(ESCAPE) || texto === pregunta || texto === SALTO_DE_LINEA){
+                process.stdout.write(texto);
+            }else if(texto.startsWith(pregunta)){
+                process.stdout.write(pregunta); // al redibujar la línea readline repite la pregunta seguida de lo escrito
             }
             listo();
         }
@@ -37,13 +43,10 @@ function abrirPreguntador():Preguntador{
     var lectura = Readline.createInterface({input: process.stdin, output: salida, terminal: true});
     return {
         preguntar: (texto:string, oculto:boolean)=>new Promise<string>(resolver=>{
-            process.stdout.write(texto);
+            pregunta = texto;
             silenciar = oculto;
-            lectura.question('', respuesta=>{
+            lectura.question(texto, respuesta=>{
                 silenciar = false;
-                if(oculto){
-                    process.stdout.write('\n');
-                }
                 resolver(respuesta);
             });
         }),
@@ -65,10 +68,11 @@ async function pedirConexion(db:ConfigDb):Promise<Conexion>{
         }
         var host = db.host || 'localhost';
         var port = String(db.port || 5432);
-        console.log(`Servidor ${host}:${port} (de local-config.yaml). Se necesita un superusuario de PostgreSQL para crear la base.`);
+        console.log(`Servidor ${host}:${port} (de local-config.yaml).`);
+        console.log('Para crear la base hace falta un superusuario de PostgreSQL (el usuario y la contraseña no se guardan).');
         var preguntador = abrirPreguntador();
         try{
-            usuario = usuario || (await preguntador.preguntar('Usuario [postgres]: ', false)).trim() || 'postgres';
+            usuario = usuario || (await preguntador.preguntar('Usuario de PostgreSQL [postgres]: ', false)).trim() || 'postgres';
             clave = clave || await preguntador.preguntar(`Contraseña de ${usuario}: `, true);
         }finally{
             preguntador.cerrar();
