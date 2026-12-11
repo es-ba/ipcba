@@ -13,4 +13,6 @@ Hace falta Node, un servidor PostgreSQL y `psql` en el `PATH`. No hace falta ten
 4. Para los tests con base, `npm run test:db:preparar`. Genera el dump del sistema y arma `cvp_test_db` desde cero en el servidor de `local-config.yaml`. **Pregunta el usuario y la contraseña** de un superusuario de PostgreSQL (la contraseña no se muestra); solo se usan para crear la base y no se guardan. Sin terminal interactiva (por ejemplo en CI) se toman de las variables `PGUSER` y `PGPASSWORD`.
 5. `npm run test:db`
 
+Para correr todos los tests juntos (sin base y con base): `npm run test:todos`.
+
 Si `cvp_test_db` ya existe, el paso 4 se niega a tocarla; para borrarla y armarla de nuevo: `npm run test:db:preparar -- --recrear`. La base de tests no lleva datos reales: los catálogos que necesita los carga el propio test (`src/test/catalogo.ts`).

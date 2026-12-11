@@ -109,6 +109,7 @@ Gran parte de las reglas de negocio, incluido el cálculo del índice y de las c
 | `npm run test:unit` | los mismos, sin compilar |
 | `npm run coverage` | compila, corre esos tests y mide cobertura (informe en `coverage/`) |
 | `npm run test:db:preparar` | genera el dump y arma `cvp_test_db` desde cero con él (si ya existe, pide `-- --recrear`) |
+| `npm run test:todos` | compila una vez y corre los tests sin base y después los de base; corta si alguno falla (necesita `cvp_test_db`) |
 | `npm run test:db` | compila y corre los tests contra PostgreSQL (`src/test/test.ts`, que arma el escenario, y `src/test/dm-db.ts`) |
 | `npm run coverage:db` | compila, corre los tests sin base y con base, y mide la cobertura sumada (informe en `coverage/`) |
 
