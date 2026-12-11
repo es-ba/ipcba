@@ -57,6 +57,7 @@
     "test": "npm run build && npm run test:unit",
     "test:unit": "mocha --reporter spec --check-leaks --exit \"dist/test/test/unit/*.test.js\"",
     "test:db": "npm run build && npm run test:db:sin-compilar",
+    "test:db:preparar": "npm run build && npm run dump && node dist/test/test/preparar-db.js",
     "test:db:sin-compilar": "mocha --reporter spec --bail --check-leaks --global __coverage__ --exit dist/test/test/test.js",
     "coverage": "npm run build && nyc npm run test:unit",
     "coverage:db": "npm run build && nyc --silent npm run test:unit && nyc --silent --no-clean npm run test:db:sin-compilar && nyc report",

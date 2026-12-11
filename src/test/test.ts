@@ -4,6 +4,7 @@ import * as pg from "pg-promise-strict";
 import * as MiniTools from "mini-tools";
 import * as Assert from "assert";
 import { testsDelDM } from "./dm-db";
+import { asegurarCatalogo } from "./catalogo";
 
 function toRows(rowsInMultilineString:string):(string|null)[][]{
     var rows = rowsInMultilineString.split(/\r?\n/g).filter(x=>!/^\s*$/.test(x)).map(row=>
@@ -77,6 +78,7 @@ describe("relevamiento", function(){
             await client.query(`ALTER TABLE ${t.nombre} DISABLE TRIGGER USER`).execute();
         }
         await deletes(client);
+        await asegurarCatalogo(client);
         await client.bulkInsert({
             table:'periodos',
             columns:['periodo','ano','mes','periodoanterior','comentariosper','ingresando'],

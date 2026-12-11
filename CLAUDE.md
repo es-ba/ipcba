@@ -108,11 +108,12 @@ Gran parte de las reglas de negocio, incluido el cálculo del índice y de las c
 | `npm test` | compila y corre los tests sin base de datos (`src/test/unit`) |
 | `npm run test:unit` | los mismos, sin compilar |
 | `npm run coverage` | compila, corre esos tests y mide cobertura (informe en `coverage/`) |
+| `npm run test:db:preparar` | genera el dump y arma `cvp_test_db` desde cero con él (si ya existe, pide `-- --recrear`) |
 | `npm run test:db` | compila y corre los tests contra PostgreSQL (`src/test/test.ts`, que arma el escenario, y `src/test/dm-db.ts`) |
 | `npm run coverage:db` | compila, corre los tests sin base y con base, y mide la cobertura sumada (informe en `coverage/`) |
 
 - Los tests con base **escriben y borran datos** en `cvp_test_db` (el nombre está fijado en `test.ts`; el resto de la conexión sale de `local-config.yaml`). Nunca apuntarlos a una base en uso.
-- `cvp_test_db` necesita la estructura de la base y los datos de las tablas de catálogo (tipos de informante, razones, tipos de precio, parámetros, tareas, etc.): vacía no alcanza.
+- `cvp_test_db` se arma con `npm run test:db:preparar`, que necesita `psql` en el PATH y las variables `PGHOST`, `PGPORT`, `PGUSER` (superusuario) y `PGPASSWORD`. Sólo trae la estructura: los catálogos que hacen falta (tipos de informante, razones, tipos de precio, muestras y una tarea) los inserta el propio test desde `src/test/catalogo.ts`. Esos datos son configuración, sin datos de personas: no copiar datos reales a la base de tests.
 - `src/test/unit/app-de-prueba.ts` carga la aplicación sin levantar el servidor ni conectar a la base. Revisar sus funciones antes de escribir un test nuevo.
 - **Referencias** (`src/test/referencias/*.json`): fotografían permisos de tablas, menú por rol y policy, interfaz de procedimientos e inconsistencias conocidas de las tablas. Si un test falla por un cambio intencional, regenerarlas con la variable de entorno `ACTUALIZAR_REFERENCIAS=1` (en PowerShell, `$env:ACTUALIZAR_REFERENCIAS=1; npm test`) y **revisar el diff** antes de commitear. Una referencia registra lo que el sistema hace hoy, no que sea correcto.
 - Toda funcionalidad crítica que se implemente o extienda debe tener sus casos de prueba.
