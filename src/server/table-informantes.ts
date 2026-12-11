@@ -21,7 +21,7 @@ export const informantes = (context:Context):TableDefinition => {
             {name:'rubroclanae'          , typeName:'text'       , allow:{update:puedeEditar||puedeEditarMigracion}                                                             },
             {name:'cadena'               , typeName:'text'       , allow:{update:puedeEditar||puedeEditarMigracion}                                                             },
             {name:'calle'                , typeName:'integer'    , allow:{update:puedeEditar||puedeEditarMigracion} , title: 'código calle'                                     },
-            {name:'direccion'            , typeName:'text'       , allow:{import:false, update:false}               , inTable: false                , allowEmptyText:true       },
+            {name:'direccion'            , typeName:'text'       , allow:{import:false, update:false}               , inTable: true                 , allowEmptyText:true       },
             {name:'provincia'            , typeName:'text'       , allow:{update:puedeEditar||puedeEditarMigracion} , title: 'código provincia'                                 },
             {name:'altamanualperiodo'    , typeName:'text'       , allow:{update:puedeEditar||puedeEditarMigracion}                                                             },
             {name:'altamanualpanel'      , typeName:'integer'    , allow:{update:puedeEditar||puedeEditarMigracion}                                                             },

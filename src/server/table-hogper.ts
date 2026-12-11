@@ -6,6 +6,7 @@ export function hogper():TableDefinition{
     return {
         editable: true,
         name: 'hogper',
+        schema: 'ccc',
         fields: [
             {name:'hogar', typeName:'text', nullable: false},
             {name:'perfil', typeName:'integer', nullable: false},

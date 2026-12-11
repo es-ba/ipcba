@@ -50,7 +50,7 @@ SELECT sum(ng.Indice*ng.ponderador) INTO vencadenadong
 UPDATE CalGru cg SET ponderadorimplicito = ponderadorimplicito/vencadenadong
   WHERE cg.periodo=pPeriodo AND cg.calculo=pCalculo and cg.agrupacion = vagrupacion;  
 
-EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalGru_Indexar_Otro', pTipo:='finalizo');
+EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalGru_Indexar_Otro', pTipo:='finalizo', pagrupacion:=vAgrupacion);
 END;
 $$;
 

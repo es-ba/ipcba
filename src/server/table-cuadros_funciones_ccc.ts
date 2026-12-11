@@ -6,6 +6,7 @@ export function cuadros_funciones_ccc():TableDefinition{
     return {
         editable: true,
         name: 'cuadros_funciones_ccc',
+        schema:'ccc',
         fields: [
             {name:'funcion'            , typeName:'text'    , nullable:false},
             {name:'usa_parametro1'     , typeName:'boolean'                 },

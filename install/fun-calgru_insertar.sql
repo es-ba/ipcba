@@ -18,6 +18,6 @@ ELSE
            WHERE g.agrupacion=pAgrupacion); 
 END IF;
 
-EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'calgru_insertar', pTipo:='finalizo');
+EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'calgru_insertar', pTipo:='finalizo', pagrupacion:=pagrupacion);
 END;
 $$;

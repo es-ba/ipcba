@@ -27,6 +27,6 @@ ELSE
     EXECUTE CalHog_Subtotalizar(pPeriodo, pCalculo, pAgrupacion); 
   END IF;
 END IF;
-EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'Cal_Canasta_Valorizar', pTipo:='finalizo');
+EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'Cal_Canasta_Valorizar', pTipo:='finalizo', pagrupacion:=pagrupacion);
 END;
 $$;

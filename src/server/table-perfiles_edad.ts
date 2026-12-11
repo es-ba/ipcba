@@ -6,8 +6,9 @@ export function perfiles_edad():TableDefinition{
     return {
         editable: false,
         name: 'perfiles_edad',
+        schema:'ccc',
         fields: [
-            {name:'perfil_edad', typeName:'integer', nullable: false, generatedAs:'INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1'},
+            {name:'perfil_edad', typeName:'integer', nullable: false, sequence:{name:'', firstValue:1} /* sin nombre: columna identity */},
             {name:'edad', typeName:'text', nullable: false},
             {name:'edad_desde', typeName:'integer', generatedAs:'ccc.extraer_edad_desde((edad)::character varying)'},
             {name:'edad_hasta', typeName:'integer', generatedAs:'ccc.extraer_edad_hasta((edad)::character varying)'},

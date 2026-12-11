@@ -7,6 +7,7 @@ export function periodos_calgruper():TableDefinition{
         editable: false,
         name: 'periodos_calgruper',
         tableName: 'periodos',
+        sql: {isTable: false},
         fields:[
             {name:'periodo', typeName:'text', nullable:false},
         ],

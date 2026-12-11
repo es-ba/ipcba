@@ -7,6 +7,7 @@ export function periodos_novservdom():TableDefinition{
         editable: false,
         name: 'periodos_novservdom',
         tableName: 'periodos',
+        sql: {isTable: false},
         fields:[
             {name:'periodo', typeName:'text', nullable:false},
         ],

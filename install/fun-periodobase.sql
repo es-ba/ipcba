@@ -68,6 +68,7 @@ begin
     DELETE FROM calhoggru        WHERE periodo = vParaRecorrerCalculo.periodo and calculo = vParaRecorrerCalculo.calculo;
     DELETE FROM calhogsubtotales WHERE periodo = vParaRecorrerCalculo.periodo and calculo = vParaRecorrerCalculo.calculo;
   end loop;
+   --/*
   execute CalBase_Periodos(pCalculo); 
   for vParaRecorrerCalculo in cParaRecorrerCalculo loop
     vPeriodo:=vParaRecorrerCalculo.periodo;
@@ -80,10 +81,16 @@ begin
     end if;
     raise notice 'vPeriodo: %    vcalculo: %     vPeriodo_1: %       vcalculo_1: %', vPeriodo, vcalculo, vperiodo_1, vcalculo_1;
     if not pSoloPreparar_NoCalcular then
+      if vPeriodo = vperiodo_1 and vcalculo <> vcalculo_1 and vPeriodo = vPeriodoLimiteInfBase then
+	    select cb_copiarcalculo_perbase(vperiodo_1, vcalculo_1 , vPeriodo, vcalculo, 'copia primer periodo de PB') 
+		into vDummy;
+	  else
       select CalcularUnPeriodo(vPeriodo, vCalculo)
         into vDummy;
     end if;
+	end if;
   end loop;
+   --*/
   vTermino:=clock_timestamp();  
   Raise Notice '%', 'PERIODO BASE: EMPEZO '||cast(vEmpezo as text)||' TERMINO '||cast(vTermino as text)||' DEMORO '||(vTermino - vEmpezo);  
   return 'Periodo base finalizado'||(vTermino - vEmpezo);

@@ -17,7 +17,7 @@ IF vparaVariosHogares THEN
     DELETE FROM CalHogSubtotales
       WHERE periodo=pPeriodo AND calculo=pCalculo AND agrupacion=pAgrupacion;
 END IF;
-EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'Cal_canasta_borrar', pTipo:='finalizo');
+EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'Cal_canasta_borrar', pTipo:='finalizo', pagrupacion:=pagrupacion);
 
 END;
 $$;

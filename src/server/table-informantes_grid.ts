@@ -13,7 +13,7 @@ export const informantes_grid = (context:Context):TableDefinition => {
         from: `(select i.*, ie.estado
                    from informantes i left join informantes_estado ie on i.informante = ie.informante
                 )`,
-        isTable: true
+        isTable: false
     };
     return def;
 }

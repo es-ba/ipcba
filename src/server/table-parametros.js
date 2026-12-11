@@ -36,6 +36,9 @@ module.exports = function(context){
             {name:'periodoreferenciaparapaneltarea'      , typeName:'text'              , allow:{update:false}, visible:false},
             {name:'periodoreferenciaparapreciospositivos', typeName:'text'              , allow:{update:false}, title:'PerReferencia'},
             {name:'solo_cluster'                         , typeName:'integer'           , allow:{update:puedeEditar}},
+            {name:'umbraligualdad'                       , typeName:'decimal'           , allow:{update:false}, visible:false},
+            {name:'periodo_empalme'                      , typeName:'text'              , allow:{update:false}, visible:false},
+            {name:'periodo_ccc'                          , typeName:'text'              , allow:{update:false}, visible:false},
         ],
         primaryKey:['unicoregistro'],
     },context);

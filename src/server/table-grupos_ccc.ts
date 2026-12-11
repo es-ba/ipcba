@@ -29,6 +29,7 @@ export const grupos_ccc = (_context:Context): TableDefinition => {
       { constraintType: 'check', consName: 'Si esproducto=S => nombregrupo nulo', expr: `NOT esproducto = 'S'::text OR nombregrupo IS NULL` }
     ],
     sql: {
+        isTable: true,
       from: `(select g.agrupacion, g.grupo, case when g.esproducto = 'S'::text then p.nombreproducto else g.nombregrupo end as nombregrupo, g.grupopadre, g.ponderador, g.nivel, g.esproducto
               from ccc.grupos_ccc g
               inner join ccc.agrupaciones_ccc a on a.agrupacion = g.agrupacion

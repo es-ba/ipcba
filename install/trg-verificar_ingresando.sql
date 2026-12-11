@@ -218,9 +218,3 @@ CREATE TRIGGER relpantarinf_abi_trg
   ON relpantarinf
   FOR EACH ROW
   EXECUTE PROCEDURE verificar_ingresando();
-
-CREATE OR REPLACE TRIGGER ccc.novservdom_abi_trg
-    BEFORE INSERT OR DELETE OR UPDATE 
-    ON ccc.novservdom
-    FOR EACH ROW
-    EXECUTE FUNCTION cvp.verificar_ingresando();

@@ -14,12 +14,12 @@ export const prodatrval = ():TableDefinition => {
             {name:'orden'                     , typeName:'integer'  },
             {name:'atributo_2'                , typeName:'integer'  },
             {name:'valor_2'                   , typeName:'text'     , postInput:'upperSpanish'},
-            {name:'usuario'                   , typeName:'text'     , allow:{update:false}    },
-            {name:'fecha'                     , typeName:'date'     , allow:{update:false}    },
+            {name:'usuario'                   , typeName:'text'     , allow:{update:false}, inTable:false    },
+            {name:'fecha'                     , typeName:'date'     , allow:{update:false}, inTable:false    },
         ],
         primaryKey:['producto','atributo','valor'],
         sql:{
-            isTable: false,
+            isTable: true,
             from:`(SELECT producto, atributo, valor, orden, atributo_2, valor_2, activo, modi_usu usuario, modi_fec::date fecha
                     FROM prodatrval_edit where activo)`,
         },

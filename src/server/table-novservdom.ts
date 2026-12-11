@@ -13,6 +13,7 @@ export const novservdom = (context:Context):TableDefinition => {
             import: puedeEditar,
         },
         name: 'novservdom',
+        schema:'ccc',
         fields: [
             {name:'periodo', typeName:'text', nullable: false},
             {name:'producto', typeName:'text', nullable: false},

@@ -99,6 +99,6 @@ END LOOP;
        END LOOP;
      END LOOP;
  END IF;
-EXECUTE Cal_Mensajes(pPeriodo, pCalculo,'CalHog_Valorizar', pTipo:='finalizo');  
+EXECUTE Cal_Mensajes(pPeriodo, pCalculo,'CalHog_Valorizar', pTipo:='finalizo', pagrupacion:=pagrupacion);  
 END;
 $$;

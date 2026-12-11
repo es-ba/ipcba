@@ -42,7 +42,7 @@ BEGIN
     elsif tg_table_name='relsup' then
       INSERT INTO his.relsup SELECT vUsuario,vOpe,* FROM cvp.relsup WHERE periodo=OLD.periodo AND panel=old.panel AND supervisor=old.supervisor;  
     elsif tg_table_name='reltar' then
-      INSERT INTO his.reltar SELECT vUsuario,vOpe,* FROM cvp.reltar WHERE periodo=OLD.periodo AND panel=old.panel AND tarea=old.tarea;
+      INSERT INTO his.reltar SELECT vUsuario,vOpe,periodo,panel,tarea,supervisor,encuestador,realizada,resultado,observaciones,puntos,modi_usu,modi_fec,modi_ope,cargado,descargado,vencimiento_sincronizacion,id_instalacion,vencimiento_sincronizacion2,archivo_manifiesto,archivo_estructura,archivo_hdr,datos_descarga,fechasalidadesde,fechasalidahasta,archivo_cache,modalidad,fecha_backup,visiblepararelevamiento FROM cvp.reltar WHERE periodo=OLD.periodo AND panel=old.panel AND tarea=old.tarea;
     elsif tg_table_name='relmon' then
       INSERT INTO his.relmon SELECT vUsuario,vOpe,* FROM cvp.relmon WHERE periodo=OLD.periodo AND moneda=OLD.moneda; 
     elsif tg_table_name='relenc' then
@@ -52,7 +52,7 @@ BEGIN
     elsif tg_table_name='relinf' then
       INSERT INTO his.relinf SELECT vUsuario,vOpe,periodo, informante, visita, observaciones, modi_usu, modi_fec, modi_ope, null as panel, null as tarea, fechasalidadesde, fechasalidahasta FROM cvp.relinf WHERE periodo=OLD.periodo AND informante=OLD.informante and visita=OLD.visita;
     elsif tg_table_name='relpantarinf' then
-      INSERT INTO his.relpantarinf SELECT vUsuario,vOpe,* FROM cvp.relpantarinf WHERE periodo=OLD.periodo AND informante=OLD.informante and visita=OLD.visita and panel=OLD.panel and tarea=OLD.tarea;
+      INSERT INTO his.relpantarinf SELECT vUsuario,vOpe,periodo,informante,visita,panel,tarea,observaciones,modi_usu,modi_fec,modi_ope,fechasalidadesde,fechasalidahasta,observaciones_campo,codobservaciones,recuperos,token_relevamiento_backup,encuestador_backup,fecha_backup FROM cvp.relpantarinf WHERE periodo=OLD.periodo AND informante=OLD.informante and visita=OLD.visita and panel=OLD.panel and tarea=OLD.tarea;
     --else
       --RAISE EXCEPTION 'Auditoria de tabla % no contemplada', tg_table_name ;
     end if;
@@ -67,7 +67,7 @@ BEGIN
     RETURN NEW;
   end if;
 END;
-$BODY$;
+$BODY$
   LANGUAGE 'plpgsql' VOLATILE SECURITY DEFINER;
 
 CREATE TRIGGER RelTar_modi_trg

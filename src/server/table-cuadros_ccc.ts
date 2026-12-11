@@ -5,6 +5,7 @@ import { TableDefinition } from "backend-plus";
 export const cuadros_ccc = ():TableDefinition =>{
     return {
         name:'cuadros_ccc',
+        schema:'ccc',
         title:'textos de los cuadros',
         editable:false,
         fields:[

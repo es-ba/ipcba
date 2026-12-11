@@ -1,7 +1,7 @@
 "use strict";
 
 module.exports = function(context){
-    var puedeEditar = context.user.usu_rol ==='programador' || context.user.usu_rol ==='analista' || context.user.usu_rol ==='coordinador';
+    var puedeEditar = context.user.usu_rol ==='programador' || context.user.usu_rol ==='analista' || context.user.usu_rol ==='coordinador' || context.forDump;
     return context.be.tableDefAdapt({
         name:'relpre',
         editable:puedeEditar,
@@ -67,7 +67,7 @@ module.exports = function(context){
                         left join relvis v on rpa.periodo = v.periodo and rpa.informante = v.informante and rpa.formulario = v.formulario and rpa.visita = v.visita
                     where r.periodo >= pb_desde and r.tipoprecio = 'M' and n.periodo is null
             )`,
-        isTable: true, 
+        isTable: false, 
         },
     },context);
 }

@@ -7,6 +7,7 @@ export function periodos_calgru_ccc_b1112_b21_vw():TableDefinition{
         editable: false,
         name: 'periodos_calgru_ccc_b1112_b21_vw',
         tableName: 'periodos',
+        sql: {isTable: false},
         fields:[
             {name:'periodo', typeName:'text', nullable:false},
         ],

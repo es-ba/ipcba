@@ -2,17 +2,17 @@ CREATE FUNCTION proddiv_ins_trg() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     AS $$
 declare
-  v_division text;
+  v_division character varying(250);
   v_incluye_supermercados boolean;
   v_incluye_tradicionales boolean;
-  v_tipoinformante text;
+  v_tipoinformante character varying(1);
   v_sindividir boolean;
 /*
   incluye_supermercados boolean NOT NULL,
   incluye_tradicionales boolean NOT NULL,
-  tipoinformante text,
+  tipoinformante character varying(1),
   sindividir boolean,
-  otradivision text,
+  otradivision character varying(1),
 */
 begin
   select division, 

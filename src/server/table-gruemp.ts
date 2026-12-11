@@ -6,6 +6,7 @@ export function gruemp():TableDefinition{
     return {
         editable: false,
         name: 'gruemp',
+        schema:'ccc',
         fields: [
             {name:'agrupacion_b1112', typeName:'text'},
             {name:'grupo_b1112', typeName:'text'},

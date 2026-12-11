@@ -1,4 +1,4 @@
-set search_path = expo;
+set search_path = cvp;
 CREATE OR REPLACE FUNCTION actualizar_esquema_expo(
     pperiodo text)
     RETURNS void

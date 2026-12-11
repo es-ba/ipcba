@@ -5,5 +5,5 @@ CREATE OR REPLACE FUNCTION ccc.extraer_edad_hasta(
     COST 100
     IMMUTABLE PARALLEL UNSAFE
 AS $BODY$
-SELECT (extraer_rango_edad(rango_edad_str)).edad_hasta;
+SELECT (ccc.extraer_rango_edad(rango_edad_str)).edad_hasta;
 $BODY$;

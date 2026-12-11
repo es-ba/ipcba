@@ -7,6 +7,7 @@ export function periodos_calhogpargru():TableDefinition{
         editable: false,
         name: 'periodos_calhogpargru',
         tableName: 'periodos',
+        sql: {isTable: false},
         fields:[
             {name:'periodo', typeName:'text', nullable:false},
         ],

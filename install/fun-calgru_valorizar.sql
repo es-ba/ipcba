@@ -50,6 +50,6 @@ ELSE
     END LOOP;
 END IF;
 
-EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalGru_Valorizar', pTipo:='finalizo');
+EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalGru_Valorizar', pTipo:='finalizo', pagrupacion:=pagrupacion);
 END;
 $$;

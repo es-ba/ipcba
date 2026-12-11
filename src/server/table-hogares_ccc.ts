@@ -6,6 +6,7 @@ export function hogares_ccc():TableDefinition{
     return {
         editable: false,
         name: 'hogares_ccc',
+        schema:'ccc',
         fields: [
             {name:'hogar', typeName:'text', nullable: false},
             {name:'nombrehogar', typeName:'text', isName: true, title: 'nombre hogar'},

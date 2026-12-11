@@ -45,6 +45,7 @@ module.exports = function(context){
             //], alias: 'ag_origen_g'},
         ],
         sql:{
+            isTable: true,
             from:`(
                 select g.*
                   from grupos g 

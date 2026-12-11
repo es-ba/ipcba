@@ -6,8 +6,9 @@ export function parametros_ccc():TableDefinition{
     return {
         editable: false,
         name: 'parametros_ccc',
+        schema:'ccc',
         fields: [
-            {name:'parametro', typeName:'integer', generatedAs: 'INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1'},
+            {name:'parametro', typeName:'integer', sequence:{name:'', firstValue:1} /* sin nombre: columna identity */},
             {name:'nombreparametro', typeName:'text', title: 'nombre parametro'},
             {name:'perfil_edad', typeName:'integer'},
             {name:'ambientes', typeName:'integer'},

@@ -6,10 +6,12 @@ vprecioatr RECORD;
 vcant INTEGER;
 existesemaforo INTEGER;
 vtope INTEGER;
+i integer;
 vacumulador double precision ARRAY;
 voperacion CHARACTER VARYING;
 vitipo INTEGER;
 vvalorpesos double precision;
+aux double precision;
 
 BEGIN
 
@@ -50,9 +52,19 @@ IF OLD.precio IS DISTINCT FROM NEW.precio  OR existesemaforo=1 THEN
         END IF;          
         vitipo=1;
         voperacion=split_part(vprecioatr.tiponormalizacion,',',vitipo);
-        --raise notice ' voperacion %', voperacion;
         WHILE voperacion IS DISTINCT FROM '' LOOP   
+	     --muestra el avance en el acumulador
+          raise notice ' voperacion %', voperacion;
+	      i = 1;
+	      while i <= vtope loop
+		   raise notice 'vtope % Valorcalculado %', i, vacumulador[i];
+           i = i+1;
+		  end loop;
+	     --fin muestra el avance en el acumulador
           CASE 
+            WHEN  voperacion= '-'  THEN
+              vacumulador[vtope-1]=vacumulador[vtope-1]-vacumulador[vtope];
+              vtope=vtope -1;
             WHEN  voperacion= '+'  THEN
               vacumulador[vtope-1]=vacumulador[vtope-1]+vacumulador[vtope];
               vtope=vtope -1;
@@ -62,6 +74,10 @@ IF OLD.precio IS DISTINCT FROM NEW.precio  OR existesemaforo=1 THEN
             WHEN  voperacion='1#'  THEN
               vtope=vtope +1;
               vacumulador[vtope]=1;
+            WHEN  voperacion= '#*'  THEN
+			  aux = vacumulador[vtope]; 
+              vacumulador[vtope-1]=vacumulador[vtope-1]*(case when vprecioatr.Valor::double precision>0 then vprecioatr.Valor::double precision else vacumulador[vtope] end);
+              vacumulador[vtope]=aux;
             WHEN  voperacion='2/'  THEN
               vacumulador[vtope]=vacumulador[vtope]/2;
             WHEN  voperacion='6/'  THEN
@@ -104,7 +120,7 @@ IF OLD.precio IS DISTINCT FROM NEW.precio  OR existesemaforo=1 THEN
   END IF;
   
   NEW.precionormalizado:=vacumulador[vtope];
-  --raise notice 'Valorcalculado % ', vacumulador[vtope];
+  raise notice 'Valorcalculado % ', vacumulador[vtope];
   IF existesemaforo=1 THEN
     DELETE FROM cvp.relpresemaforo a
       WHERE  a.periodo=NEW.periodo AND a.informante=NEW.informante AND a.visita=NEW.visita 

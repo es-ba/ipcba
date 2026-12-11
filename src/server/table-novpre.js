@@ -41,6 +41,8 @@ module.exports = function(context){
         primaryKey:['periodo','producto','observacion','informante','visita'],
         foreignKeys:[
             {references:'productos', fields:['producto']},            
+        ],
+        softForeignKeys:[
             {references:'formularios', fields:['formulario']},            
             {references:'personal', fields:[
                 {source:'recepcionista'  , target:'persona' },

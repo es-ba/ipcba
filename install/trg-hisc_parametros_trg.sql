@@ -56,6 +56,12 @@ IF v_operacion='I' THEN
          VALUES ('cvp','parametros','periodoreferenciaparapreciospositivos','I',new.unicoregistro,new.unicoregistro,'I:'||comun.a_texto(new.periodoreferenciaparapreciospositivos),new.periodoreferenciaparapreciospositivos);
     INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,new_number)
          VALUES ('cvp','parametros','solo_cluster','I',new.unicoregistro,new.unicoregistro,'I:'||comun.a_texto(new.solo_cluster),new.solo_cluster);
+    INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,new_number)
+         VALUES ('cvp','parametros','umbraligualdad','I',new.unicoregistro,new.unicoregistro,'I:'||comun.a_texto(new.umbraligualdad),new.umbraligualdad);
+    INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,new_text)
+         VALUES ('cvp','parametros','periodo_empalme','I',new.unicoregistro,new.unicoregistro,'I:'||comun.a_texto(new.periodo_empalme),new.periodo_empalme);
+    INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,new_text)
+         VALUES ('cvp','parametros','periodo_ccc','I',new.unicoregistro,new.unicoregistro,'I:'||comun.a_texto(new.periodo_ccc),new.periodo_ccc);
 END IF;
 IF v_operacion='U' THEN    
     IF new.unicoregistro IS DISTINCT FROM old.unicoregistro THEN
@@ -154,6 +160,18 @@ IF v_operacion='U' THEN
         INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_number,new_number)
              VALUES ('cvp','parametros','solo_cluster','U',new.unicoregistro,new.unicoregistro,comun.A_TEXTO(old.solo_cluster)||'->'||comun.a_texto(new.solo_cluster),old.solo_cluster,new.solo_cluster);
     END IF;    
+    IF new.umbraligualdad IS DISTINCT FROM old.umbraligualdad THEN
+        INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_number,new_number)
+             VALUES ('cvp','parametros','umbraligualdad','U',new.unicoregistro,new.unicoregistro,comun.A_TEXTO(old.umbraligualdad)||'->'||comun.a_texto(new.umbraligualdad),old.umbraligualdad,new.umbraligualdad);
+END IF;
+    IF new.periodo_empalme IS DISTINCT FROM old.periodo_empalme THEN
+        INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_text,new_text)
+             VALUES ('cvp','parametros','periodo_empalme','U',new.unicoregistro,new.unicoregistro,comun.A_TEXTO(old.periodo_empalme)||'->'||comun.a_texto(new.periodo_empalme),old.periodo_empalme,new.periodo_empalme);
+    END IF;
+    IF new.periodo_ccc IS DISTINCT FROM old.periodo_ccc THEN
+        INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_text,new_text)
+             VALUES ('cvp','parametros','periodo_ccc','U',new.unicoregistro,new.unicoregistro,comun.A_TEXTO(old.periodo_ccc)||'->'||comun.a_texto(new.periodo_ccc),old.periodo_ccc,new.periodo_ccc);
+    END IF;
 END IF;
 IF v_operacion='D' THEN  
     INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_bool)
@@ -204,6 +222,12 @@ IF v_operacion='D' THEN
          VALUES ('cvp','parametros','periodoreferenciaparapreciospositivos','D',old.unicoregistro,old.unicoregistro,'D:'||comun.a_texto(old.periodoreferenciaparapreciospositivos),old.periodoreferenciaparapreciospositivos);
     INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_number)
          VALUES ('cvp','parametros','solo_cluster','D',old.unicoregistro,old.unicoregistro,'D:'||comun.a_texto(old.solo_cluster),old.solo_cluster);
+    INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_number)
+         VALUES ('cvp','parametros','umbraligualdad','D',old.unicoregistro,old.unicoregistro,'D:'||comun.a_texto(old.umbraligualdad),old.umbraligualdad);
+    INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_text)
+         VALUES ('cvp','parametros','periodo_empalme','D',old.unicoregistro,old.unicoregistro,'D:'||comun.a_texto(old.periodo_empalme),old.periodo_empalme);
+    INSERT INTO his.his_campos_cvp (esquema,tabla,campo,operacion,concated_pk,pk_bool_1,change_value,old_text)
+         VALUES ('cvp','parametros','periodo_ccc','D',old.unicoregistro,old.unicoregistro,'D:'||comun.a_texto(old.periodo_ccc),old.periodo_ccc);
 END IF;
 
   IF v_operacion<>'D' THEN

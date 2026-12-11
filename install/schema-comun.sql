@@ -148,7 +148,7 @@ DECLARE
   caracteres_permitidos_formula text:=caracteres_permitidos_extendido||'<>=';
   caracteres_permitidos_castellano_formula text:=caracteres_permitidos_castellano||'<>=';
   caracteres_permitidos_json text:=caracteres_permitidos_formula||'{}"\[\]\\|&^~'';';
-  caracteres_permitidos_amplio text:=caracteres_permitidos_castellano_formula||'{}"\[\]\\|&^~'';º³';
+  caracteres_permitidos_amplio text:=caracteres_permitidos_castellano_formula||'{}"\[\]\\|&^~'';º³¹';
   caracteres_permitidos text;
   explicar boolean:=false;
   largo integer;

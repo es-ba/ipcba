@@ -45,7 +45,7 @@ BEGIN
       AND c0.periodo=p.periodoAnterior AND c0.calculo=p.calculoAnterior AND c0.agrupacion=c.agrupacion AND c0.grupo=c.grupo --pk verificada
       AND p0.periodo=p.periodoanterior AND p0.calculo=p.calculoAnterior AND p0.agrupacion=c.agrupacion AND p0.nivel = 0
       AND gp.agrupacion=c.agrupacion AND gp.grupo_padre=vAgrupacion AND c.grupo=gp.grupo;
-  EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalGru_Info_Otro', pTipo:='finalizo');
+  EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalGru_Info_Otro', pTipo:='finalizo', pagrupacion:=vagrupacion);
 
 END;  
 $$;  

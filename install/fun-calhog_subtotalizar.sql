@@ -43,7 +43,7 @@ BEGIN
         AND grupo = vhsub.grupo;
  END LOOP;
    
-EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalHog_Subtotalizar', pTipo:='finalizo');
+EXECUTE Cal_Mensajes(pPeriodo, pCalculo, 'CalHog_Subtotalizar', pTipo:='finalizo', pagrupacion:=pagrupacion);
 
 END;
 $$;

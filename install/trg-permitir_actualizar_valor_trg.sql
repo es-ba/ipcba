@@ -35,7 +35,7 @@ BEGIN
                 r_1.visita=NEW.visita AND 
                 r_1.atributo=NEW.atributo;
            IF vvalor_1 IS NOT NULL THEN
-             RAISE EXCEPTION 'Atributo no alterable no se puede modificar';
+             RAISE EXCEPTION 'Atributo no alterable no se puede modificar % % % % % % ',  NEW.periodo, NEW.producto, NEW.observacion, NEW.informante, NEW.visita, NEW.atributo;
              RETURN NULL;
            ELSE
              vvalido := false;
@@ -51,7 +51,7 @@ BEGIN
                END IF;                
              END LOOP;
              IF vhayquevalidar AND NOT vvalido THEN
-               RAISE EXCEPTION 'El valor ingresado no es válido para este atributo';
+               RAISE EXCEPTION 'El valor ingresado no es válido para este atributo % % % % % % ', NEW.periodo, NEW.producto, NEW.observacion, NEW.informante, NEW.visita, NEW.atributo;
                RETURN NULL;
              END IF;
            END IF;

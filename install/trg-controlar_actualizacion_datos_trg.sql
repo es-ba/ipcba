@@ -21,7 +21,7 @@ BEGIN
     END IF;
     IF (OLD.precio IS DISTINCT FROM NEW.precio) OR (OLD.tipoprecio IS DISTINCT FROM NEW.tipoprecio) OR (OLD.cambio IS DISTINCT FROM NEW.cambio) OR ( OLD.comentariosrelpre IS DISTINCT FROM NEW.comentariosrelpre )THEN
          IF vpositivoinf='N' OR vpositivoform='N' OR  vrazon is NULL  THEN
-             RAISE EXCEPTION ' No es posible modificar los campos de precios cuando el valor de Razon No es Positivo';
+             RAISE EXCEPTION ' No es posible modificar los campos de precios cuando el valor de Razon No es Positivo % % % % % ',  old.periodo, old.producto, old.observacion, old.informante, old.visita;
              RETURN NULL;
          END IF;
     END IF;
@@ -39,7 +39,7 @@ BEGIN
    
     IF OLD.valor IS DISTINCT FROM NEW.valor THEN
       IF vpositivoinf='N' OR vpositivoform='N' OR vrazon is NULL  THEN
-        RAISE EXCEPTION ' No es posible modificar atributos cuando el valor de Razon No es Positivo';
+        RAISE EXCEPTION ' No es posible modificar atributos cuando el valor de Razon No es Positivo % % % % % % ',  old.periodo, old.producto, old.observacion, old.informante, old.visita, old.atributo;
         RETURN NULL;
       END IF; 
     END IF;

@@ -5,5 +5,5 @@ CREATE OR REPLACE FUNCTION ccc.extraer_unidad_medida(
     COST 100
     IMMUTABLE PARALLEL UNSAFE
 AS $BODY$
-SELECT (extraer_rango_edad(rango_edad_str)).unidad_medida;
+SELECT (ccc.extraer_rango_edad(rango_edad_str)).unidad_medida;
 $BODY$;

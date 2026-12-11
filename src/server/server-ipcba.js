@@ -132,12 +132,17 @@ class AppIpcba extends backendPlus.AppBackend{
               skip-content: true
               scripts:
                 prepare:
+                - cvp-db-roles.sql
                 - cvp-db-types.sql
                 - cvp-db-domains.sql
                 - schema-comun.sql
                 - schema-ipcba.sql
                 - schema-his.sql
-                - cvp-db-roles.sql
+                - schema-ccc.sql
+                - fun-extraer_rango_edad.sql
+                - fun-extraer_edad_desde.sql
+                - fun-extraer_edad_hasta.sql
+                - fun-extraer_unidad_medida.sql
                 post-adapt:
                 - fun-cal_canasta_borrar.sql
                 - fun-cal_canasta_valorizar.sql
@@ -219,10 +224,6 @@ class AppIpcba extends backendPlus.AppBackend{
                 - fun-res_cuadro_vc.sql
                 - fun-actualizar_esquema_expo.sql
                 - fun-calculo_borrarcopia.sql
-                - fun-extraer_rango_edad.sql
-                - fun-extraer_edad_desde.sql
-                - fun-extraer_edad_hasta.sql
-                - fun-extraer_unidad_medida.sql
                 - fun-cal_ccc_valorizar.sql
                 - fun-cal_ccc_copiar.sql
                 - fun-cal_ccc_borrar.sql
@@ -265,6 +266,7 @@ class AppIpcba extends backendPlus.AppBackend{
                 - trg-revisar_cambio_trg.sql
                 - trg-setar_renglon_de_cal_mensajes_trg.sql
                 - trg-validar_abrir_cerrar_calculo_trg.sql
+                - trg-validar_abrir_cerrar_calculo_ccc_trg.sql
                 - trg-validar_fechas_visita_trg.sql
                 - trg-validar_habilitado_trg.sql
                 - trg-validar_imputacon_trg.sql
@@ -283,9 +285,16 @@ class AppIpcba extends backendPlus.AppBackend{
                 - trg-verificar_ingresando.sql
                 - trg-verificar_insersion_ultima_visita_trg.sql
                 - trg-verificar_lanzamiento_calculo.sql
+                - trg-verificar_lanzamiento_calculo_ccc.sql
+                - trg-verificar_abierto_ccc.sql
                 - trg-verificar_sincronizacion.sql
                 - trg-verificar_valor_pesos_trg.sql
                 - trg-hisc_parametros_trg.sql
+                - ../node_modules/pg-triggers/lib/table-changes.sql
+                - ../node_modules/pg-triggers/lib/function-changes-trg.sql
+                - schema-ccc-enance.sql
+                - ../node_modules/pg-triggers/lib/enance.sql
+                - trg-changes_trg.sql
                 - vw-bienvenida.sql
                 - vw-gru_grupos.sql
                 - vw-caldiv_vw.sql

@@ -7,6 +7,7 @@ export function periodos_calprodperagr():TableDefinition{
         editable: false,
         name: 'periodos_calprodperagr',
         tableName: 'periodos',
+        sql: {isTable: false},
         fields:[
             {name:'periodo', typeName:'text', nullable:false},
         ],

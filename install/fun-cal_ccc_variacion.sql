@@ -1,5 +1,5 @@
 
-CREATE OR REPLACE FUNCTION Cal_CCC_Variacion(pPeriodo TEXT, pCalculo INTEGER, pAgrupacion TEXT) RETURNS void  
+CREATE OR REPLACE FUNCTION ccc.Cal_CCC_Variacion(pPeriodo TEXT, pCalculo INTEGER, pAgrupacion TEXT) RETURNS void  
      LANGUAGE plpgsql SECURITY DEFINER  
      AS $$      
  

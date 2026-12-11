@@ -2,7 +2,7 @@
 
 -- DROP FUNCTION IF EXISTS ccc.cal_ccc_valorizar(text, integer, text);
 
-CREATE OR REPLACE FUNCTION Cal_CCC_Valorizar(
+CREATE OR REPLACE FUNCTION ccc.Cal_CCC_Valorizar(
     pPeriodo Text, 
     pCalculo Integer, 
     pAgrupacion Text)

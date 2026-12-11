@@ -33,7 +33,7 @@ BEGIN
     END IF;
     IF NEW.ingresador IS NOT NULL THEN --Ver porque el código se pone automáticamente
       SELECT SoloIngresaIngresador INTO vSoloIngresaIngresador
-        FROM Parametros
+        FROM cvp.Parametros
         WHERE unicoregistro;
       IF vSoloIngresaIngresador='S' THEN
         vlabor:=cvp.recupera_labor(NEW.ingresador,'I');

@@ -21,6 +21,7 @@ export const productos_ccc = (): TableDefinition => {
       { references: 'unidades', fields: [{ source: 'unidad_de_medida', target: 'unidad' }] },
     ],
     sql: {
+        isTable: true,
       from: `(select p.producto as producto, case when esproducto_ipc then cp.nombreproducto else p.nombreproducto end as nombreproducto,
               p.unidad_normal, p.cantidad, p.factor_correccion, p.unidad_de_medida, p.esproducto_ipc
               from ccc.productos_ccc p

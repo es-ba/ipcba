@@ -6,6 +6,7 @@ export function parametros_propiedades():TableDefinition{
     return {
         editable: false,
         name: 'parametros_propiedades',
+        schema:'ccc',
         fields: [
             {name:'nombreparametro', typeName:'text', nullable: false, title: 'nombre parametro'},
             {name:'usa_perfil_edad', typeName:'boolean', nullable: false},

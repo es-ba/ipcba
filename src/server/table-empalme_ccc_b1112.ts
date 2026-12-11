@@ -6,6 +6,7 @@ export function empalme_ccc_b1112():TableDefinition{
     return {
         editable: false,
         name: 'empalme_ccc_b1112',
+        schema:'ccc',
         fields: [
             {name:'agrupacion_b1112', typeName:'text', nullable: false},
             {name:'grupo_b1112', typeName:'text', nullable: false},
