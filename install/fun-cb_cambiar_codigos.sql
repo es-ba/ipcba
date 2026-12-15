@@ -53,7 +53,6 @@ ALTER TABLE prerep           DISABLE TRIGGER hisc_trg;
 ALTER TABLE prodatr          DISABLE TRIGGER hisc_trg;
 ALTER TABLE relatr           DISABLE TRIGGER hisc_trg;
 ALTER TABLE relpre           DISABLE TRIGGER hisc_trg;
-ALTER TABLE variedades       DISABLE TRIGGER hisc_trg;
 ALTER TABLE novpre           DISABLE TRIGGER hisc_trg;
 
 for vListaProductos in cListaProductos loop
@@ -90,7 +89,6 @@ ALTER TABLE prerep           ENABLE TRIGGER hisc_trg;
 ALTER TABLE prodatr          ENABLE TRIGGER hisc_trg;
 ALTER TABLE relatr           ENABLE TRIGGER hisc_trg;
 ALTER TABLE relpre           ENABLE TRIGGER hisc_trg;
-ALTER TABLE variedades       ENABLE TRIGGER hisc_trg;
 ALTER TABLE novpre           ENABLE TRIGGER hisc_trg;
 vtermino:= current_timestamp;
 raise notice 'El lote %, comenzó: %; terminó: %; demoró %', plote, vcomenzo, vtermino, vtermino - vcomenzo;
