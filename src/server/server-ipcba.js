@@ -1429,6 +1429,7 @@ class AppIpcba extends backendPlus.AppBackend{
             {name: 'hojaderutasupervisor', path: __dirname},
             {name: 'hdrexportarefectivossinprecio', path: __dirname},
             {name: 'calgru', path: __dirname},
+            {name: 'calgru_b1112', path: __dirname},
             {name: 'calgru_vw', path: __dirname},
             {name: 'calgru_b1112_b21_vw', path: __dirname},
             {name: 'calgru_base', path: __dirname},
@@ -1556,6 +1557,7 @@ class AppIpcba extends backendPlus.AppBackend{
             {name: 'generos', path: __dirname},
             {name: 'calculos_ccc', path: __dirname},
             {name: 'valorizacion_canasta_ccc', path: __dirname},
+            {name: 'hogpargru', path: __dirname},
         ]);
     }
 }
