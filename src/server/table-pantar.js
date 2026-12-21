@@ -22,7 +22,7 @@ module.exports = function(context){
         primaryKey:['panel','tarea'],
         hiddenColumns:['grupozonal','panel2009','tamannosupervision'],
         constraints:[
-            {constraintType:'unique', fields:['tarea','grupozonal','panel2009']},
+            {constraintType:'unique', consName:'pantar_tarea_key', fields:['tarea','grupozonal','panel2009']},
         ]
         
     },context);

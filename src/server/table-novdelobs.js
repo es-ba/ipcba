@@ -28,7 +28,7 @@ module.exports = function(context){
             {name:'comentarios'                      , typeName:'text', dataLength:200                                           , inTable:true},
         ],
         sortColumns:[{column:'periodo', order:-1}],
-        primaryKey:['periodo','producto','informante','observacion', 'visita'],
+        primaryKey:['periodo','producto','observacion','informante', 'visita'],
         foreignKeys:[
             {references:'informantes', fields:['informante']},
             {references:'periodos', fields:['periodo']},

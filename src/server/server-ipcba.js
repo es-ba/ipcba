@@ -236,6 +236,7 @@ class AppIpcba extends backendPlus.AppBackend{
                 - tablas-sin-definicion.sql
                 - columnas-sin-definicion.sql
                 - tipos-columnas.sql
+                - restricciones-e-indices.sql
                 - his-tablas.sql
                 - trg-actualizar_periodo_panelrotativo_trg.sql
                 - trg-actualizar_tarea_encuestador_trg.sql
@@ -482,6 +483,7 @@ class AppIpcba extends backendPlus.AppBackend{
                 - fun-voypor.sql
                 - fun-get_app_user.sql
                 - fun-semver_to_decimal.sql
+                - permisos.sql
           logo:
             path: client/img
         `);

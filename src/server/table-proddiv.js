@@ -30,9 +30,9 @@ module.exports = function(context){
             {references:'divisiones', fields:['division']},
         ],
         constraints:[
-            {constraintType:'unique', fields:['producto', 'sindividir']},
-            {constraintType:'unique', fields:['producto','incluye_supermercados']},
-            {constraintType:'unique', fields:['producto','incluye_tradicionales']}
+            {constraintType:'unique', consName:'Puede existir solo una division sin tipo de informante', fields:['producto', 'sindividir']},
+            {constraintType:'unique', consName:'unica division que incluye supermercados', fields:['producto','incluye_supermercados']},
+            {constraintType:'unique', consName:'unica division que incluye tradicionales', fields:['producto','incluye_tradicionales']}
         ]
     },context);
 }

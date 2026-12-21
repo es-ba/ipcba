@@ -20,7 +20,7 @@ export const calprodperagr = (): TableDefinition => {
       { name: 'peso_bruto', typeName: 'double' },
       { name: 'valorprod', typeName: 'double' }
     ],
-    primaryKey: ['periodo', 'calculo', 'producto', 'agrupacion'],
+    primaryKey: ['periodo', 'calculo', 'producto', 'agrupacion', 'perfil'],
     foreignKeys: [
       { references: 'agrupaciones_ccc', fields: ['agrupacion'] },
       { references: 'calculos_def', fields: ['calculo'] },

@@ -29,7 +29,7 @@ export const personal = (context: Context): TableDefinition => {
       { references: 'instalaciones', fields: ['id_instalacion'] },
     ],
     constraints: [
-      { constraintType: 'unique', fields: ['username'] },
+      { constraintType: 'unique', consName: 'personal_username_uk', fields: ['username'] },
     ]
   };
 }

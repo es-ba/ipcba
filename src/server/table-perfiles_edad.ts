@@ -16,7 +16,7 @@ export function perfiles_edad():TableDefinition{
         ],
         primaryKey: ['perfil_edad'],
         constraints: [
-            {constraintType: 'unique', consName: 'debe haber un único rango de edad', fields: ['edad']},
+            {constraintType: 'unique', consName: 'perfiles_edad_uk', fields: ['edad']},
             {constraintType: 'check', consName: 'rango de edades válido para perfiles_edad', expr: `edad ~ '^(?:1\s+año|(?:[02-9]\d*|\d{2,})\s+años)$'::text OR edad ~ '^\d+-\d+\s+(?:años|meses)$'::text OR edad ~ '^≥\s\d+\s+(?:años)$'::text OR edad ~ '^<\s\d+\s+(?:años)$'::text OR edad ~ '^>\s\d+\s+(?:años)$'::text`},
         ],
     }

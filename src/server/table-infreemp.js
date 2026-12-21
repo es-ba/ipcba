@@ -20,7 +20,7 @@ module.exports = function(context){
             {name:'reemplazo'                  , typeName:'integer'                              , allow:{update:puedeEditar}},
             {name:'alta_fec'                   , typeName:'timestamp', defaultDbValue:"now()"                            , allow:{update:false}},
         ],
-        primaryKey:['informante', 'direccionalternativa'],
+        primaryKey:['id_informante_reemplazante'],
         foreignKeys:[
             {references:'informantes', fields:['informante']},
         ]

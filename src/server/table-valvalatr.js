@@ -26,7 +26,7 @@ module.exports = function(context){
             ]},
         ],
         constraints:[
-            {constraintType:'unique', fields:['producto','atributo','valor','validar']}
+            {constraintType:'unique', consName:'valvalatr_uk', fields:['producto','atributo','valor','validar']}
         ]
 
     },context);

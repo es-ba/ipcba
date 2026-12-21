@@ -22,7 +22,7 @@ export const perfiles = (): TableDefinition => {
     ],
     primaryKey: ['perfil'],
     constraints: [
-      { constraintType: 'unique', consName: 'debe haber un unico tipo, genero y edad', fields: ['tipo', 'genero', 'edad'] },
+      { constraintType: 'unique', consName: 'perfiles_uk', fields: ['tipo', 'genero', 'edad'] },
       { constraintType: 'check', consName: 'tipo debe ser Lactante, Menor o Adulto', expr: `tipo = ANY (ARRAY['Lactante'::text, 'Menor'::text, 'Adulto'::text])` },
       { constraintType: 'check', consName: 'género debe ser Varón, Mujer, Embarazo o Lactancia', expr: `genero = ANY (ARRAY['Varón'::text, 'Mujer'::text, 'Embarazo'::text, 'Lactancia'::text])` },
       { constraintType: 'check', consName: 'rango de edades válido', expr: `edad ~ '^(?:1\s+año|(?:[2-9]\d*|\d{2,})\s+años)$'::text OR edad ~ '^\d+-\d+\s+(?:años|meses)$'::text OR edad ~ '^≥\s\d+\s+(?:años)$'::text` },

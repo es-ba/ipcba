@@ -45,6 +45,7 @@ export const relvis = (context: Context): TableDefinition => {
       { name: 'token_relevamiento', typeName: 'text', allow: { update: puedeEditarToken } },
     ],
     primaryKey: ['periodo', 'informante', 'visita', 'formulario'],
+    constraints: [{constraintType: 'unique', consName: 'relvis_ukey', fields: ['periodo','informante','formulario','ultima_visita']}],
     sortColumns: [{ column: 'direccion' }, { column: 'orden' }, { column: 'visita' }],
     foreignKeys: [
       { references: 'formularios', fields: ['formulario'] },

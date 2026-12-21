@@ -53,6 +53,7 @@ export const relpre = (context:Context):TableDefinition => {
             {name:'validar_pav_y_o'              , typeName:'boolean'                              , visible:false          , inTable: false},
         ],
         primaryKey:['periodo','producto','observacion','informante','visita'],
+        constraints: [{constraintType: 'unique', consName: 'relpre_ukey', fields: ['periodo','producto','observacion','informante','ultima_visita']}],
         foreignKeys:[
             {references:'informantes', fields:['informante']},
             {references:'periodos', fields:['periodo']},
