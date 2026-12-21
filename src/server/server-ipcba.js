@@ -480,6 +480,8 @@ class AppIpcba extends backendPlus.AppBackend{
                 - fun-tmp_validar_abrir_cerrar_calculo_trg.sql
                 - fun-validar_unidadmedidaabreviada.sql
                 - fun-voypor.sql
+                - fun-get_app_user.sql
+                - fun-semver_to_decimal.sql
           logo:
             path: client/img
         `);

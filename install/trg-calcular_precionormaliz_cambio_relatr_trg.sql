@@ -22,6 +22,8 @@ BEGIN
       WHERE  a.periodo=NEW.periodo AND a.informante=NEW.informante AND a.visita=NEW.visita 
         AND  a.producto=NEW.producto AND a.observacion=NEW.observacion and a.valor is distinct from a.valor_1; 
 
+   --raise notice 'periodo % informante % Visita % producto % observacion %', new.periodo,new.informante,new.visita,new.producto,new.observacion;
+
     UPDATE cvp.relpre  
       SET precionormalizado=NULL, cambio = vcambio
       WHERE periodo=NEW.periodo AND informante=NEW.informante 
