@@ -10,9 +10,9 @@
     "install"
   ],
   "dependencies": {
-    "@material-ui/core": "4.11.2",
+    "@material-ui/core": "4.12.4",
     "@material-ui/icons": "~4.11.2",
-    "@material-ui/lab": "4.0.0-alpha.58",
+    "@material-ui/lab": "4.0.0-alpha.61",
     "ajax-best-promise": "^0.3.7",
     "backend-plus": "^2.7.2",
     "best-globals": "^2.2.2",
