@@ -1565,10 +1565,10 @@ function TpAnterior(props:{relPre:RelPre, razonPositiva: boolean}){
                     </div>
                     <div className="detalle-blanqueo-atributos">
                         {relPre.atributos.map((atributo:RelAtr)=>
-                            <>
+                            <React.Fragment key={atributo.atributo}>
                                 <div className="nombre-atributo-blanqueado">{estructura.atributos[atributo.atributo].nombreatributo}</div>
                                 <div className="atributo-anterior-blanqueado" atributo-a-m="si">{atributo.valoranteriorblanqueado}</div>
-                            </>
+                            </React.Fragment>
                         )}
                     </div>
                 </div>
@@ -1673,7 +1673,7 @@ var PreciosRow = React.memo(function PreciosRow(props:{
                     <div className="tipo-precio-anterior">
                         <TpAnterior relPre={relPre} razonPositiva={props.razonPositiva}/>
                     </div>
-                    <div className="precio-anterior" precio-anterior style={{width: "100%", overflow: badgeCondition?'unset':'hidden'}}>
+                    <div className="precio-anterior" precio-anterior="si" style={{width: "100%", overflow: badgeCondition?'unset':'hidden'}}>
                         {render4scroll?                                
                             <span>{precioAnteriorAMostrar}</span>
                         :
