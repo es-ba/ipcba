@@ -819,9 +819,25 @@ class AppIpcba extends backendPlus.AppBackend{
             //"default/css/ejemplo-precios.css",
             //"img/logo.png",
             //"img/logo-dm.png",
-            "img/main-loading.gif",
-            "client-setup"
+            "img/main-loading.gif"
+            // client-setup no va en el caché: my-ajax.js lo guarda en localStorage (setup) y lo usa si no hay red;
+            // en el caché del service worker quedaría fijo el del usuario que instaló, aun con red
         ].concat(especifico);
+        // lo que carga la página sale de clientIncludes, así el caché no queda atrás de lo que se pide:
+        // respeta devel.useFileDevelopment (archivos de desarrollo) y suma el estilo del skin cuando existe, igual que mainPage de backend-plus
+        var skin = be.config['client-setup'].skin;
+        var agregarAlCache = function(recurso){
+            if(recurso && !jsonResult.cache.includes(recurso)) jsonResult.cache.push(recurso);
+        };
+        be.clientIncludesCompleted(null).forEach(function(inclusion){
+            agregarAlCache(inclusion.href || inclusion.src);
+            if(inclusion.type=='css' && skin && be.activeSkinFiles){
+                var sinExtension = inclusion.href.replace(/\.[^./]*$/, '');
+                if(['.css', '.styl'].some(extension=>be.activeSkinFiles.has(sinExtension + extension))){
+                    agregarAlCache(skin + '/' + inclusion.href);
+                }
+            }
+        });
         jsonResult.defaultFallback="offline";
         return jsonResult
     }
