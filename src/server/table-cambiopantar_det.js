@@ -18,8 +18,8 @@ module.exports = function(context){
             {name:'tarea'           , typeName:'integer'  , nullable:false, allow:{update:puedeEditar}},
             {name:'panel_nuevo'     , typeName:'integer'  , nullable:false, allow:{update:puedeEditar}},
             {name:'tarea_nueva'     , typeName:'integer'  , nullable:false, allow:{update:puedeEditar}},
-            {name:'cantorigen'      , typeName:'integer'                  , allow:{update:false}},
-            {name:'cantdestino'     , typeName:'integer'                  , allow:{update:false}},
+            {name:'cantorigen'      , typeName:'integer'                  , allow:{update:false}, inTable:false},
+            {name:'cantdestino'     , typeName:'integer'                  , allow:{update:false}, inTable:false},
         ],
         primaryKey:['id_lote','periodo','informante','panel','tarea'],
         foreignKeys:[

@@ -285,3 +285,8 @@ RETURN NEW;
 END;
 $BODY$
   LANGUAGE plpgsql VOLATILE SECURITY DEFINER;
+
+ALTER TABLE IF EXISTS cvp.caldiv DROP CONSTRAINT IF EXISTS caltipoinf_pkey;
+
+ALTER TABLE IF EXISTS cvp.caldiv
+    ADD CONSTRAINT caldiv_pkey PRIMARY KEY (periodo, calculo, producto, division);

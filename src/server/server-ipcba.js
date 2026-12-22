@@ -1555,6 +1555,7 @@ class AppIpcba extends backendPlus.AppBackend{
             {name: 'calculos_ccc', path: __dirname},
             {name: 'valorizacion_canasta_ccc', path: __dirname},
             {name: 'hogpargru', path: __dirname},
+            {name: 'users', path: __dirname},
         ]);
     }
 }
