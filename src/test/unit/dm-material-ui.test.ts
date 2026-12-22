@@ -9,42 +9,44 @@ import * as ReactDOM from "react-dom";
 import * as ReactDOMServer from "react-dom/server";
 import {
     CircularProgress, Fab, IconButton, Paper, SvgIcon, Switch, Table, TableBody, TableCell, TableHead, TableRow, Zoom,
-    useScrollTrigger
-} from "@material-ui/core";
-import { createStyles, makeStyles, Theme, ServerStyleSheets } from "@material-ui/core/styles";
+    ThemeProvider, createTheme, useScrollTrigger
+} from "@mui/material";
 
 /* Material-UI en el DM
- * El DM no usa el paquete de node: el navegador recibe los bundles UMD (lib/material-ui.*.js y lib/material-styles.*.js)
- * y adapt.ts los registra como "@material-ui/core" y "@material-ui/core/styles".
- * Estos tests cubren lo que puede romperse al actualizar la librería: que los bundles carguen y expongan lo que usa el DM,
- * y que los componentes y los estilos (makeStyles) rendericen lo esperado. Ante una migración de versión, ajustar los imports de arriba.
+ * El DM no usa el paquete de node: el navegador recibe el bundle UMD (lib/material-ui.*.js) y adapt.ts lo registra como "@mui/material".
+ * Estos tests cubren lo que puede romperse al actualizar la librería: que el bundle cargue y exponga lo que usa el DM,
+ * que el servidor lo encuentre donde lo busca, y que los componentes y el tema rendericen lo esperado.
  */
 
 const RAIZ:string = path.resolve(__dirname, "../../../../");
 const FUENTE_DM:string = path.join(RAIZ, "src/unlogged/ejemplo-precios.tsx");
+const MODULO:string = "@mui/material";
 
 type Exposicion = {[nombre:string]:unknown};
-type NavegadorSimulado = {window:{MaterialUI?:Exposicion, MaterialStyles?:Exposicion}, MaterialUI?:Exposicion};
 
-function leerModulo(archivo:string):string{
-    return fs.readFileSync(path.join(RAIZ, "node_modules", archivo), "utf8");
+/** la carpeta de los bundles, como la arma backend-plus con module '@mui/material' y modPath '../umd' (ver clientIncludes en server-ipcba.js) */
+function carpetaUmd():string{
+    return path.resolve(path.dirname(require.resolve(MODULO)), "../umd");
 }
 
-/** carga los bundles como los carga el navegador (script suelto, sin require) y devuelve lo que dejan en window */
-function cargarBundles(variante:"production.min"|"development"):NavegadorSimulado{
-    var navegador:NavegadorSimulado = {window:{}};
-    var contexto:vm.Context = vm.createContext({React, ReactDOM, window:navegador.window, console});
-    vm.runInContext(leerModulo(`@material-ui/core/umd/material-ui.${variante}.js`), contexto, {filename:`material-ui.${variante}.js`});
-    navegador.window.MaterialUI = navegador.MaterialUI = contexto.MaterialUI as Exposicion;
-    vm.runInContext(leerModulo(`material-styles/dist/material-styles.${variante}.js`), contexto, {filename:`material-styles.${variante}.js`});
-    return navegador;
+/** carga el bundle como lo carga el navegador (script suelto, sin require) y devuelve lo que deja en window */
+function cargarBundle(variante:"production.min"|"development"):Exposicion{
+    var ventana:{MaterialUI?:Exposicion} = {};
+    var contexto:vm.Context = vm.createContext({React, ReactDOM, window:ventana, console});
+    var archivo:string = path.join(carpetaUmd(), `material-ui.${variante}.js`);
+    vm.runInContext(fs.readFileSync(archivo, "utf8"), contexto, {filename:archivo});
+    return contexto.MaterialUI as Exposicion;
 }
 
 /** nombres que el DM importa de una librería, leídos de su código fuente para que el test siga lo que se usa de verdad */
 function importadosDeLaFuente(fuente:string, modulo:string):string[]{
     var bloque = new RegExp(`import\\s*\\{([^}]*)\\}\\s*from\\s*["']${modulo}["']`).exec(fuente);
     Assert.ok(bloque, `no se encontró el import de ${modulo}`);
-    return bloque![1].replace(/\/\/.*$/gm, "").split(",").map(n=>n.trim()).filter(n=>n!="" && n!="Theme");
+    return bloque![1].replace(/\/\/.*$/gm, "").split(",").map(n=>n.trim()).filter(n=>n!="");
+}
+
+function renderizar(elemento:React.ReactElement):string{
+    return ReactDOMServer.renderToStaticMarkup(elemento);
 }
 
 describe("DM: Material-UI", function(){
@@ -54,50 +56,53 @@ describe("DM: Material-UI", function(){
         fuente = fs.readFileSync(FUENTE_DM, "utf8");
     });
 
-    describe("bundles que recibe el navegador", function(){
+    describe("bundle que recibe el navegador", function(){
+        it("están los archivos que publica el servidor", function(){
+            ["material-ui.production.min.js", "material-ui.development.js"].forEach(archivo=>{
+                Assert.ok(fs.existsSync(path.join(carpetaUmd(), archivo)), archivo);
+            });
+        });
         (["production.min", "development"] as const).forEach(variante=>{
             describe(variante, function(){
-                var navegador:NavegadorSimulado;
+                var ui:Exposicion;
                 before(function(){
-                    navegador = cargarBundles(variante);
+                    ui = cargarBundle(variante);
                 });
-                it("exponen window.MaterialUI y window.MaterialStyles", function(){
-                    Assert.ok(navegador.window.MaterialUI);
-                    Assert.ok(navegador.window.MaterialStyles);
+                it("expone window.MaterialUI", function(){
+                    Assert.ok(ui);
                 });
-                it("MaterialUI tiene todo lo que ejemplo-precios importa de @material-ui/core", function(){
-                    var faltantes = importadosDeLaFuente(fuente, "@material-ui/core").filter(n=>navegador.window.MaterialUI![n] == null);
+                it("tiene todo lo que ejemplo-precios importa de Material-UI", function(){
+                    var faltantes = importadosDeLaFuente(fuente, MODULO).filter(n=>ui[n] == null);
                     Assert.deepStrictEqual(faltantes, []);
                 });
-                it("MaterialStyles tiene lo que ejemplo-precios importa de @material-ui/core/styles", function(){
-                    var faltantes = importadosDeLaFuente(fuente, "@material-ui/core/styles").filter(n=>navegador.window.MaterialStyles![n] == null);
-                    Assert.deepStrictEqual(faltantes, []);
-                });
-                it("makeStyles y los componentes se pueden usar con el React del navegador", function(){
-                    var ui = navegador.window.MaterialUI!;
-                    var estilos = navegador.window.MaterialStyles!;
-                    var useEstilos = (estilos.makeStyles as (def:{[clase:string]:{[prop:string]:string|number}})=>()=>{[clase:string]:string})({root:{width:"100%"}});
-                    var Prueba = function(){
-                        var clases = useEstilos();
-                        return React.createElement(ui.Paper as React.ComponentType<{className:string}>, {className:clases.root}, "hola");
+                it("los componentes y el tema funcionan con el React del navegador", function(){
+                    var tema = (ui.createTheme as typeof createTheme)({palette:{primary:{main:"#3f51b5"}}});
+                    // el bundle usa useLayoutEffect, que en el servidor React avisa que no hace nada; en el navegador sí
+                    var errorOriginal = console.error;
+                    console.error = (...args:unknown[])=>{
+                        if(!/useLayoutEffect does nothing on the server/.test(String(args[0]))) errorOriginal(...args);
                     };
-                    var html = ReactDOMServer.renderToStaticMarkup(React.createElement(Prueba));
-                    Assert.ok(/class="[^"]*MuiPaper-root[^"]*(makeStyles-root-|jss)\d+/.test(html), html);
+                    var html:string;
+                    try{
+                        html = renderizar(React.createElement(ui.ThemeProvider as typeof ThemeProvider, {theme:tema},
+                            React.createElement(ui.Paper as typeof Paper, {children:"hola"})
+                        ));
+                    }finally{
+                        console.error = errorOriginal;
+                    }
+                    Assert.ok(/class="[^"]*MuiPaper-root[^"]*"[^>]*>hola<\/div>/.test(html), html);
                 });
             });
         });
     });
 
     describe("lo que usa el DM, renderizado", function(){
-        function renderizar(elemento:React.ReactElement):string{
-            return ReactDOMServer.renderToStaticMarkup(elemento);
-        }
         it("Paper, IconButton, Fab y Switch", function(){
-            Assert.ok(/<div class="MuiPaper-root[^"]*"[^>]*>hola<\/div>/.test(renderizar(React.createElement(Paper, null, "hola"))));
-            var boton = renderizar(React.createElement(IconButton, {"aria-label":"borrar"}, "x"));
-            Assert.ok(/<button[^>]*class="MuiButtonBase-root MuiIconButton-root"[^>]*aria-label="borrar"/.test(boton) || /<button[^>]*aria-label="borrar"[^>]*class="MuiButtonBase-root MuiIconButton-root"/.test(boton), boton);
-            Assert.ok(/MuiFab-root/.test(renderizar(React.createElement(Fab, {color:"primary", size:"small", children:"+"}))));
-            var interruptor = renderizar(React.createElement(Switch, {checked:true, onChange:()=>{}}));
+            Assert.ok(/<div class="[^"]*MuiPaper-root[^"]*"[^>]*>hola<\/div>/.test(renderizar(React.createElement(Paper, null, "hola"))));
+            var boton = renderizar(React.createElement(IconButton, {"aria-label":"borrar", children:"x"}));
+            Assert.ok(/<button[^>]*class="[^"]*MuiIconButton-root[^"]*"[^>]*aria-label="borrar"/.test(boton) || /<button[^>]*aria-label="borrar"[^>]*class="[^"]*MuiIconButton-root[^"]*"/.test(boton), boton);
+            Assert.ok(/MuiFab-root/.test(renderizar(React.createElement(Fab, {color:"secondary", size:"small", children:"+"}))));
+            var interruptor = renderizar(React.createElement(Switch, {checked:true, onChange:()=>{}, color:"primary"}));
             Assert.ok(/MuiSwitch-root/.test(interruptor) && /checked/.test(interruptor), interruptor);
         });
         it("Table con encabezado y filas", function(){
@@ -105,8 +110,8 @@ describe("DM: Material-UI", function(){
                 React.createElement(TableHead, null, React.createElement(TableRow, null, React.createElement(TableCell, null, "producto"))),
                 React.createElement(TableBody, null, React.createElement(TableRow, null, React.createElement(TableCell, null, "arroz")))
             ));
-            Assert.ok(/<table class="MuiTable-root">/.test(html), html);
-            Assert.ok(/<thead class="MuiTableHead-root">/.test(html) && /<tbody class="MuiTableBody-root">/.test(html), html);
+            Assert.ok(/<table class="[^"]*MuiTable-root[^"]*">/.test(html), html);
+            Assert.ok(/<thead class="[^"]*MuiTableHead-root[^"]*">/.test(html) && /<tbody class="[^"]*MuiTableBody-root[^"]*">/.test(html), html);
             Assert.ok(/<th[^>]*MuiTableCell-head[^>]*>producto<\/th>/.test(html), html);
             Assert.ok(/<td[^>]*MuiTableCell-body[^>]*>arroz<\/td>/.test(html), html);
         });
@@ -115,36 +120,30 @@ describe("DM: Material-UI", function(){
             Assert.ok(/<svg[^>]*MuiSvgIcon-root[^>]*viewBox="0 0 24 24"[^>]*><path d="M0 0h24v24H0z"><\/path><\/svg>/.test(icono), icono);
             Assert.ok(/role="progressbar"/.test(renderizar(React.createElement(CircularProgress))));
         });
-        it("ScrollTop: useScrollTrigger y Zoom esconden el botón y makeStyles genera los estilos fijos", function(){
+        it("ScrollTop: useScrollTrigger y Zoom esconden el botón, y el tema da el espaciado", function(){
             // mismo patrón que ScrollTop de ejemplo-precios.tsx
-            var useEstilos = makeStyles((theme:Theme)=>createStyles({
-                root:{position:"fixed", bottom:theme.spacing(2), right:theme.spacing(2)}
-            }));
+            var tema = createTheme();
             var ScrollTop = function(props:{children:React.ReactNode}){
-                var clases = useEstilos();
                 var trigger:boolean = useScrollTrigger({disableHysteresis:true, threshold:100});
-                return React.createElement(Zoom, {in:trigger, children:React.createElement("div", {role:"presentation", className:clases.root}, props.children)});
+                return React.createElement(Zoom, {in:trigger, children:React.createElement("div", {
+                    role:"presentation", style:{position:"fixed", bottom:tema.spacing(2), right:tema.spacing(2)}
+                }, props.children)});
             };
-            var hojas = new ServerStyleSheets();
-            var html = renderizar(hojas.collect(React.createElement(ScrollTop, null, "arriba")));
-            var css = hojas.toString();
-            Assert.ok(/<div role="presentation" class="makeStyles-root-\d+"[^>]*>arriba<\/div>/.test(html), html);
-            Assert.ok(/visibility:\s*hidden|visibility: hidden/.test(html), `sin scroll el botón debe estar escondido: ${html}`);
-            Assert.ok(/position:\s*fixed/.test(css) && /bottom:\s*16px/.test(css) && /right:\s*16px/.test(css), css);
+            var html = renderizar(React.createElement(ScrollTop, null, "arriba"));
+            Assert.ok(/<div[^>]*role="presentation"[^>]*>arriba<\/div>/.test(html), html);
+            Assert.ok(/position:fixed;bottom:16px;right:16px/.test(html), html);
+            Assert.ok(/visibility:\s*hidden/.test(html), `sin scroll el botón debe estar escondido: ${html}`);
         });
-        it("makeStyles con estilos fijos (tabla y botones de la hoja de ruta)", function(){
-            var useEstilos = makeStyles({
-                root:{width:"100%", overflowX:"auto"},
-                table:{minWidth:650}
-            });
-            var Prueba = function(){
-                var clases = useEstilos();
-                return React.createElement("div", {className:clases.root}, React.createElement("span", {className:clases.table}));
-            };
-            var hojas = new ServerStyleSheets();
-            renderizar(hojas.collect(React.createElement(Prueba)));
-            var css = hojas.toString();
-            Assert.ok(/width:\s*100%/.test(css) && /overflow-x:\s*auto/.test(css) && /min-width:\s*650px/.test(css), css);
+        it("el tema del DM conserva los colores de Material-UI 4", function(){
+            // misma paleta que THEME de ejemplo-precios.tsx: la 5 trae otra por defecto
+            var tema = createTheme({palette:{primary:{main:"#3f51b5"}, secondary:{main:"#f50057"}}});
+            var html = renderizar(React.createElement(ThemeProvider, {theme:tema},
+                React.createElement(Fab, {color:"secondary", children:"+"}),
+                React.createElement(Switch, {color:"primary", checked:true, onChange:()=>{}})
+            ));
+            Assert.ok(/#f50057/i.test(html), `el botón secundario debe usar #f50057: ${html}`);
+            Assert.ok(/#3f51b5/i.test(html), `el interruptor primario debe usar #3f51b5: ${html}`);
+            Assert.ok(!/#1976d2|#9c27b0/i.test(html), `quedaron colores de la paleta por defecto de la 5: ${html}`);
         });
     });
 });

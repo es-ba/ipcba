@@ -28,7 +28,7 @@ Las tablas siguen la convención de `backend-plus`: cada tabla tiene su archivo 
 
 - **Backend**: Node.js, `backend-plus` como framework base (autenticación, tablas, procedimientos, API REST).
 - **Lenguaje**: mezcla de **JavaScript** (la mayor parte del backend, incluidos `server-ipcba.js` y `procedures-ipcba.js`) y **TypeScript** 5.9 (tablas más nuevas, DM, parte del cliente y tests). `tsc` sólo compila y controla los `.ts`/`.tsx`; los `.js` no tienen ningún control de tipos.
-- **Frontend**: pantallas estándar de backend-plus (grillas editables) y pantallas en **React** 17 con Material-UI 4 y Redux (DM y hoja de ruta).
+- **Frontend**: pantallas estándar de backend-plus (grillas editables) y pantallas en **React** 17 con Material-UI 5 (`@mui/material`) y Redux (DM y hoja de ruta).
 - **Base de datos**: PostgreSQL. Esquemas `cvp` (principal), `ccc` (canastas), `ipcba` (usuarios), `his` (historial), `precios_app` y `comun`. El dueño de los objetos es `cvpowner`.
 
 ---

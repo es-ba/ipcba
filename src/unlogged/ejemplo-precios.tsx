@@ -26,10 +26,10 @@ var clsx: (<T>(a1:string|T, a2?:T)=> string) = clsxx;
 var memoize:typeof memoizeBadTyped.default = memoizeBadTyped;
 
 import {
-    CircularProgress, CssBaseline, Fab, 
+    CircularProgress, CssBaseline, Fab,
     IconButton, Paper, useScrollTrigger, SvgIcon, Switch, Table, TableBody, TableCell, TableHead, TableRow, Zoom,
-} from "@material-ui/core";
-import { createStyles, makeStyles, Theme} from '@material-ui/core/styles';
+    createTheme, ThemeProvider
+} from "@mui/material";
 import { Store } from "redux";
 
 type CommonAttributes = {className?:string,style?:React.CSSProperties,id?:string} // CSSProperties
@@ -846,6 +846,8 @@ const DEFAULT_ERROR_COLOR   ="#f44336";
 const SECONDARY_COLOR ="#f50057";
 const COLOR_ADVERTENCIAS = "rgb(255, 147, 51)";
 const COLOR_PENDIENTES = "rgb(63, 81, 181)";
+// la paleta que Material-UI 4 traía por defecto; la 5 trae otra
+const THEME = createTheme({palette:{primary:{main:PRIMARY_COLOR}, secondary:{main:SECONDARY_COLOR}}});
 var CHECK = '✓';
 
 type Styles = React.CSSProperties;
@@ -862,15 +864,11 @@ function adaptAtributoDataTypes(attrDataType:AtributoDataTypes):InputTypes{
     return adapter[attrDataType]
 }
 
-const useStylesScrollTop = makeStyles((theme: Theme) =>
-    createStyles({
-        root: {
-            position: 'fixed',
-            bottom: theme.spacing(2),
-            right: theme.spacing(2),
-        },
-    }),
-);
+const SCROLL_TOP_STYLE:React.CSSProperties = {
+    position: 'fixed',
+    bottom: THEME.spacing(2),
+    right: THEME.spacing(2),
+};
 
 const handleScroll = () => () => {
     window.scroll({behavior:'smooth', top:0, left:0})
@@ -879,7 +877,6 @@ const handleScroll = () => () => {
 
 function ScrollTop(props: any) {
     const { children } = props;
-    const classes = useStylesScrollTop();
     // Note that you normally won't need to set the window ref as useScrollTrigger
     // will default to window.
     // This is only being set here because the demo is in an iframe.
@@ -889,7 +886,7 @@ function ScrollTop(props: any) {
     });
     return (
         <Zoom in={trigger}>
-            <div onClick={handleScroll()} role="presentation" className={classes.root}>
+            <div onClick={handleScroll()} role="presentation" style={SCROLL_TOP_STYLE}>
                 {children}
             </div>
         </Zoom>
@@ -2339,21 +2336,14 @@ function InformanteRow(props:{informante:RelInf}){
     )
 }
 
-const useStylesTable = makeStyles({
-    root: {
-      width: '100%',
-      overflowX: 'auto',
-    },
-    table: {
-      minWidth: 650,
-    },
-  });
+const TABLE_ROOT_STYLE:React.CSSProperties = {
+    width: '100%',
+    overflowX: 'auto',
+};
 
-const useStylesButton = makeStyles({
-    toolbarButtons: {
-      marginLeft: 'auto',
-    },
-});
+const TOOLBAR_BUTTONS_STYLE:React.CSSProperties = {
+    marginLeft: 'auto',
+};
 
 function PantallaInicial(_props:{}){
     const updateOnlineStatus = function(){
@@ -2362,7 +2352,6 @@ function PantallaInicial(_props:{}){
     const [online, setOnline] = useState(window.navigator.onLine);
     window.addEventListener('online',  updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
-    const classes = useStylesTable();
     const paragraphStyles={fontSize:"1.2rem", fontWeight:600, padding: "5px 10px"};
     return (
         <>
@@ -2374,8 +2363,8 @@ function PantallaInicial(_props:{}){
                 </AppBarGroup>
             </AppBar>
             <main>
-                <Paper className={classes.root} style={{height:'600px', padding:"15px"}}>
-                    <div className={classes.root}>
+                <Paper style={{...TABLE_ROOT_STYLE, height:'600px', padding:"15px"}}>
+                    <div style={TABLE_ROOT_STYLE}>
                         {online?
                             <>
                                 <Typography component="p" style={paragraphStyles}>
@@ -2419,8 +2408,6 @@ function PantallaHojaDeRuta(_props:{}){
     const hdr = useSelector((hdr:HojaDeRuta)=>(hdr));
     const {informantes, periodo, panel, tarea, encuestador, nombreencuestador, apellidoencuestador, modalidad} = useSelector((hdr:HojaDeRuta)=>(hdr));
     const {letraGrandeFormulario, mostrarColumnasFaltantesYAdvertencias, posHdr, customDataMode} = useSelector((hdr:HojaDeRuta)=>(hdr.opciones));
-    const classes = useStylesTable();
-    const classesButton = useStylesButton();
     const dispatch = useDispatch();
     const appVersion = getCacheVersion();
     const stylesTableHeader:React.CSSProperties = {fontSize: "1.2rem", padding:"15px 0", textAlign:"center"};
@@ -2444,7 +2431,7 @@ function PantallaHojaDeRuta(_props:{}){
                     </Typography>
                 </AppBarGroup>
                 <AppBarGroup>
-                    <div className={classesButton.toolbarButtons}>
+                    <div style={TOOLBAR_BUTTONS_STYLE}>
                         <IconButton
                             color="inherit"
                             onClick={()=>
@@ -2568,7 +2555,7 @@ function PantallaHojaDeRuta(_props:{}){
                 </AppBarGroup>
             </AppBar>
             <main>
-                <Paper className={classes.root}>
+                <Paper style={TABLE_ROOT_STYLE}>
                     {hdrEstaDescargada()?<Chip label={'Tablet descargada, para hacer una nueva carga comuníquese con su recepcionista'} style={{backgroundColor: 'red', fontSize: '1.5em'}}></Chip>:null}
                     <Typography component="p" style={{fontSize:"1.2rem", fontWeight:600, padding: "5px 10px"}}>
                         Período: {periodo} Panel: {panel} Tarea: {tarea} Enc: {apellidoencuestador}, {nombreencuestador} ({encuestador}) Modalidad: {modalidad ||'-'}
@@ -2843,10 +2830,10 @@ class DmIPCCaptureError extends React.Component<
 }
 
 function AppDmIPC(){
-    return <DmIPCCaptureError>
+    return <DmIPCCaptureError><ThemeProvider theme={THEME}>
         <CssBaseline />
         <AppDmIPCOk />
-    </DmIPCCaptureError>
+    </ThemeProvider></DmIPCCaptureError>
 }
 
 export function mostrarHdr(store:Store<HojaDeRuta, ActionHdr>, miEstructura:Estructura){
@@ -2902,7 +2889,7 @@ export async function dmPantallaInicial(){
         throw(err)
     }
     ReactDOM.render(
-        <PantallaInicial/>,
+        <ThemeProvider theme={THEME}><PantallaInicial/></ThemeProvider>,
         document.getElementById('main_layout')
     )
 }
