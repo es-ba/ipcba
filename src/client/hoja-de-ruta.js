@@ -1440,33 +1440,6 @@ myOwn.wScreens.preparar_instalacion={
         })
     }
 };
-myOwn.wScreens.instalacion_actual=function(addrParams){
-    var mainLayout = document.getElementById('main_layout');
-    var instalacionDiv = html.table({id:'local-install', class:'my-grid'},[
-        html.caption('datos dispositivo'),
-        html.tr({},[
-            html.th('id instalacion'),
-            html.td(localStorage.getItem('id_instalacion')||'-')
-        ]),
-        html.tr({},[
-            html.th('token instalacion'),
-            html.td(localStorage.getItem('token_instalacion')||'-')
-        ]),
-        html.tr({},[
-            html.th('fecha instalacion'),
-            html.td(localStorage.getItem('fecha_hora_instalacion')||'-')
-        ]),
-        html.tr({},[
-            html.th('encuestador'),
-            html.td(localStorage.getItem('encuestador')||'-')
-        ]),
-        html.tr({},[
-            html.th('dispositivo'),
-            html.td(localStorage.getItem('ipad')||'-')
-        ])
-    ]).create();
-    mainLayout.appendChild(instalacionDiv)
-}
 
 function install(numeroEncuestador, numeroIpad, divResult){
     var waitGif=html.img({src:'img/loading16.gif'}).create()

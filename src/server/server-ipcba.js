@@ -797,7 +797,6 @@ class AppIpcba extends backendPlus.AppBackend{
                     {menuType:'vaciar_dm2', name:'vaciar_dm2', label:'vaciar', showInOfflineMode: false, onlyVisibleFor:asignadores},
                     //{menuType:'planificar_envio', name:'planificar_envio', label:'planificacion', showInOfflineMode: false, onlyVisibleFor:asignadores},
                 ]},
-                {menuType:'instalacion_actual', name:'instalacion_actual', label: 'instalación actual', showInOfflineMode: false, onlyVisibleFor:[programador]},
             ]};
         }
         if(this.config.server.policy=='canastas'){
@@ -857,7 +856,6 @@ class AppIpcba extends backendPlus.AppBackend{
             {menuType:'table', name:'bienvenida', selectedByDefault:true},
             {menuType:'relevamiento', name:'relevamiento'/*, onlyVisibleFor:[programador]*/},
             {menuType:'planificar_envio', name:'planificar_envio', label:'planificacion'},
-            {menuType:'demo_dm', name:'demo_dm', label: 'demo', showInOfflineMode: true, onlyVisibleFor:[programador]},
             {menuType:'menu', name:'dm', label:'D.M.', onlyVisibleFor:[programador, analista, coordinador, jefeCampo, recepcionista,jefeRecepcion], policy:'web', menuContent:[
                 {menuType:'table', name:'personal', showInOfflineMode: false},
                 {menuType:'table', name:'instalaciones', showInOfflineMode: false},

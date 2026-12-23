@@ -582,7 +582,3 @@ myOwn.clientSides.abrir={
    }
 }
 //fin relevamiento directo
-
-myOwn.wScreens.demo_dm = async function(){
-    dmHojaDeRuta({addrParamsHdr:{periodo:null, panel:null,tarea:null}});
-};

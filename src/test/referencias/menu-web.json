@@ -45,8 +45,7 @@
   "dm2/hoja_de_ruta_2",
   "dm2/instalar_dm2",
   "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2",
-  "instalacion_actual"
+  "dm2/vaciar_dm2"
  ],
  "recep_gabinete": [
   "dm2/hoja_de_ruta_2",
