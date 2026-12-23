@@ -247,6 +247,12 @@ describe("DM: caché y funcionamiento sin conexión", function(){
                 });
                 Assert.deepStrictEqual(urls.filter(url=>/^(adapt|dm-tipos|dm-funciones|dm-react|ejemplo-precios|unlogged)\.js$/.test(url)), []);
             });
+            it("todos los scripts de la página /dm se piden con la versión en la url, también los de backend-plus", function(){
+                var scripts = Array.from(html.matchAll(/<script[^>]*\ssrc=['"]?([^'" >]+)/g)).map(m=>m[1]);
+                Assert.ok(scripts.length > 20, "la página /dm debería pedir los scripts del DM");
+                // client/menu.js lo agrega mainPage por su cuenta y el servidor lo contesta vacío
+                Assert.deepStrictEqual(scripts.filter(script=>script != "client/menu.js" && !script.endsWith(`?v=${lista.version.replace(/^#/, "")}`)), []);
+            });
             it("las librerías también llevan la versión en la url: Material-UI 5 tiene el mismo nombre de archivo que la 4 y el caché viejo daría la 4", function(){
                 var version = lista.version.replace(/^#/, "");
                 var mui = desarrollo ? "lib/material-ui.development.js" : "lib/material-ui.production.min.js";

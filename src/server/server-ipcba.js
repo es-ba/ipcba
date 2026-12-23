@@ -12,11 +12,9 @@ const { json } = require('backend-plus');
 var html = require('js-to-html').html;
 
 const APP_DM_VERSION="#26-12-22";
-// el JS propio del DM se pide con la versión en la url: si la página nueva se pidiera con el mismo nombre, el service worker viejo (cache first)
-// le daría el JS viejo con el HTML nuevo, y la aplicación no arranca hasta recargar (por ejemplo al cambiar de librería de componentes)
-const dmJsVersionado = (archivo)=>archivo+'?v='+APP_DM_VERSION.replace(/^#/, '');
-// lo mismo para las librerías: Material-UI 5 se sirve con el mismo nombre de archivo que la 4, y el caché viejo daría la 4
-const dmLibVersionada = (def, desarrollo)=>Object.assign({}, def, {src: dmJsVersionado('lib/' + ((desarrollo && def.fileDevelopment) || def.file))});
+// todo el JS que pide la página (propio, librerías y de backend-plus) se pide con la versión en la url: si la página nueva se pidiera con el mismo nombre,
+// el service worker viejo (cache first) le daría el JS viejo con el HTML nuevo, y la aplicación no arranca hasta recargar (por ejemplo al cambiar de librería de componentes)
+const dmJsVersionado = (archivo)=>archivo+(archivo.includes('?')?'&':'?')+'v='+APP_DM_VERSION.replace(/^#/, '');
 // íconos de la aplicación: los pide el manifiesto (web-manifest.webmanifest) y tienen que estar en el caché del service worker
 const ICONOS_DM = [32, 48, 64, 72, 192, 512].map(tamano=>({src:`img/logo-dm-${tamano}.png`, sizes:`${tamano}x${tamano}`, type:'image/png'}));
 class AppIpcba extends backendPlus.AppBackend{
@@ -721,39 +719,12 @@ class AppIpcba extends backendPlus.AppBackend{
             "dm",
             "offline",
             "lib/index.js",
-            "lib/cast-error.js",
             "client/menu.js",
             "carga-dm/web-manifest.webmanifest",
-            "lib/require-bro.js",
-            "lib/like-ar.js",
-            "lib/best-globals.js",
-            "lib/json4all.js",
-            "lib/js-to-html.js",
-            "lib/js-yaml.umd.min.js",
-            "lib/xlsx-now.umd.js",
-            "lib/xlsx-now-browser.umd.js",
-            "lib/lazy-some.js",
-            "lib/sql-tools.js",
-            "dialog-promise/dialog-promise.js",
-            "moment/min/moment.js",
-            "pikaday/pikaday.js",
-            "lib/polyfills-bro.js",
-            "lib/big.js",
-            "lib/type-store.js",
-            "lib/typed-controls.js",
-            "lib/ajax-best-promise.js",
-            "my-ajax.js",
-            "my-start.js",
-            "lib/my-localdb.js",
-            "lib/my-websqldb.js",
+            dmJsVersionado("my-ajax.js"),
+            dmJsVersionado("my-start.js"),
             "lib/my-localdb.js.map",
             "lib/my-websqldb.js.map",
-            "lib/my-things.js",
-            "lib/my-tables.js",
-            "lib/my-inform-net-status.js",
-            "lib/my-menu.js",
-            "lib/my-skin.js",
-            "lib/cliente-en-castellano.js",
             //"client/imp-formularios.js",
             //"client/client.js",
             //"client/menu.js",
@@ -1168,14 +1139,12 @@ class AppIpcba extends backendPlus.AppBackend{
             { type: 'js', src: 'client/cuadros.js' },
             { type: 'js', src: 'client/imp-formularios.js' },
         ]:[
-            {type:'js' , src:dmJsVersionado('unlogged.js') },
+            {type:'js' , src:'unlogged.js' },
         ];
         if(opts && opts.extraFiles){
             menuedResources = menuedResources.concat(opts.extraFiles);
         }
-        var desarrollo = !!(be.config.devel && be.config.devel.useFileDevelopment);
         return [
-            ...[
             { type: 'js', module: 'react', modPath: 'umd', fileDevelopment:'react.development.js', file:'react.production.min.js' },
             { type: 'js', module: 'react-dom', modPath: 'umd', fileDevelopment:'react-dom.development.js', file:'react-dom.production.min.js' },
             { type: 'js', module: '@mui/material', modPath: '../umd', fileDevelopment:'material-ui.development.js', file:'material-ui.production.min.js' },
@@ -1184,23 +1153,23 @@ class AppIpcba extends backendPlus.AppBackend{
             { type: 'js', module: 'react-redux', modPath:'../dist', fileDevelopment:'react-redux.js', file:'react-redux.min.js' },
             { type: 'js', module: 'react-window', fileDevelopment:'index-dev.umd.js', file:'index-prod.umd.js' },
             { type: 'js', module: 'memoize-one',  file:'memoize-one.js' },
-            ].map(def=>dmLibVersionada(def, desarrollo)),
             ...super.clientIncludes(req, opts),
-            ...[
             { type: 'js', module: 'service-worker-admin',  file:'service-worker-admin.js' },
             { type: 'js', module: 'redux-typed-reducer', modPath:'../dist', file:'redux-typed-reducer.js' },
-            ].map(def=>dmLibVersionada(def, desarrollo)),
-            { type: 'js', src: dmJsVersionado('adapt.js') },
-            { type: 'js', src: dmJsVersionado('dm-tipos.js') },
-            { type: 'js', src: dmJsVersionado('dm-funciones.js') },
-            { type: 'js', src: dmJsVersionado('dm-react.js') },
-            { type: 'js', src: dmJsVersionado('ejemplo-precios.js') },
+            { type: 'js', src: 'adapt.js' },
+            { type: 'js', src: 'dm-tipos.js' },
+            { type: 'js', src: 'dm-funciones.js' },
+            { type: 'js', src: 'dm-react.js' },
+            { type: 'js', src: 'ejemplo-precios.js' },
             { type: 'css', file: 'ejemplo-precios.css' },
             { type: 'css', file: 'hoja-de-ruta.css' },
             { type: 'css', file: 'imp-formularios.css' },
             { type: 'css', file: 'menu.css' },
             ... menuedResources
         ];
+    }
+    clientIncludesCompleted(req, opts) {
+        return super.clientIncludesCompleted(req, opts).map(inclusion=>inclusion.src ? Object.assign({}, inclusion, {src: dmJsVersionado(inclusion.src)}) : inclusion);
     }
     getVisibleMenu(menu, context){
         var be=this;
