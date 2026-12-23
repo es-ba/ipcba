@@ -5,11 +5,11 @@ import {ThemeProvider, Paper} from "@mui/material";
 import {
     BarraDm, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography,
     DEFAULT_ERROR_COLOR, COLOR_ADVERTENCIAS, ICON,
-    THEME, BOOTSTRAP_5_0_1_SRC, loadCSS, dmHojaDeRuta, dmPantallaInicial
+    THEME, BOOTSTRAP_5_0_1_SRC, loadCSS, dmHojaDeRuta
 } from "./ejemplo-precios";
 import {LOCAL_STORAGE_STATE_NAME, hayHojaDeRuta} from "./dm-react";
 import {
-    PantallaDm, TITULOS_DE_PANTALLA, pantallaDeServicio, pantallaDesdeHash, EVENTO_CAMBIO_DE_PANTALLA, irAPantalla, volverAHojaDeRutaRecargando
+    PantallaDm, TITULOS_DE_PANTALLA, pantallaDeServicio, pantallaAMostrar, EVENTO_CAMBIO_DE_PANTALLA, irAPantalla, volverAHojaDeRutaRecargando
 } from "./dm-navegacion";
 import {
     Aviso, TipoAviso, DispositivoInstalado, InfoCarga, PreparacionInstalacion, PALABRA_PARA_FORZAR,
@@ -135,10 +135,6 @@ function useConfirmacion(): [JSX.Element | null, (pedido: PedidoDeConfirmacion) 
         />
     : null;
     return [dialogo, setPedido];
-}
-
-function BotonIrALaHojaDeRuta() {
-    return <Button color="primary" variant="outline" onClick={volverAHojaDeRutaRecargando}>Ir a la hoja de ruta</Button>;
 }
 
 /* INSTALAR */
@@ -350,7 +346,7 @@ function PantallaVaciar() {
             : situacion == 'vaciado' ?
                 <>
                     <Typography component="p" style={PARRAFO_STYLE}>El dispositivo está vacío.</Typography>
-                    <BotonIrALaHojaDeRuta/>
+                    <Button color="primary" variant="outline" onClick={() => irAPantalla('sincronizar')}><ICON.SyncAlt/> sincronizar</Button>
                 </>
             :
                 <>
@@ -435,18 +431,16 @@ function cargarBootstrap(): Promise<void> {
 /** muestra la pantalla que dice el hash; sin hash, la hoja de ruta (o la pantalla inicial si el dispositivo no tiene carga) */
 export async function dmMostrarPantalla(): Promise<void> {
     var raiz: HTMLElement = document.getElementById('main_layout')!;
-    var pantalla: PantallaDm = pantallaDesdeHash(location.hash);
+    var pantalla: PantallaDm = pantallaAMostrar(location.hash, hayHojaDeRuta());
     ReactDOM.unmountComponentAtNode(raiz);
     if (pantallaDeServicio(pantalla)) {
         await cargarBootstrap();
         ReactDOM.render(<ThemeProvider theme={THEME}><PantallaServicio pantalla={pantalla}/></ThemeProvider>, raiz);
     } else if (hayCambiosSinRecargar) {
         volverAHojaDeRutaRecargando();
-    } else if (hayHojaDeRuta()) {
+    } else {
         var {periodo, panel, tarea} = myOwn.getLocalVar(LOCAL_STORAGE_STATE_NAME)!;
         await dmHojaDeRuta({addrParamsHdr: {periodo, panel, tarea}});
-    } else {
-        await dmPantallaInicial();
     }
 }
 

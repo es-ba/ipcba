@@ -13,7 +13,7 @@ import {
     parseString
 } from "./dm-funciones";
 import {ActionHdr, dispatchers, dmTraerDatosHdr, borrarDatosRelevamientoLocalStorage, devolverHojaDeRuta, isDirtyHDR, 
-    hdrEstaDescargada, getCacheVersion, hacerBackup, getTokenRelevamiento} from "./dm-react";
+    hdrEstaDescargada, getCacheVersion, hacerBackup, getTokenRelevamiento, hayHojaDeRuta} from "./dm-react";
 import {useState, useEffect, useRef, useLayoutEffect} from "react";
 import { Provider, useSelector, useDispatch } from "react-redux"; 
 import {areEqual} from "react-window";
@@ -2364,7 +2364,8 @@ const ENTRADAS_MENU_DM:{pantalla:PantallaDm, icono:()=>JSX.Element}[] = [
     {pantalla:'vaciar'      , icono:ICON.DeleteSweep},
 ];
 
-/** menú de todo el DM: lleva a la hoja de ruta y a instalar, sincronizar y vaciar (las que no son la hoja de ruta necesitan conexión) */
+/** menú de todo el DM: lleva a la hoja de ruta y a instalar, sincronizar y vaciar (las que no son la hoja de ruta necesitan conexión);
+ *  sin hoja de ruta cargada no hay hoja de ruta que mostrar: el inicio es sincronizar y la entrada no está */
 export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()=>void}){
     const [online, setOnline] = useState(window.navigator.onLine);
     useEffect(()=>{
@@ -2391,7 +2392,7 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
                     <IconButton color="inherit" aria-label="cerrar menú" onClick={props.onClose}><ChevronLeftIcon/></IconButton>
                 </div>
                 <nav>
-                    {ENTRADAS_MENU_DM.map(({pantalla, icono:Icono})=>{
+                    {ENTRADAS_MENU_DM.filter(({pantalla})=>pantalla!='hoja-de-ruta' || hayHojaDeRuta()).map(({pantalla, icono:Icono})=>{
                         const habilitada = pantalla=='hoja-de-ruta' || online;
                         const seleccionada = pantalla==props.actual;
                         return <div
@@ -2457,49 +2458,6 @@ export function BarraDm(props:{
                 :null}
             </AppBar>
             <MenuLateralDm open={menuAbierto} actual={props.actual} onClose={()=>setMenuAbierto(false)}/>
-        </>
-    );
-}
-
-function PantallaInicial(_props:{}){
-    const updateOnlineStatus = function(){
-        setOnline(window.navigator.onLine);
-    }
-    const [online, setOnline] = useState(window.navigator.onLine);
-    window.addEventListener('online',  updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
-    const paragraphStyles={fontSize:"1.2rem", fontWeight:600, padding: "5px 10px"};
-    return (
-        <>
-            <BarraDm titulo="IPCBA PWA - Dispositivo sin carga" actual="hoja-de-ruta"/>
-            <main>
-                <Paper style={{...TABLE_ROOT_STYLE, height:'600px', padding:"15px"}}>
-                    <div style={TABLE_ROOT_STYLE}>
-                        {online?
-                            <>
-                                <Typography component="p" style={paragraphStyles}>
-                                    Sincronizar dispositivo
-                                    <span style={{padding:'5px'}}>
-                                        <Button
-                                            color="primary"
-                                            variant="contained"
-                                            onClick={()=>{
-                                                irAPantalla('sincronizar');
-                                            }}
-                                        >
-                                            <SyncAltIcon/>
-                                        </Button>
-                                    </span>
-                                </Typography>
-                            </>
-                        :
-                            <Typography component="p" style={paragraphStyles}>
-                                No hay conexión a internet, por favor conécte el dispositivo a una red para sincronizar una hoja de ruta.
-                            </Typography>
-                        }
-                    </div>
-                </Paper>
-            </main>
         </>
     );
 }
@@ -2961,23 +2919,9 @@ export async function dmHojaDeRuta(optsHdr:OptsHdr){
     mostrarHdr(store, estructura);
 }
 
-export async function dmPantallaInicial(){
-    try{
-        await loadCSS(BOOTSTRAP_5_0_1_SRC);
-    }catch(err){
-        throw(err)
-    }
-    ReactDOM.render(
-        <ThemeProvider theme={THEME}><PantallaInicial/></ThemeProvider>,
-        document.getElementById('main_layout')
-    )
-}
-
 if(typeof window !== 'undefined'){
     // @ts-ignore para hacerlo
     window.dmHojaDeRuta = dmHojaDeRuta;
-    // @ts-ignore para hacerlo
-    window.dmPantallaInicial = dmPantallaInicial;
 }
 
 //CONTROL DE PESTAÑAS

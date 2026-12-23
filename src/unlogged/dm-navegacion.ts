@@ -31,6 +31,12 @@ export function pantallaDesdeHash(hash: string): PantallaDm {
     return esPantallaDm(valor) ? valor : 'hoja-de-ruta';
 }
 
+/** la pantalla que corresponde mostrar: sin hoja de ruta cargada no hay hoja de ruta que mostrar, el inicio del dispositivo es sincronizar */
+export function pantallaAMostrar(hash: string, hayHojaDeRuta: boolean): PantallaDm {
+    var pantalla: PantallaDm = pantallaDesdeHash(hash);
+    return pantalla == 'hoja-de-ruta' && !hayHojaDeRuta ? 'sincronizar' : pantalla;
+}
+
 export function hashDePantalla(pantalla: PantallaDm): string {
     return '#' + PARAMETRO_PANTALLA + '=' + pantalla;
 }

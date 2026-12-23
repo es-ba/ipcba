@@ -65,6 +65,16 @@ describe("DM: navegación entre pantallas", function(){
         Assert.strictEqual(navegacion.pantallaDesdeHash('#pantalla=inventada'), 'hoja-de-ruta');
         Assert.strictEqual(navegacion.pantallaDesdeHash('#pantalla=toString'), 'hoja-de-ruta');
     });
+    it("sin hoja de ruta cargada el inicio es sincronizar, y la hoja de ruta no se puede mostrar", function(){
+        Assert.strictEqual(navegacion.pantallaAMostrar('', false), 'sincronizar');
+        Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=hoja-de-ruta', false), 'sincronizar');
+        Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=instalar', false), 'instalar');
+        Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=vaciar', false), 'vaciar');
+    });
+    it("con hoja de ruta cargada el inicio es la hoja de ruta", function(){
+        Assert.strictEqual(navegacion.pantallaAMostrar('', true), 'hoja-de-ruta');
+        Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=sincronizar', true), 'sincronizar');
+    });
     it("el hash de cada pantalla vuelve a la misma pantalla", function(){
         Object.keys(navegacion.TITULOS_DE_PANTALLA).forEach(pantalla=>{
             Assert.strictEqual(navegacion.pantallaDesdeHash(navegacion.hashDePantalla(pantalla as keyof typeof navegacion.TITULOS_DE_PANTALLA)), pantalla);
