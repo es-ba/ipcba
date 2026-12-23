@@ -1,6 +1,6 @@
 "use strict";
 import { datetime } from "best-globals";
-import {LOCAL_STORAGE_STATE_NAME, hayHojaDeRuta} from "../unlogged/dm-react";
+import {dmArrancar} from "../unlogged/dm-pantallas-servicio";
 import {html}  from 'js-to-html';
 import {MARCO_INSTALACION, agregarArchivo, marcarArchivoConError, urlDelContextoDeDescarga, consultarSesion, mostrarAvisoSesionVencida, mostrarInstalacionDeVersionNueva, hayInstalacionDeVersionNuevaEnPantalla} from "../unlogged/instalacion-dm";
 declare var require: any;
@@ -55,19 +55,10 @@ window.addEventListener('load', async function(){
         }
     }else{
         if(location.pathname.endsWith('/dm')){
-            if(hayHojaDeRuta()){
-                startApp = async ()=>{
-                    var version = await swa.getSW('version');
-                    myOwn.setLocalVar('ipc2.0-app-cache-version', version);
-                    const {periodo, panel, tarea} = myOwn.getLocalVar(LOCAL_STORAGE_STATE_NAME)!;
-                    //@ts-ignore existe
-                    dmHojaDeRuta({addrParamsHdr:{periodo, panel, tarea}});
-                }
-            }else{
-                startApp = async ()=>{
-                    //@ts-ignore existe
-                    dmPantallaInicial();
-                }
+            startApp = async ()=>{
+                var version = await swa.getSW('version');
+                myOwn.setLocalVar('ipc2.0-app-cache-version', version);
+                await dmArrancar();
             }
             var refrescarStatus=async function(showScreen: string, newVersionAvaiable: string, _installing?: any){
                 document.getElementById('nueva-version-instalada')!.style.display=newVersionAvaiable=='yes'?'':'none';

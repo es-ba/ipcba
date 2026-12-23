@@ -1,0 +1,363 @@
+"use strict";
+
+import * as Assert from "assert";
+import * as fs from "fs";
+import * as path from "path";
+import { Estructura, HojaDeRuta } from "../../unlogged/dm-tipos";
+import { estructura, prodAtr } from "./dm-de-prueba";
+import { limpiarVariables, myFalso, definirGlobal, restaurarGlobales, Parametros } from "./navegador-simulado";
+
+type DmServicio = typeof import("../../unlogged/dm-servicio");
+type DmNavegacion = typeof import("../../unlogged/dm-navegacion");
+type DmReact = typeof import("../../unlogged/dm-react");
+
+const RAIZ:string = path.resolve(__dirname, "../../../../");
+
+var servicio:DmServicio;
+var navegacion:DmNavegacion;
+var dm:DmReact;
+var atributoApp:string|null = null;
+var eventos:string[] = [];
+var ventana = {ultimoStore:0, dispatchEvent:(evento:Event)=>{ eventos.push(evento.type); return true; }};
+
+const ESTRUCTURA:Estructura = estructura([prodAtr(1)]);
+const HDR = {periodo:'a2026m12', panel:1, tarea:1} as unknown as HojaDeRuta;
+
+function instalado(){
+    myFalso.setLocalVar('ipc2.0-token_instalacion', 'tk');
+    myFalso.setLocalVar('ipc2.0-ipad', 'ipad7');
+    myFalso.setLocalVar('ipc2.0-encuestador', '12');
+}
+
+function conHoja(){
+    myFalso.setLocalVar(dm.LOCAL_STORAGE_STATE_NAME, HDR);
+    myFalso.setLocalVar(dm.LOCAL_STORAGE_ESTRUCTURA_NAME, ESTRUCTURA);
+}
+
+describe("DM: navegación entre pantallas", function(){
+    this.timeout(20000);
+    var destinos:string[];
+    var recargas:number;
+    before(function(){
+        definirGlobal('myOwn', myFalso);
+        definirGlobal('window', ventana);
+        navegacion = require("../../unlogged/dm-navegacion");
+    });
+    after(function(){
+        restaurarGlobales();
+    });
+    beforeEach(function(){
+        destinos = [];
+        eventos.length = 0;
+        recargas = 0;
+        definirGlobal('history', {replaceState:(_estado:unknown, _titulo:string, url:string)=>{ destinos.push(url); }});
+        definirGlobal('location', {hash:'', pathname:'/ipc/dm', search:'?x=1', reload:()=>{ recargas++; }});
+    });
+    afterEach(function(){
+        restaurarGlobales();
+        definirGlobal('myOwn', myFalso);
+        definirGlobal('window', ventana);
+    });
+    it("sin hash, o con un hash que no es de pantallas, se muestra la hoja de ruta", function(){
+        Assert.strictEqual(navegacion.pantallaDesdeHash(''), 'hoja-de-ruta');
+        Assert.strictEqual(navegacion.pantallaDesdeHash('#'), 'hoja-de-ruta');
+        Assert.strictEqual(navegacion.pantallaDesdeHash('#w=path&path=/dm'), 'hoja-de-ruta');
+        Assert.strictEqual(navegacion.pantallaDesdeHash('#pantalla=inventada'), 'hoja-de-ruta');
+        Assert.strictEqual(navegacion.pantallaDesdeHash('#pantalla=toString'), 'hoja-de-ruta');
+    });
+    it("el hash de cada pantalla vuelve a la misma pantalla", function(){
+        Object.keys(navegacion.TITULOS_DE_PANTALLA).forEach(pantalla=>{
+            Assert.strictEqual(navegacion.pantallaDesdeHash(navegacion.hashDePantalla(pantalla as keyof typeof navegacion.TITULOS_DE_PANTALLA)), pantalla);
+        });
+    });
+    it("instalar, sincronizar y vaciar son pantallas de servicio; la hoja de ruta no", function(){
+        Assert.deepStrictEqual(navegacion.PANTALLAS_DE_SERVICIO, ['instalar', 'sincronizar', 'vaciar']);
+        Assert.strictEqual(navegacion.pantallaDeServicio('sincronizar'), true);
+        Assert.strictEqual(navegacion.pantallaDeServicio('hoja-de-ruta'), false);
+    });
+    it("irAPantalla reemplaza la dirección (no suma historial) y avisa el cambio, sin recargar", function(){
+        navegacion.irAPantalla('vaciar');
+        Assert.deepStrictEqual(destinos, ['/ipc/dm?x=1#pantalla=vaciar']);
+        Assert.deepStrictEqual(eventos, [navegacion.EVENTO_CAMBIO_DE_PANTALLA]);
+        Assert.strictEqual(recargas, 0);
+    });
+    it("irAPantalla a la hoja de ruta deja la dirección sin hash", function(){
+        navegacion.irAPantalla('hoja-de-ruta');
+        Assert.deepStrictEqual(destinos, ['/ipc/dm?x=1']);
+    });
+    it("volver a la hoja de ruta recargando saca el hash", function(){
+        navegacion.volverAHojaDeRutaRecargando();
+        Assert.deepStrictEqual(destinos, ['/ipc/dm?x=1']);
+        Assert.strictEqual(recargas, 1);
+    });
+});
+
+describe("DM: instalar, sincronizar y vaciar", function(){
+    this.timeout(20000);
+    before(function(){
+        definirGlobal('myOwn', myFalso);
+        definirGlobal('window', ventana);
+        dm = require("../../unlogged/dm-react");
+        servicio = require("../../unlogged/dm-servicio");
+    });
+    after(function(){
+        restaurarGlobales();
+    });
+    beforeEach(function(){
+        limpiarVariables();
+        myFalso.ajax = {};
+        atributoApp = '#26-12-22';
+        definirGlobal('document', {body:{getAttribute:(nombre:string)=>nombre=='app-version' ? atributoApp : null}});
+    });
+    afterEach(function(){
+        // sólo la global document; las demás las restaura after
+        Reflect.deleteProperty(globalThis, 'document');
+    });
+
+    describe("compatibilidad con lo que ya guardan los dispositivos", function(){
+        it("usa las mismas claves del dispositivo que las pantallas del menú", function(){
+            var fuenteMenu:string = fs.readFileSync(path.join(RAIZ, "src/client/hoja-de-ruta-react.ts"), "utf8");
+            [
+                servicio.CLAVE_ID_INSTALACION, servicio.CLAVE_TOKEN_INSTALACION, servicio.CLAVE_FECHA_HORA_INSTALACION, servicio.CLAVE_ENCUESTADOR,
+                servicio.CLAVE_IPAD, servicio.CLAVE_DESCARGADO, servicio.CLAVE_VACIADO
+            ].forEach(clave=>{
+                Assert.ok(fuenteMenu.includes(`'${clave}'`), clave);
+            });
+        });
+    });
+
+    describe("instalar", function(){
+        it("sin advertencias: se puede instalar y avisa que está todo bien", function(){
+            var preparacion = servicio.interpretarPreparacion({tiene_ipad_sin_descargar:[], tiene_otro_ipad:[], supera_tolerancia:false, supera_advertencia:false});
+            Assert.strictEqual(preparacion.puedeInstalar, true);
+            Assert.deepStrictEqual(preparacion.avisos.map(aviso=>aviso.tipo), ['all-ok']);
+        });
+        it("con la fecha y hora fuera de tolerancia no se puede instalar, y no dice que está todo bien", function(){
+            var preparacion = servicio.interpretarPreparacion({tiene_ipad_sin_descargar:[], tiene_otro_ipad:[], supera_tolerancia:true, supera_advertencia:true});
+            Assert.strictEqual(preparacion.puedeInstalar, false);
+            Assert.deepStrictEqual(preparacion.avisos.map(aviso=>aviso.tipo), ['danger']);
+        });
+        it("las advertencias se muestran todas, en orden, se puede instalar y no dice que está todo bien", function(){
+            var persona = {nombre_encuestador:'Ana', apellido_encuestador:'Paz', ipad:'ipad3'};
+            var preparacion = servicio.interpretarPreparacion({tiene_ipad_sin_descargar:[persona], tiene_otro_ipad:[persona], supera_tolerancia:false, supera_advertencia:true});
+            Assert.strictEqual(preparacion.puedeInstalar, true);
+            Assert.deepStrictEqual(preparacion.avisos.map(aviso=>aviso.tipo), ['danger', 'warning', 'warning']);
+            Assert.ok(preparacion.avisos[0].texto.includes('Ana Paz') && preparacion.avisos[0].texto.includes('ipad3'));
+        });
+        it("prepara la instalación con la fecha del dispositivo", async function(){
+            var recibido:Parametros|null = null;
+            myFalso.ajax.instalacion_preparar = async parametros=>{
+                recibido = parametros;
+                return {tiene_ipad_sin_descargar:[], tiene_otro_ipad:[], supera_tolerancia:false, supera_advertencia:false};
+            };
+            var preparacion = await servicio.prepararInstalacion('12', 'ipad7');
+            Assert.strictEqual(preparacion.puedeInstalar, true);
+            Assert.strictEqual(recibido!.numero_encuestador, '12');
+            Assert.strictEqual(recibido!.numero_ipad, 'ipad7');
+            Assert.ok(Math.abs((recibido!.fecha_ipad as {getTime:()=>number}).getTime() - Date.now()) < 60000);
+        });
+        it("al instalar guarda el token y deja el dispositivo sin hoja de ruta, sin marca de descargado y sin marca de vaciado", async function(){
+            myFalso.setLocalVar('ipc2.0-token_instalacion', 'anterior');
+            myFalso.setLocalVar('ipc2.0-descargado', true);
+            myFalso.setLocalVar('ipc2.0-vaciado', true);
+            conHoja();
+            var recibido:Parametros|null = null;
+            myFalso.ajax.instalacion_crear = async parametros=>{
+                recibido = parametros;
+                return {id_instalacion:5, token_instalacion:'nuevo', fecha_hora:{toYmdHms:()=>'2026-12-23 10:00:00'}, encuestador:'12', ipad:'ipad7'};
+            };
+            await servicio.instalarDispositivo('12', 'ipad7');
+            Assert.deepStrictEqual(recibido, {numero_encuestador:'12', numero_ipad:'ipad7', token_original:'anterior', version_sistema:'#26-12-22'});
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-id_instalacion'), 5);
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-token_instalacion'), 'nuevo');
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-fecha_hora_instalacion'), '2026-12-23 10:00:00');
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-encuestador'), '12');
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-ipad'), 'ipad7');
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-descargado'), null);
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-vaciado'), null);
+            Assert.strictEqual(myFalso.getLocalVar(dm.LOCAL_STORAGE_STATE_NAME), null);
+        });
+        it("si el servidor rechaza la instalación no cambia nada de lo guardado", async function(){
+            instalado();
+            myFalso.ajax.instalacion_crear = async ()=>{ throw new Error('no autorizado'); };
+            await Assert.rejects(servicio.instalarDispositivo('12', 'ipad7'), /no autorizado/);
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-token_instalacion'), 'tk');
+        });
+        it("el dispositivo está instalado sólo con token, ipad y encuestador", function(){
+            Assert.strictEqual(servicio.dispositivoInstalado(), null);
+            myFalso.setLocalVar('ipc2.0-token_instalacion', 'tk');
+            myFalso.setLocalVar('ipc2.0-ipad', 'ipad7');
+            Assert.strictEqual(servicio.dispositivoInstalado(), null);
+            myFalso.setLocalVar('ipc2.0-encuestador', '12');
+            Assert.deepStrictEqual(servicio.dispositivoInstalado(), {token:'tk', ipad:'ipad7', encuestador:'12'});
+        });
+    });
+
+    describe("hoja de ruta cargada", function(){
+        it("sin hoja de ruta no hay nada cargado", function(){
+            instalado();
+            Assert.strictEqual(servicio.hojaDeRutaCargada(), null);
+        });
+        it("con una hoja de ruta dice cuál es y si ya se descargó", function(){
+            instalado();
+            conHoja();
+            Assert.deepStrictEqual(servicio.hojaDeRutaCargada(), {periodo:'a2026m12', panel:1, tarea:1, descargada:false});
+            myFalso.setLocalVar('ipc2.0-descargado', true);
+            Assert.strictEqual(servicio.hojaDeRutaCargada()!.descargada, true);
+        });
+        it("un dispositivo vaciado no tiene hoja de ruta cargada", function(){
+            instalado();
+            conHoja();
+            servicio.vaciarDispositivo();
+            Assert.strictEqual(servicio.hojaDeRutaCargada(), null);
+        });
+    });
+
+    describe("advertencia de reinstalación", function(){
+        var actual = {token:'tk', ipad:'ipad7', encuestador:'12'};
+        it("dice de quién es el dispositivo y qué hoja de ruta tiene", function(){
+            var texto = servicio.advertenciaDeReinstalacion(actual, {periodo:'a2026m12', panel:1, tarea:2, descargada:false});
+            Assert.ok(texto.includes('encuestador 12, ipad ipad7'));
+            Assert.ok(texto.includes('a2026m12 (panel 1, tarea 2) sin descargar'));
+            Assert.ok(texto.includes('reemplaza la instalación actual'));
+            Assert.ok(servicio.advertenciaDeReinstalacion(actual, {periodo:'a2026m12', panel:1, tarea:2, descargada:true}).includes('ya descargada'));
+        });
+        it("sin hoja de ruta lo dice", function(){
+            Assert.ok(servicio.advertenciaDeReinstalacion(actual, null).includes('no tiene hoja de ruta cargada'));
+        });
+    });
+
+    describe("sincronizar", function(){
+        it("sin instalar no se puede sincronizar", function(){
+            Assert.strictEqual(servicio.situacionSincronizacion(), 'sin-instalar');
+        });
+        it("sin hoja de ruta se puede cargar", function(){
+            instalado();
+            Assert.strictEqual(servicio.situacionSincronizacion(), 'por-cargar');
+        });
+        it("con una hoja de ruta sin descargar sólo se puede descargar", function(){
+            instalado();
+            conHoja();
+            Assert.strictEqual(servicio.situacionSincronizacion(), 'por-descargar');
+        });
+        it("con la hoja de ruta ya descargada se puede cargar otra", function(){
+            instalado();
+            conHoja();
+            myFalso.setLocalVar('ipc2.0-descargado', true);
+            Assert.strictEqual(servicio.situacionSincronizacion(), 'por-cargar');
+        });
+        it("consulta al servidor con el token de instalación", async function(){
+            var recibido:Parametros|null = null;
+            myFalso.ajax.hojaderuta_traer2 = async parametros=>{ recibido = parametros; return {periodo:'a2026m12', panel:1, tarea:1}; };
+            Assert.strictEqual((await servicio.consultarCarga('tk')).periodo, 'a2026m12');
+            Assert.deepStrictEqual(recibido, {token_instalacion:'tk'});
+        });
+        it("si la hoja de ruta está cargada en otro dispositivo sin descargar, hay que forzar", function(){
+            var info = {periodo:'a2026m12', panel:1, tarea:1, cargado:true, descargado:false, id_instalacion:3, ipad:'ipad2', encuestador_instalacion:'9', nombre:'Ana', apellido:'Paz'};
+            Assert.strictEqual(servicio.cargadaEnOtroDispositivo(info), true);
+            Assert.strictEqual(servicio.cargadaEnOtroDispositivo({...info, descargado:true}), false);
+            Assert.strictEqual(servicio.cargadaEnOtroDispositivo({...info, cargado:false}), false);
+            Assert.strictEqual(servicio.cargadaEnOtroDispositivo({...info, id_instalacion:null}), false);
+        });
+        it("cargar deja la hoja de ruta y su estructura en el dispositivo, sin marca de descargada ni de vaciada", async function(){
+            instalado();
+            myFalso.setLocalVar('ipc2.0-descargado', true);
+            myFalso.setLocalVar('ipc2.0-vaciado', true);
+            var llamadas:string[] = [];
+            myFalso.ajax.dm2_cargar = async parametros=>{
+                llamadas.push('dm2_cargar');
+                Assert.deepStrictEqual(parametros, {periodo:'a2026m12', panel:1, tarea:1, token_instalacion:'tk'});
+                return 'ok';
+            };
+            myFalso.ajax.hdr_json_leer = async parametros=>{
+                llamadas.push('hdr_json_leer');
+                Assert.deepStrictEqual(parametros, {periodo:'a2026m12', panel:1, tarea:1});
+                return HDR;
+            };
+            var info = {periodo:'a2026m12', panel:1, tarea:1, cargado:false, descargado:false, id_instalacion:null, ipad:null, encuestador_instalacion:null, nombre:null, apellido:null};
+            await servicio.cargarHojaDeRuta('tk', info, async (periodo, panel, tarea)=>{
+                llamadas.push(`estructura ${periodo} ${panel} ${tarea}`);
+                return ESTRUCTURA;
+            });
+            Assert.deepStrictEqual(llamadas, ['dm2_cargar', 'hdr_json_leer', 'estructura a2026m12 1 1']);
+            Assert.deepStrictEqual(myFalso.getLocalVar(dm.LOCAL_STORAGE_STATE_NAME), HDR);
+            Assert.deepStrictEqual(myFalso.getLocalVar(dm.LOCAL_STORAGE_ESTRUCTURA_NAME), ESTRUCTURA);
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-descargado'), false);
+            Assert.strictEqual(myFalso.getLocalVar('ipc2.0-vaciado'), false);
+            Assert.strictEqual(dm.hayHojaDeRuta(), true);
+        });
+        it("si la carga falla no deja a medias lo guardado", async function(){
+            instalado();
+            myFalso.ajax.dm2_cargar = async ()=>{ throw new Error('sin permiso'); };
+            var info = {periodo:'a2026m12', panel:1, tarea:1, cargado:false, descargado:false, id_instalacion:null, ipad:null, encuestador_instalacion:null, nombre:null, apellido:null};
+            await Assert.rejects(servicio.cargarHojaDeRuta('tk', info, async ()=>ESTRUCTURA), /sin permiso/);
+            Assert.strictEqual(myFalso.getLocalVar(dm.LOCAL_STORAGE_STATE_NAME), null);
+        });
+        it("descargar con éxito marca la hoja de ruta como descargada", async function(){
+            instalado();
+            conHoja();
+            var recibido:Parametros|null = null;
+            myFalso.ajax.dm2_descargar = async parametros=>{ recibido = parametros; return 'descarga completa'; };
+            Assert.strictEqual(await servicio.descargarHojaDeRuta('tk'), 'descarga completa');
+            Assert.deepStrictEqual(recibido, {token_instalacion:'tk', hoja_de_ruta:HDR, custom_data:false, current_token:null});
+            Assert.strictEqual(dm.hdrEstaDescargada(), true);
+        });
+        it("si el servidor no confirma la descarga, la hoja de ruta sigue sin descargar", async function(){
+            instalado();
+            conHoja();
+            myFalso.ajax.dm2_descargar = async ()=>'la hoja de ruta no coincide';
+            Assert.strictEqual(await servicio.descargarHojaDeRuta('tk'), 'la hoja de ruta no coincide');
+            Assert.strictEqual(dm.hdrEstaDescargada(), false);
+        });
+    });
+
+    describe("vaciar", function(){
+        it("sin instalar no hay nada que vaciar", function(){
+            Assert.strictEqual(servicio.situacionVaciado(), 'sin-instalar');
+        });
+        it("instalado y sin vaciar se puede vaciar; después queda vaciado y no hay hoja de ruta", function(){
+            instalado();
+            conHoja();
+            Assert.strictEqual(servicio.situacionVaciado(), 'por-vaciar');
+            Assert.strictEqual(dm.hayHojaDeRuta(), true);
+            servicio.vaciarDispositivo();
+            Assert.strictEqual(servicio.situacionVaciado(), 'vaciado');
+            Assert.strictEqual(dm.hayHojaDeRuta(), false);
+        });
+        it("vaciar un dispositivo sin descargar hay que forzarlo escribiendo la palabra", function(){
+            instalado();
+            conHoja();
+            Assert.strictEqual(servicio.vaciadoRequiereForzar(), true);
+            Assert.strictEqual(servicio.palabraDeForzarCorrecta('forzar'), true);
+            Assert.strictEqual(servicio.palabraDeForzarCorrecta('Forzar'), false);
+            Assert.strictEqual(servicio.palabraDeForzarCorrecta(''), false);
+            myFalso.setLocalVar('ipc2.0-descargado', true);
+            Assert.strictEqual(servicio.vaciadoRequiereForzar(), false);
+        });
+        it("sin hoja de ruta no se pierde nada: no hace falta forzar", function(){
+            instalado();
+            Assert.strictEqual(servicio.vaciadoRequiereForzar(), false);
+        });
+        it("describe qué hoja de ruta se vacía", function(){
+            Assert.strictEqual(servicio.descripcionDeHojaDeRuta(null), 'no tiene hoja de ruta cargada');
+            Assert.strictEqual(servicio.descripcionDeHojaDeRuta({periodo:'a2026m12', panel:1, tarea:2, descargada:false}), 'tiene la hoja de ruta a2026m12 (panel 1, tarea 2) sin descargar');
+        });
+    });
+
+    describe("el arranque", function(){
+        it("unlogged.ts arranca por dm-pantallas-servicio y los scripts nuevos están en clientIncludes antes de lo que los usa", function(){
+            var unlogged:string = fs.readFileSync(path.join(RAIZ, "src/unlogged/unlogged.ts"), "utf8");
+            Assert.ok(/import\s*\{\s*dmArrancar\s*\}\s*from\s*"\.\.\/unlogged\/dm-pantallas-servicio"/.test(unlogged));
+            var servidor:string = fs.readFileSync(path.join(RAIZ, "src/server/server-ipcba.js"), "utf8");
+            var orden:string[] = ['dm-navegacion.js', 'dm-servicio.js', 'ejemplo-precios.js', 'dm-pantallas-servicio.js'];
+            var posiciones:number[] = orden.map(script=>servidor.indexOf(`src: '${script}'`));
+            posiciones.forEach((posicion, i)=>Assert.ok(posicion >= 0, orden[i]));
+            Assert.deepStrictEqual([...posiciones].sort((a, b)=>a - b), posiciones);
+        });
+        it("el menú del servidor ya no tiene las pantallas que se sacaron", function(){
+            var servidor:string = fs.readFileSync(path.join(RAIZ, "src/server/server-ipcba.js"), "utf8");
+            Assert.ok(!servidor.includes("menuType:'instalacion_actual'"));
+            Assert.ok(!servidor.includes("menuType:'demo_dm'"));
+        });
+    });
+});

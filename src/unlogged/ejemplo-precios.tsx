@@ -31,11 +31,14 @@ import {
     createTheme, ThemeProvider
 } from "@mui/material";
 import { Store } from "redux";
+import { irAPantalla, PantallaDm, TITULOS_DE_PANTALLA } from "./dm-navegacion";
 
 type CommonAttributes = {className?:string,style?:React.CSSProperties,id?:string} // CSSProperties
 type BootstrapColors = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'light' | 'dark';
 
-const TOOLBAR_STYLE=hdrEstaDescargada()?{backgroundColor:'red'}:{backgroundColor:"#3f51b5"};
+// el azul de las barras es el de los botones: el primario del skin (variable CSS --primary); sin skin, su mismo valor
+const COLOR_BARRA = "var(--primary, #1976d2)";
+const TOOLBAR_STYLE=hdrEstaDescargada()?{backgroundColor:'red'}:{backgroundColor:COLOR_BARRA};
 
 const controlarDisabled = (miCondicion:boolean) => miCondicion || hdrEstaDescargada()
 
@@ -221,7 +224,7 @@ const Chip = (props:{
     var {...other} = props;
     return <span {...other} className="badge" style={{...props.style}}>{props.label}</span>
 }
-const ButtonGroup = (props:{children:any}&CommonAttributes)=>{
+export const ButtonGroup = (props:{children:any}&CommonAttributes)=>{
     return <div 
         className="btn-group"
         role="group"
@@ -235,7 +238,7 @@ const ButtonGroup = (props:{children:any}&CommonAttributes)=>{
         {props.children}
     </div>
 }
-const Button = (props:{
+export const Button = (props:{
     variant?:string,
     color?:string,
     onClick?:(event:React.MouseEvent)=>void,
@@ -345,7 +348,7 @@ function ResizableTextarea(props:{
 	/>
 }
 
-const TextField = (props:{
+export const TextField = (props:{
     id?:string,
     autoFocus?:boolean,
     disabled?:boolean,
@@ -416,7 +419,7 @@ const TextField = (props:{
         />
 };
 
-const Typography = ({children, ...others}:{
+export const Typography = ({children, ...others}:{
     children:any,
     component?:string
     variant?:'h1'|'h2'|'h3'|'h4'|'h5'|'h6'
@@ -576,7 +579,7 @@ function Grid(props:{
     }}
 >{children}</div>
 }
-const AppBar = (props:{
+export const AppBar = (props:{
         children:any,
         color?:'dark' | 'light',
         backgroundColor?:BootstrapColors,
@@ -607,7 +610,7 @@ const AppBar = (props:{
         </div>
     </nav>
 }
-const AppBarGroup = (props:{children:any})=>
+export const AppBarGroup = (props:{children:any})=>
     <span className={"navbar-nav"} style={{flexWrap:'unset', alignItems:'center', flexDirection:'row'}}>
         {React.Children.map(props.children, child => (
             <span className="nav-item">
@@ -684,7 +687,7 @@ const SearchInput = (props:{value:string, onChange?:(event:any)=>void, onReset?:
     </span>
 }
 
-const Dialog = (props:{
+export const Dialog = (props:{
     open:boolean,
     onClose?:()=>void,
     children:any,
@@ -729,7 +732,7 @@ const OpenedDialog = (props:{
             document.body
         )
 }
-const DialogTitle = (props:{
+export const DialogTitle = (props:{
     children:any,
 }&CommonAttributes)=>{
     const {id, className, style, children} = props;
@@ -743,7 +746,7 @@ const DialogTitle = (props:{
     </div>
 }
 
-const DialogContent = (props:{
+export const DialogContent = (props:{
     children:any,
 }&CommonAttributes)=>{
     const {id, className, style, children} = props;
@@ -756,7 +759,7 @@ const DialogContent = (props:{
             {children}
     </div>
 }
-const DialogContentText = (props:{
+export const DialogContentText = (props:{
     children:any,
 }&CommonAttributes)=>{
     const {id, className, style, children} = props;
@@ -769,7 +772,7 @@ const DialogContentText = (props:{
             {children}
     </p>
 }
-const DialogActions = (props:{
+export const DialogActions = (props:{
     children:any,
 }&CommonAttributes)=>{
     const {id, className, style, children} = props;
@@ -791,8 +794,11 @@ export const materialIoIconsSvgPath={
     ChevronRight: "M9.29 6.71c-.39.39-.39 1.02 0 1.41L13.17 12l-3.88 3.88c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l4.59-4.59c.39-.39.39-1.02 0-1.41L10.7 6.7c-.38-.38-1.02-.38-1.41.01z",
     Clear: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
     Close: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+    CloudDownload: "M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z",
+    CloudUpload: "M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z",
     Code: "M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z",
     ContentCopy:"M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z",
+    DeleteSweep: "M15 16h4v2h-4zm0-8h7v2h-7zm0 4h6v2h-6zM3 18c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V8H3v10zM14 5h-3l-1-1H6L5 5H2v2h12z",
     Delete:"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z",
     Description: "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z",
     EmojiObjects: "M12 3c-.46 0-.93.04-1.4.14-2.76.53-4.96 2.76-5.48 5.52-.48 2.61.48 5.01 2.22 6.56.43.38.66.91.66 1.47V19c0 1.1.9 2 2 2h.28c.35.6.98 1 1.72 1s1.38-.4 1.72-1H14c1.1 0 2-.9 2-2v-2.31c0-.55.22-1.09.64-1.46C18.09 13.95 19 12.08 19 10c0-3.87-3.13-7-7-7zm2 16h-4v-1h4v1zm0-2h-4v-1h4v1zm-1.5-5.59V14h-1v-2.59L9.67 9.59l.71-.71L12 10.5l1.62-1.62.71.71-1.83 1.82z",
@@ -818,7 +824,7 @@ export const materialIoIconsSvgPath={
     Repregunta:"M19.9,13.3c0,4.4-3.6,7.9-7.9,7.9s-7.9-3.6-7.9-7.9S7.6,5.4,12,5.4V8l5.3-4l-5.3-4v2.6C6.1,2.7,1.4,7.5,1.4,13.3 S6.1,23.9,12,23.9s10.6-4.7,10.6-10.6H19.9z M8.9,17.8v-7.6h3.2c0.8,0,1.4,0.1,1.8,0.2c0.4,0.1,0.7,0.4,0.9,0.7 c0.2,0.4,0.3,0.7,0.3,1.2c0,0.6-0.2,1-0.5,1.4c-0.3,0.4-0.8,0.6-1.5,0.7c0.3,0.2,0.6,0.4,0.8,0.6c0.2,0.2,0.5,0.6,0.9,1.2l0.9,1.5 h-1.8l-1.1-1.7c-0.4-0.6-0.7-1-0.8-1.1c-0.1-0.2-0.3-0.3-0.5-0.3c-0.2-0.1-0.4-0.1-0.8-0.1h-0.3v3.2H8.9z M10.4,13.4h1.1 c0.7,0,1.2,0,1.4-0.1c0.2-0.1,0.3-0.2,0.4-0.3c0.1-0.2,0.2-0.3,0.2-0.6c0-0.3-0.1-0.5-0.2-0.6c-0.1-0.2-0.3-0.3-0.6-0.3 c-0.1,0-0.5,0-1.1,0h-1.2V13.4z",
 }
 
-const ICON = likeAr(materialIoIconsSvgPath).map(svgText=> () =>
+export const ICON = likeAr(materialIoIconsSvgPath).map(svgText=> () =>
     <SvgIcon><path d={svgText}/></SvgIcon>
 ).plain();
 
@@ -840,13 +846,13 @@ export var estructura:Estructura;
 
 const FLECHATIPOPRECIO="→";
 const FLECHAATRIBUTOS="➡";
-const PRIMARY_COLOR   ="#3f51b5";
-const DEFAULT_ERROR_COLOR   ="#f44336";
+export const PRIMARY_COLOR   ="#3f51b5";
+export const DEFAULT_ERROR_COLOR   ="#f44336";
 const SECONDARY_COLOR ="#f50057";
-const COLOR_ADVERTENCIAS = "rgb(255, 147, 51)";
+export const COLOR_ADVERTENCIAS = "rgb(255, 147, 51)";
 const COLOR_PENDIENTES = "rgb(63, 81, 181)";
 // la paleta que Material-UI 4 traía por defecto; la 5 trae otra
-const THEME = createTheme({palette:{primary:{main:PRIMARY_COLOR}, secondary:{main:SECONDARY_COLOR}}});
+export const THEME = createTheme({palette:{primary:{main:PRIMARY_COLOR}, secondary:{main:SECONDARY_COLOR}}});
 var CHECK = '✓';
 
 type Styles = React.CSSProperties;
@@ -2147,6 +2153,13 @@ function FormularioVisitaWrapper(props:{relVisPk: RelVisPk}){
                         <ListItemText primary={estructura.formularios[relVis.formulario].nombreformulario} />
                     </ListItem>
                 ))}
+                <Divider/>
+                {ENTRADAS_MENU_DM.filter(({pantalla})=>pantalla!='hoja-de-ruta').map(({pantalla, icono:Icono})=>
+                    <ListItem key={pantalla} onClick={()=>irAPantalla(pantalla)}>
+                        <ListItemIcon><Icono/></ListItemIcon>
+                        <ListItemText primary={TITULOS_DE_PANTALLA[pantalla]} />
+                    </ListItem>
+                )}
             </List>
         </Drawer>
     </>
@@ -2344,6 +2357,110 @@ const TOOLBAR_BUTTONS_STYLE:React.CSSProperties = {
     marginLeft: 'auto',
 };
 
+const ENTRADAS_MENU_DM:{pantalla:PantallaDm, icono:()=>JSX.Element}[] = [
+    {pantalla:'hoja-de-ruta', icono:DescriptionIcon},
+    {pantalla:'instalar'    , icono:ICON.SystemUpdate},
+    {pantalla:'sincronizar' , icono:SyncAltIcon},
+    {pantalla:'vaciar'      , icono:ICON.DeleteSweep},
+];
+
+/** menú de todo el DM: lleva a la hoja de ruta y a instalar, sincronizar y vaciar (las que no son la hoja de ruta necesitan conexión) */
+export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()=>void}){
+    const [online, setOnline] = useState(window.navigator.onLine);
+    useEffect(()=>{
+        const actualizar = ()=>setOnline(window.navigator.onLine);
+        window.addEventListener('online', actualizar);
+        window.addEventListener('offline', actualizar);
+        return ()=>{
+            window.removeEventListener('online', actualizar);
+            window.removeEventListener('offline', actualizar);
+        };
+    },[]);
+    return props.open?
+        <div
+            onClick={props.onClose}
+            style={{position:'fixed', top:0, left:0, width:'100%', height:'100%', zIndex:99998, backgroundColor:'rgba(0, 0, 0, 0.5)'}}
+        >
+            <div
+                id="menu-dm"
+                onClick={(event)=>event.stopPropagation()}
+                style={{width:300, maxWidth:'85%', height:'100%', backgroundColor:'#ffffff', overflowY:'auto', boxShadow:'2px 0 8px rgba(0,0,0,0.3)'}}
+            >
+                <div style={{display:'flex', alignItems:'center', justifyContent:'space-between', padding:'8px 8px 8px 20px', height:70, color:'#ffffff', backgroundColor:COLOR_BARRA}}>
+                    <Typography variant="h6">IPCBA PWA</Typography>
+                    <IconButton color="inherit" aria-label="cerrar menú" onClick={props.onClose}><ChevronLeftIcon/></IconButton>
+                </div>
+                <nav>
+                    {ENTRADAS_MENU_DM.map(({pantalla, icono:Icono})=>{
+                        const habilitada = pantalla=='hoja-de-ruta' || online;
+                        const seleccionada = pantalla==props.actual;
+                        return <div
+                            key={pantalla}
+                            id={`menu-dm-${pantalla}`}
+                            role="button"
+                            onClick={()=>{
+                                if(!habilitada) return;
+                                props.onClose();
+                                if(!seleccionada) irAPantalla(pantalla);
+                            }}
+                            style={{
+                                display:'flex', alignItems:'center', width:'100%', padding:'14px 20px', cursor:habilitada?'pointer':'default',
+                                opacity:habilitada?1:0.4, color:seleccionada?COLOR_BARRA:'#444444', backgroundColor:seleccionada?'#e3f2fd':'transparent',
+                                fontWeight:seleccionada?600:400,
+                            }}
+                        >
+                            <span style={{minWidth:50}}><Icono/></span>
+                            <span>
+                                {TITULOS_DE_PANTALLA[pantalla]}
+                                {habilitada?null:<small style={{display:'block'}}>requiere conexión</small>}
+                            </span>
+                        </div>
+                    })}
+                </nav>
+            </div>
+        </div>
+    :
+        null;
+}
+
+/** la barra superior de las pantallas del DM: menú a la izquierda, volver (si hay a dónde), título y las acciones propias de la pantalla a la derecha */
+export function BarraDm(props:{
+    titulo:string,
+    actual:PantallaDm,
+    volver?:()=>void,
+    sinMenu?:boolean,
+    /** la barra se pone roja cuando la hoja de ruta ya está descargada: es el aviso para no relevar algo que ya se descargó */
+    alertaDescargada?:boolean,
+    children?:any,
+}){
+    const [menuAbierto, setMenuAbierto] = useState<boolean>(false);
+    return (
+        <>
+            <AppBar position="fixed" style={props.alertaDescargada && hdrEstaDescargada()?{backgroundColor:'red'}:{backgroundColor:COLOR_BARRA}}>
+                <AppBarGroup>
+                    {props.sinMenu?null:
+                        <IconButton color="inherit" aria-label="menú" edge="start" onClick={()=>setMenuAbierto(true)}>
+                            <MenuIcon/>
+                        </IconButton>
+                    }
+                    {props.volver?
+                        <IconButton color="inherit" aria-label="volver" onClick={props.volver}>
+                            <ChevronLeftIcon/>
+                        </IconButton>
+                    :null}
+                    <Typography variant="h6">{props.titulo}</Typography>
+                </AppBarGroup>
+                {props.children?
+                    <AppBarGroup>
+                        <div style={TOOLBAR_BUTTONS_STYLE}>{props.children}</div>
+                    </AppBarGroup>
+                :null}
+            </AppBar>
+            <MenuLateralDm open={menuAbierto} actual={props.actual} onClose={()=>setMenuAbierto(false)}/>
+        </>
+    );
+}
+
 function PantallaInicial(_props:{}){
     const updateOnlineStatus = function(){
         setOnline(window.navigator.onLine);
@@ -2354,13 +2471,7 @@ function PantallaInicial(_props:{}){
     const paragraphStyles={fontSize:"1.2rem", fontWeight:600, padding: "5px 10px"};
     return (
         <>
-            <AppBar position="fixed" style={TOOLBAR_STYLE}>
-                <AppBarGroup>
-                    <Typography variant="h6">
-                        IPCBA PWA - Dispositivo sin carga
-                    </Typography>
-                </AppBarGroup>
-            </AppBar>
+            <BarraDm titulo="IPCBA PWA - Dispositivo sin carga" actual="hoja-de-ruta"/>
             <main>
                 <Paper style={{...TABLE_ROOT_STYLE, height:'600px', padding:"15px"}}>
                     <div style={TABLE_ROOT_STYLE}>
@@ -2373,8 +2484,7 @@ function PantallaInicial(_props:{}){
                                             color="primary"
                                             variant="contained"
                                             onClick={()=>{
-                                                history.replaceState(null, '', `${location.origin+location.pathname}/../menu#i=dm2,sincronizar_dm2`);
-                                                location.reload();   
+                                                irAPantalla('sincronizar');
                                             }}
                                         >
                                             <SyncAltIcon/>
@@ -2423,14 +2533,7 @@ function PantallaHojaDeRuta(_props:{}){
     window.addEventListener('offline', updateOnlineStatus);
     return (
         <>
-            <AppBar position="fixed" style={TOOLBAR_STYLE}>
-                <AppBarGroup>
-                    <Typography variant="h6">
-                        Hoja de ruta - {appVersion}
-                    </Typography>
-                </AppBarGroup>
-                <AppBarGroup>
-                    <div style={TOOLBAR_BUTTONS_STYLE}>
+            <BarraDm titulo={`Hoja de ruta - ${appVersion}`} actual="hoja-de-ruta" sinMenu={customDataMode} alertaDescargada={true}>
                         <IconButton
                             color="inherit"
                             onClick={()=>
@@ -2550,9 +2653,7 @@ function PantallaHojaDeRuta(_props:{}){
                                     <ExitToAppIcon/>
                                 </IconButton>
                         :null}
-                    </div>
-                </AppBarGroup>
-            </AppBar>
+            </BarraDm>
             <main>
                 <Paper style={TABLE_ROOT_STYLE}>
                     {hdrEstaDescargada()?<Chip label={'Tablet descargada, para hacer una nueva carga comuníquese con su recepcionista'} style={{backgroundColor: 'red', fontSize: '1.5em'}}></Chip>:null}
@@ -2622,21 +2723,15 @@ function PantallaOpciones(){
     const FRASE_BORRADO = "no guardar";
     return (
         <>
-            <AppBar position="fixed" style={TOOLBAR_STYLE}>
-                <AppBarGroup>
-                    <IconButton
-                        color="inherit"
-                        aria-label="open drawer"
-                        edge="start"
-                        onClick={()=>
-                            dispatch(dispatchers.SET_OPCION({variable:'pantallaOpciones',valor:false}))
-                        }
-                    >
-                        <ChevronLeftIcon />
-                    </IconButton>
-                    <Typography variant="h6">Opciones del dispositivo móvil</Typography>
-                </AppBarGroup>
-            </AppBar>
+            <BarraDm
+                titulo="Opciones del dispositivo móvil"
+                actual="hoja-de-ruta"
+                sinMenu={customDataMode}
+                alertaDescargada={true}
+                volver={()=>
+                    dispatch(dispatchers.SET_OPCION({variable:'pantallaOpciones',valor:false}))
+                }
+            />
             <main>
                 <Typography>
                     <Grid component="span">Letra en formulario:</Grid>
@@ -2838,7 +2933,7 @@ export function mostrarHdr(store:Store<HojaDeRuta, ActionHdr>, miEstructura:Estr
     )
 }
 
-function loadCSS(cssURL:string):Promise<void>{
+export function loadCSS(cssURL:string):Promise<void>{
     return new Promise(( resolve: (value?: any) => void, reject: (reason?: any) => void )=>{
         var link = document.createElement( 'link' );
         link.rel  = 'stylesheet';
@@ -2854,7 +2949,7 @@ function loadCSS(cssURL:string):Promise<void>{
     });
 }
 
-const BOOTSTRAP_5_0_1_SRC = 'css/bootstrap.min.css';
+export const BOOTSTRAP_5_0_1_SRC = 'css/bootstrap.min.css';
 
 export async function dmHojaDeRuta(optsHdr:OptsHdr){
     const {store, estructura} = await dmTraerDatosHdr(optsHdr);

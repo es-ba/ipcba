@@ -4,41 +4,9 @@ import * as Assert from "assert";
 import * as JSON4all from "json4all";
 import { HojaDeRuta, RelInf, RelPre, getDefaultOptions } from "../../unlogged/dm-tipos";
 import { estructura, prodAtr, relAtr, relPre, relVis } from "./dm-de-prueba";
+import { variables, limpiarVariables, myFalso, definirGlobal, restaurarGlobales } from "./navegador-simulado";
 
 type DmReact = typeof import("../../unlogged/dm-react");
-type Parametros = {[nombre:string]:unknown};
-
-/* NAVEGADOR SIMULADO
- * dm-react toma myOwn al cargarse, así que el objeto es siempre el mismo y sólo cambia su contenido.
- * Las globales se definen no enumerables para que mocha --check-leaks no las tome como pérdidas.
- */
-var variables:{[nombre:string]:string} = {};
-var myFalso = {
-    getLocalVar:(nombre:string)=>nombre in variables ? JSON4all.parse(variables[nombre]) : null,
-    setLocalVar:(nombre:string, valor:unknown)=>{ variables[nombre] = JSON4all.stringify(valor); },
-    removeLocalVar:(nombre:string)=>{ delete variables[nombre]; },
-    ajax:{} as {[procedimiento:string]:(parametros:Parametros)=>Promise<unknown>},
-    messages:{notLogged:'no está logueado'}
-};
-
-var globalesPrevias:[string, PropertyDescriptor|undefined][] = [];
-
-function definirGlobal(nombre:string, valor:unknown){
-    globalesPrevias.push([nombre, Object.getOwnPropertyDescriptor(globalThis, nombre)]);
-    Object.defineProperty(globalThis, nombre, {value:valor, configurable:true, writable:true, enumerable:false});
-}
-
-function restaurarGlobales(){
-    globalesPrevias.reverse().forEach(([nombre, previa])=>{
-        if(previa){
-            Object.defineProperty(globalThis, nombre, previa);
-        }else{
-            Reflect.deleteProperty(globalThis, nombre);
-        }
-    });
-    globalesPrevias = [];
-}
-
 var dm:DmReact;
 var ventana = {ultimoStore:0};
 
@@ -92,7 +60,7 @@ describe("DM: store y hoja de ruta", function(){
         restaurarGlobales();
     });
     beforeEach(function(){
-        variables = {};
+        limpiarVariables();
         myFalso.ajax = {};
     });
 
