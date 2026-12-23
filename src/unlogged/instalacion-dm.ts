@@ -111,12 +111,60 @@ export const MARCO_INSTALACION:string = `
 const ESTILO_ARCHIVO:string = 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(0,0,0,0.05); padding: 2px 0;';
 const ESTILO_ARCHIVO_CON_ERROR:string = ESTILO_ARCHIVO + ' color: #d32f2f; font-weight: 700; background-color: #ffebee; padding-left: 8px; border-radius: 2px;';
 
+/** el panel de instalación está oculto mientras la aplicación sigue en pantalla (por ejemplo al bajarse una versión nueva) */
+function panelInstalacionVisible():boolean{
+    var instalando = document.getElementById('instalando');
+    return !!instalando && instalando.style.display != 'none';
+}
+
+/** verdadero mientras la pantalla de instalación está mostrada por una versión nueva con la aplicación ya instalada */
+var instalandoVersionNueva:boolean = false;
+var mostrandoInstalacion:Promise<void>|null = null;
+
+/** refrescarStatus muestra la aplicación cuando ya hay un service worker activo: durante una versión nueva tiene que dejar la pantalla de instalación */
+export function hayInstalacionDeVersionNuevaEnPantalla():boolean{
+    return instalandoVersionNueva;
+}
+
+/** al bajarse una versión nueva con la aplicación en pantalla, se muestra la misma pantalla que en la primera instalación (sin la hoja de ruta).
+ *  Sin sesión la instalación falla enseguida con 401: ahí no se muestra, se avisa que hay que iniciar sesión */
+export function mostrarInstalacionDeVersionNueva():Promise<void>{
+    if(!mostrandoInstalacion){
+        mostrandoInstalacion = (async ()=>{
+            // sin service worker que controle la página es la primera instalación: ya la muestra refrescarStatus y al terminar tiene que mostrar la aplicación
+            if(!navigator.serviceWorker.controller || panelInstalacionVisible()) return;
+            if(await consultarSesion() != 'vigente') return;
+            var instalado = document.getElementById('instalado');
+            var instalando = document.getElementById('instalando');
+            if(!instalado || !instalando) return;
+            instalandoVersionNueva = true;
+            instalado.style.display = 'none';
+            instalando.style.display = '';
+            window.scrollTo(0, 0);
+        })();
+    }
+    return mostrandoInstalacion;
+}
+
+/** vuelve a la aplicación si la instalación de la versión nueva no puede seguir */
+function volverALaAplicacion():void{
+    mostrandoInstalacion = null;
+    var instalando = document.getElementById('instalando');
+    if(instalando) instalando.style.display = 'none';
+    if(instalandoVersionNueva){
+        instalandoVersionNueva = false;
+        var instalado = document.getElementById('instalado');
+        if(instalado) instalado.style.display = '';
+    }
+}
+
 /** agrega un archivo descargado a la lista y deja visible el último */
 export function agregarArchivo(url:string):void{
     var contenedor = document.getElementById('archivos');
     if(!contenedor) return;
     contenedor.append(html.div({id:url, style:ESTILO_ARCHIVO}, `> ${url}`).create());
     contenedor.scrollTop = contenedor.scrollHeight;
+    mostrarInstalacionDeVersionNueva();
 }
 
 /** marca en rojo el archivo que no se pudo descargar */
@@ -151,8 +199,7 @@ export const ID_AVISO_SESION_VENCIDA:string = 'notification-update-banner';
 
 /** cartel arriba a la derecha: hay una versión nueva pero para bajarla hay que volver a iniciar sesión */
 export function mostrarAvisoSesionVencida(layout:HTMLElement):void{
-    var instalando = document.getElementById('instalando');
-    if(instalando) instalando.style.display = 'none';
+    volverALaAplicacion();
     var aviso = document.getElementById(ID_AVISO_SESION_VENCIDA);
     if(!aviso){
         aviso = html.div({

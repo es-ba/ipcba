@@ -2,7 +2,7 @@
 import { datetime } from "best-globals";
 import {LOCAL_STORAGE_STATE_NAME, hayHojaDeRuta} from "../unlogged/dm-react";
 import {html}  from 'js-to-html';
-import {MARCO_INSTALACION, agregarArchivo, marcarArchivoConError, urlDelContextoDeDescarga, consultarSesion, mostrarAvisoSesionVencida} from "../unlogged/instalacion-dm";
+import {MARCO_INSTALACION, agregarArchivo, marcarArchivoConError, urlDelContextoDeDescarga, consultarSesion, mostrarAvisoSesionVencida, mostrarInstalacionDeVersionNueva, hayInstalacionDeVersionNuevaEnPantalla} from "../unlogged/instalacion-dm";
 declare var require: any;
 const ServiceWorkerAdmin = require("service-worker-admin");
 
@@ -71,7 +71,7 @@ window.addEventListener('load', async function(){
                 var buscandoActualizacion = location.href.endsWith('#inst=1');
                 document.getElementById('nueva-version-instalada')!.style.display=newVersionAvaiable=='yes'?'':'none';
                 document.getElementById('volver-de-instalacion')!.style.display=newVersionAvaiable=='yes'?'none':'';
-                if(showScreen=='app' && !buscandoActualizacion){
+                if(showScreen=='app' && !buscandoActualizacion && !hayInstalacionDeVersionNuevaEnPantalla()){
                     document.getElementById('instalado')!.style.display='';
                     document.getElementById('instalando')!.style.display='none';
                 }else{
@@ -85,21 +85,26 @@ window.addEventListener('load', async function(){
                     //console.log('file: ',url);
                     agregarArchivo(url);
                 },
-                onInfoMessage: (m: any)=>console.log('message: ', m),
+                onInfoMessage: (m: any)=>{
+                    console.log('message: ', m);
+                    // 'Instalando' es lo primero que avisa service-worker-admin al encontrar una versión nueva, antes de que llegue el primer archivo
+                    if(m == 'Instalando') mostrarInstalacionDeVersionNueva();
+                },
                 onError: async (err: any, context: any)=>{
                     console.log('error: '+(context?` en (${context})`:''), err);
                     console.log(context, err, 'error-console')
                     console.log('error al descargar cache', err.message)
+                    if(context!='initializing service-worker' && await consultarSesion() == 'vencida'){
+                        // sin sesión algunos archivos dan 401 y la instalación no puede completarse: no es un error de descarga (nada en rojo), hay que iniciar sesión
+                        mostrarAvisoSesionVencida(await awaitForCacheLayout);
+                        return;
+                    }
                     var urlConError = urlDelContextoDeDescarga(context);
                     if(urlConError){
                         marcarArchivoConError(urlConError, err.message);
                     }
                     if(context!='initializing service-worker'){
                         var layout = await awaitForCacheLayout;
-                        if(await consultarSesion() == 'vencida'){
-                            mostrarAvisoSesionVencida(layout);
-                            return;
-                        }
                         var cacheStatusElement = document.getElementById('cache-status');
                         if(!cacheStatusElement){
                             cacheStatusElement = html.p({id:'cache-status'}).create();
