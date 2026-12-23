@@ -70,10 +70,9 @@ window.addEventListener('load', async function(){
                 }
             }
             var refrescarStatus=async function(showScreen: string, newVersionAvaiable: string, _installing?: any){
-                var buscandoActualizacion = location.href.endsWith('#inst=1');
                 document.getElementById('nueva-version-instalada')!.style.display=newVersionAvaiable=='yes'?'':'none';
                 document.getElementById('volver-de-instalacion')!.style.display=newVersionAvaiable=='yes'?'none':'';
-                if(showScreen=='app' && !buscandoActualizacion && !hayInstalacionDeVersionNuevaEnPantalla()){
+                if(showScreen=='app' && !hayInstalacionDeVersionNuevaEnPantalla()){
                     document.getElementById('instalado')!.style.display='';
                     document.getElementById('instalando')!.style.display='none';
                 }else{

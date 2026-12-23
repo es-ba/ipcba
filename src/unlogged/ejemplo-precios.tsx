@@ -832,7 +832,6 @@ const ClearIcon = ICON.Clear;
 const SaveIcon = ICON.Save;
 const SettingsIcon = ICON.Settings;
 const SyncAltIcon = ICON.SyncAlt;
-const SystemUpdateIcon = ICON.SystemUpdate;
 const RepreguntaIcon = ICON.Repregunta;
 const ExitToAppIcon = ICON.ExitToApp;
 const ContentCopyIcon = ICON.ContentCopy;
@@ -2738,21 +2737,6 @@ function PantallaOpciones(){
                             </DialogActions>
                         </Dialog>
                     </Typography>
-                :
-                    null
-                }
-                {online && !customDataMode?
-                    <Button
-                        color="primary"
-                        variant="contained"
-                        onClick={()=>{
-                            history.replaceState(null, '', `${location.origin+location.pathname}/../login#path=/dm#inst=1`);
-                            location.reload();   
-                    }}
-                    >
-                        Actualizar aplicación
-                        <SystemUpdateIcon/>
-                    </Button>
                 :
                     null
                 }
