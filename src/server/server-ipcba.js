@@ -17,6 +17,8 @@ const APP_DM_VERSION="#26-12-22";
 const dmJsVersionado = (archivo)=>archivo+'?v='+APP_DM_VERSION.replace(/^#/, '');
 // lo mismo para las librerías: Material-UI 5 se sirve con el mismo nombre de archivo que la 4, y el caché viejo daría la 4
 const dmLibVersionada = (def, desarrollo)=>Object.assign({}, def, {src: dmJsVersionado('lib/' + ((desarrollo && def.fileDevelopment) || def.file))});
+// íconos de la aplicación: los pide el manifiesto (web-manifest.webmanifest) y tienen que estar en el caché del service worker
+const ICONOS_DM = [32, 48, 64, 72, 192, 512].map(tamano=>({src:`img/logo-dm-${tamano}.png`, sizes:`${tamano}x${tamano}`, type:'image/png'}));
 class AppIpcba extends backendPlus.AppBackend{
     isAdmin(reqOrContext){
         var be = this;
@@ -518,7 +520,7 @@ class AppIpcba extends backendPlus.AppBackend{
                 var extraFiles = [
                     // { type: 'js', src:'dm-main.js' },
                 ];
-                var htmlMain=be.mainPage({useragent, user}, false, {skipMenu:true, icon:"img/icon-dm.png", extraFiles, webManifestPath}).toHtmlDoc();
+                var htmlMain=be.mainPage({useragent, user}, false, {skipMenu:true, icon:"img/logo-dm-32.png", extraFiles, webManifestPath}).toHtmlDoc();
                 MiniTools.serveText(htmlMain,'html')(req,res);
             }
         });
@@ -553,38 +555,7 @@ class AppIpcba extends backendPlus.AppBackend{
                   "name": `IPCBA Progressive Web App`,
                   "short_name": `IPCBA ${pwaVersion} PWA ${entorno}`,
                   "description": "Progressive Web App for IPCBA.",
-                  "icons": [
-                    {
-                      "src": "../img/logo-dm-32.png",
-                      "sizes": "32x32",
-                      "type": "image/png"
-                    },
-                    {
-                      "src": "../img/logo-dm-48.png",
-                      "sizes": "48x48",
-                      "type": "image/png"
-                    },
-                    {
-                      "src": "../img/logo-dm-64.png",
-                      "sizes": "64x64",
-                      "type": "image/png"
-                    },
-                    {
-                      "src": "../img/logo-dm-72.png",
-                      "sizes": "72x72",
-                      "type": "image/png"
-                    },
-                    {
-                      "src": "../img/logo-dm-192.png",
-                      "sizes": "192x192",
-                      "type": "image/png"
-                    },
-                    {
-                      "src": "../img/logo-dm-512.png",
-                      "sizes": "512x512",
-                      "type": "image/png"
-                    }
-                  ],
+                  "icons": ICONOS_DM.map(icono=>({...icono, src:'../'+icono.src})),
                   "start_url": "../dm",
                   "display": "standalone",
                   "theme_color": "#3F51B5",
@@ -804,7 +775,8 @@ class AppIpcba extends backendPlus.AppBackend{
             //"default/css/ejemplo-precios.css",
             //"img/logo.png",
             //"img/logo-dm.png",
-            "img/main-loading.gif"
+            "img/main-loading.gif",
+            ...ICONOS_DM.map(icono=>icono.src)
             // client-setup no va en el caché: my-ajax.js lo guarda en localStorage (setup) y lo usa si no hay red;
             // en el caché del service worker quedaría fijo el del usuario que instaló, aun con red
         ].concat(especifico);

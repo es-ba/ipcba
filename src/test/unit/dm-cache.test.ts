@@ -14,7 +14,7 @@ import { AppDePrueba, RAIZ, cargarApp } from "./app-de-prueba";
  * Estos tests levantan los servicios estáticos de la aplicación (sin base de datos ni login), ejecutan el service worker
  * que genera el servidor con una Cache API simulada y comprueban:
  *   - que cada archivo de la lista existe y se sirve,
- *   - que todo lo que pide la página /dm está en el caché (salvo lo anotado como COMPORTAMIENTO A REVISAR),
+ *   - que todo lo que pide la página /dm está en el caché,
  *   - que sin red todo sale del caché,
  *   - que una versión nueva reemplaza a la anterior y que una instalación fallida deja la anterior funcionando.
  * No reemplazan la prueba en un navegador real.
@@ -130,9 +130,6 @@ class ServiceWorkerSimulado{
     }
 }
 
-/** Recursos que la página /dm pide y no están en la lista de caché: img/icon-dm.png no existe, ni siquiera con conexión (es el ícono de la pestaña) */
-const FALTANTES_CONOCIDOS:string[] = ["img/icon-dm.png"];
-
 function silenciar<T>(funcion:()=>Promise<T>):Promise<T>{
     // la ruta del web manifest escribe en la consola toda la aplicación
     var original = console.log;
@@ -236,11 +233,11 @@ describe("DM: caché y funcionamiento sin conexión", function(){
                 Assert.ok(estilos.length > 5);
                 Assert.deepStrictEqual(estilos.filter(href=>!urls.includes(href)), []);
             });
-            it("COMPORTAMIENTO A REVISAR, la página /dm sólo pide fuera de la lista un ícono que no existe", function(){
+            it("todo lo que pide la página /dm está en la lista", function(){
                 var pedidos = Array.from(html.matchAll(/(?:src|href)=['"]?([^'" >]+)/g)).map(m=>m[1].replace(/^\.\//, ""));
                 Assert.ok(pedidos.length > 40, "la página /dm debería pedir los scripts y estilos del DM");
                 var faltantes = pedidos.filter((pedido, i)=>!urls.includes(pedido) && pedidos.indexOf(pedido) == i).sort();
-                Assert.deepStrictEqual(faltantes, FALTANTES_CONOCIDOS);
+                Assert.deepStrictEqual(faltantes, []);
             });
             it("el JS propio del DM se pide con la versión en la url, así un service worker viejo no le da JS viejo a un HTML nuevo", function(){
                 var propios = ["adapt", "dm-tipos", "dm-funciones", "dm-react", "ejemplo-precios", "unlogged"].map(nombre=>`${nombre}.js?v=${lista.version.replace(/^#/, "")}`);
@@ -256,6 +253,15 @@ describe("DM: caché y funcionamiento sin conexión", function(){
                 Assert.ok(urls.includes(`${mui}?v=${version}`), mui);
                 Assert.ok(html.includes(`${mui}?v=${version}`), mui);
                 Assert.ok(!urls.includes(mui), "no debería estar sin versión: " + mui);
+            });
+            it("los íconos del manifiesto están en la lista y se sirven", async function(){
+                var manifiesto = JSON.parse(await (await fetch(base + "carga-dm/web-manifest.webmanifest")).text()) as {icons:{src:string}[]};
+                Assert.ok(manifiesto.icons.length > 0);
+                for(var icono of manifiesto.icons){
+                    var url = icono.src.replace(/^\.\.\//, "");
+                    Assert.ok(urls.includes(url), `${url} debería estar en la lista de caché`);
+                    Assert.strictEqual((await fetch(base + url)).status, 200, url);
+                }
             });
             it("lo que carga el DM por su cuenta está en la lista", function(){
                 var fuente = fs.readFileSync(path.join(RAIZ, "src/unlogged/ejemplo-precios.tsx"), "utf8");
