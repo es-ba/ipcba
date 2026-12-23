@@ -2,6 +2,7 @@
 import { datetime } from "best-globals";
 import {LOCAL_STORAGE_STATE_NAME, hayHojaDeRuta} from "../unlogged/dm-react";
 import {html}  from 'js-to-html';
+import {MARCO_INSTALACION, agregarArchivo, marcarArchivoConError, urlDelContextoDeDescarga, consultarSesion, mostrarAvisoSesionVencida} from "../unlogged/instalacion-dm";
 declare var require: any;
 const ServiceWorkerAdmin = require("service-worker-admin");
 
@@ -18,24 +19,7 @@ window.addEventListener('load', async function(){
         layout = document.getElementById('total-layout')!;
     }
     await myOwn.ready;
-    layout.innerHTML=`
-        <span id="mini-console"></span>
-        <div id=nueva-version-instalada style="position:fixed; top:5px; z-index:9500; display:none">
-            <span>Hay una nueva versión instalada </span><button id=refrescar><span class=rotar>↻</span> refrescar</button>
-        </div>
-        <div id=instalado style="display:none">
-            <div id=main_layout></div>
-        </div>
-        <div id=instalando style="display:none; margin-top:30px">
-            <div id=volver-de-instalacion style="position:fixed; top:5px; z-index:9500;">
-                <span id=volver-de-instalacion-por-que></span>
-                <button id=volver-de-instalacion-como>volver</button>
-            </div>
-            <div id=archivos>
-                <h2>progreso instalacion</h2>
-            </div>
-        </div>
-    `;
+    layout.innerHTML=MARCO_INSTALACION;
     var startApp:()=>Promise<void> = async ()=>{};
     if(location.pathname.endsWith('/rescate')){
         try{
@@ -99,17 +83,23 @@ window.addEventListener('load', async function(){
             swa.installOrActivate({
                 onEachFile: async (url: string, _error: any)=>{
                     //console.log('file: ',url);
-                    document.getElementById('archivos')!.append(
-                        html.div(url).create()
-                    )
+                    agregarArchivo(url);
                 },
                 onInfoMessage: (m: any)=>console.log('message: ', m),
                 onError: async (err: any, context: any)=>{
                     console.log('error: '+(context?` en (${context})`:''), err);
                     console.log(context, err, 'error-console')
                     console.log('error al descargar cache', err.message)
+                    var urlConError = urlDelContextoDeDescarga(context);
+                    if(urlConError){
+                        marcarArchivoConError(urlConError, err.message);
+                    }
                     if(context!='initializing service-worker'){
                         var layout = await awaitForCacheLayout;
+                        if(await consultarSesion() == 'vencida'){
+                            mostrarAvisoSesionVencida(layout);
+                            return;
+                        }
                         var cacheStatusElement = document.getElementById('cache-status');
                         if(!cacheStatusElement){
                             cacheStatusElement = html.p({id:'cache-status'}).create();
@@ -123,6 +113,11 @@ window.addEventListener('load', async function(){
                 },
                 onReadyToStart:startApp,
                 onStateChange:refrescarStatus
+            });
+            // service-worker-admin sólo se entera de la versión nueva si engancha 'updatefound' a tiempo; si la instalación ya empezó al registrar, no avisa.
+            // cuando el service worker nuevo se activa (skipWaiting) cambia el controller: ahí se avisa que hay una versión nueva
+            navigator.serviceWorker.addEventListener('controllerchange', ()=>{
+                refrescarStatus('app', 'yes');
             });
         }
         document.getElementById('refrescar')!.addEventListener('click',()=>{
