@@ -20,6 +20,8 @@ window.addEventListener('load', async function(){
     }
     await myOwn.ready;
     layout.innerHTML=MARCO_INSTALACION;
+    // el DM tiene su propio aspecto: las reglas globales del skin (fuente, botones, inputs, ancho) no le tienen que llegar
+    layout.classList.add('sin-skin');
     var startApp:()=>Promise<void> = async ()=>{};
     if(location.pathname.endsWith('/rescate')){
         try{

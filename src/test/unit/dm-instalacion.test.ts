@@ -51,6 +51,14 @@ describe("DM: pantalla de instalación", function(){
         });
     });
 
+    it("el DM se marca como sin-skin y el skin instalado respeta esa marca en sus reglas globales", function(){
+        var unlogged = fs.readFileSync(path.join(RAIZ, "src/unlogged/unlogged.ts"), "utf8");
+        Assert.ok(/classList\.add\(\s*['"]sin-skin['"]\s*\)/.test(unlogged), "unlogged.ts debería agregar la clase sin-skin al layout");
+        var estilos = fs.readFileSync(path.join(RAIZ, "node_modules/backend-skins/dist/modern/css/my-menu.styl"), "utf8");
+        Assert.ok(estilos.includes(".sin-skin *"), "backend-skins instalado no tiene la exclusión .sin-skin: hay que subir la versión");
+        Assert.ok(estilos.includes("#total-layout:not(.sin-skin)"), "backend-skins instalado no deja sin min-width al layout sin-skin");
+    });
+
     describe("urlDelContextoDeDescarga", function(){
         it("saca la url del contexto de un error de descarga", function(){
             Assert.strictEqual(modulo.urlDelContextoDeDescarga("caching lib/react.production.min.js?v=26-12-22"), "lib/react.production.min.js?v=26-12-22");
