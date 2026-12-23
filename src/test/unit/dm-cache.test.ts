@@ -242,6 +242,21 @@ describe("DM: caché y funcionamiento sin conexión", function(){
                 var faltantes = pedidos.filter((pedido, i)=>!urls.includes(pedido) && pedidos.indexOf(pedido) == i).sort();
                 Assert.deepStrictEqual(faltantes, FALTANTES_CONOCIDOS);
             });
+            it("el JS propio del DM se pide con la versión en la url, así un service worker viejo no le da JS viejo a un HTML nuevo", function(){
+                var propios = ["adapt", "dm-tipos", "dm-funciones", "dm-react", "ejemplo-precios", "unlogged"].map(nombre=>`${nombre}.js?v=${lista.version.replace(/^#/, "")}`);
+                propios.forEach(propio=>{
+                    Assert.ok(urls.includes(propio), `${propio} debería estar en la lista de caché`);
+                    Assert.ok(html.includes(propio), `${propio} debería pedirlo la página /dm`);
+                });
+                Assert.deepStrictEqual(urls.filter(url=>/^(adapt|dm-tipos|dm-funciones|dm-react|ejemplo-precios|unlogged)\.js$/.test(url)), []);
+            });
+            it("las librerías también llevan la versión en la url: Material-UI 5 tiene el mismo nombre de archivo que la 4 y el caché viejo daría la 4", function(){
+                var version = lista.version.replace(/^#/, "");
+                var mui = desarrollo ? "lib/material-ui.development.js" : "lib/material-ui.production.min.js";
+                Assert.ok(urls.includes(`${mui}?v=${version}`), mui);
+                Assert.ok(html.includes(`${mui}?v=${version}`), mui);
+                Assert.ok(!urls.includes(mui), "no debería estar sin versión: " + mui);
+            });
             it("lo que carga el DM por su cuenta está en la lista", function(){
                 var fuente = fs.readFileSync(path.join(RAIZ, "src/unlogged/ejemplo-precios.tsx"), "utf8");
                 var bootstrap = /BOOTSTRAP_5_0_1_SRC\s*=\s*['"]([^'"]+)['"]/.exec(fuente);
@@ -269,10 +284,11 @@ describe("DM: caché y funcionamiento sin conexión", function(){
                 Assert.deepStrictEqual(sw.red.pedidos, []);
             });
             it("sin conexión Material-UI sale del caché igual que en el servidor", async function(){
+                var nombreMui = desarrollo ? "material-ui.development.js" : "material-ui.production.min.js";
                 var sw = await instalado();
                 sw.red.conexion = false;
-                var guardado = Buffer.from(await (await silenciar(()=>sw.pedir("lib/material-ui.production.min.js"))).arrayBuffer());
-                var archivo = path.resolve(path.dirname(require.resolve("@mui/material")), "../umd/material-ui.production.min.js");
+                var guardado = Buffer.from(await (await silenciar(()=>sw.pedir(`lib/${nombreMui}?v=${lista.version.replace(/^#/, "")}`))).arrayBuffer());
+                var archivo = path.resolve(path.dirname(require.resolve("@mui/material")), "../umd/" + nombreMui);
                 Assert.ok(guardado.equals(fs.readFileSync(archivo)));
             });
             it("client-setup va a la red aunque haya caché, para no fijar el del usuario que instaló", async function(){

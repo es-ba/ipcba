@@ -12,6 +12,11 @@ const { json } = require('backend-plus');
 var html = require('js-to-html').html;
 
 const APP_DM_VERSION="#26-12-22";
+// el JS propio del DM se pide con la versión en la url: si la página nueva se pidiera con el mismo nombre, el service worker viejo (cache first)
+// le daría el JS viejo con el HTML nuevo, y la aplicación no arranca hasta recargar (por ejemplo al cambiar de librería de componentes)
+const dmJsVersionado = (archivo)=>archivo+'?v='+APP_DM_VERSION.replace(/^#/, '');
+// lo mismo para las librerías: Material-UI 5 se sirve con el mismo nombre de archivo que la 4, y el caché viejo daría la 4
+const dmLibVersionada = (def, desarrollo)=>Object.assign({}, def, {src: dmJsVersionado('lib/' + ((desarrollo && def.fileDevelopment) || def.file))});
 class AppIpcba extends backendPlus.AppBackend{
     isAdmin(reqOrContext){
         var be = this;
@@ -744,34 +749,15 @@ class AppIpcba extends backendPlus.AppBackend{
         jsonResult.cache=[
             "dm",
             "offline",
-            "lib/react.production.min.js",
-            "lib/react-dom.production.min.js",
-            "lib/material-ui.production.min.js",
-            "lib/clsx.min.js",
-            "lib/redux.min.js",
             "lib/index.js",
             "lib/cast-error.js",
             "client/menu.js",
             "carga-dm/web-manifest.webmanifest",
-            "lib/react-redux.min.js",
-            "lib/material-ui.development.js",
-            "lib/redux.js",
-            "lib/react-redux.js",
-            "lib/index-dev.umd.js",
-            "lib/index-prod.umd.js",
-            "lib/memoize-one.js",
             "lib/require-bro.js",
             "lib/like-ar.js",
             "lib/best-globals.js",
             "lib/json4all.js",
             "lib/js-to-html.js",
-            "lib/redux-typed-reducer.js",
-            "adapt.js",
-            "dm-tipos.js",
-            "dm-funciones.js",
-            "dm-react.js",
-            "ejemplo-precios.js",
-            "unlogged.js",
             "lib/js-yaml.umd.min.js",
             "lib/xlsx-now.umd.js",
             "lib/xlsx-now-browser.umd.js",
@@ -797,7 +783,6 @@ class AppIpcba extends backendPlus.AppBackend{
             "lib/my-menu.js",
             "lib/my-skin.js",
             "lib/cliente-en-castellano.js",
-            "lib/service-worker-admin.js",
             //"client/imp-formularios.js",
             //"client/client.js",
             //"client/menu.js",
@@ -1211,12 +1196,14 @@ class AppIpcba extends backendPlus.AppBackend{
             { type: 'js', src: 'client/cuadros.js' },
             { type: 'js', src: 'client/imp-formularios.js' },
         ]:[
-            {type:'js' , src:'unlogged.js' },
+            {type:'js' , src:dmJsVersionado('unlogged.js') },
         ];
         if(opts && opts.extraFiles){
             menuedResources = menuedResources.concat(opts.extraFiles);
         }
+        var desarrollo = !!(be.config.devel && be.config.devel.useFileDevelopment);
         return [
+            ...[
             { type: 'js', module: 'react', modPath: 'umd', fileDevelopment:'react.development.js', file:'react.production.min.js' },
             { type: 'js', module: 'react-dom', modPath: 'umd', fileDevelopment:'react-dom.development.js', file:'react-dom.production.min.js' },
             { type: 'js', module: '@mui/material', modPath: '../umd', fileDevelopment:'material-ui.development.js', file:'material-ui.production.min.js' },
@@ -1225,14 +1212,17 @@ class AppIpcba extends backendPlus.AppBackend{
             { type: 'js', module: 'react-redux', modPath:'../dist', fileDevelopment:'react-redux.js', file:'react-redux.min.js' },
             { type: 'js', module: 'react-window', fileDevelopment:'index-dev.umd.js', file:'index-prod.umd.js' },
             { type: 'js', module: 'memoize-one',  file:'memoize-one.js' },
+            ].map(def=>dmLibVersionada(def, desarrollo)),
             ...super.clientIncludes(req, opts),
+            ...[
             { type: 'js', module: 'service-worker-admin',  file:'service-worker-admin.js' },
             { type: 'js', module: 'redux-typed-reducer', modPath:'../dist', file:'redux-typed-reducer.js' },
-            { type: 'js', src: 'adapt.js' },
-            { type: 'js', src: 'dm-tipos.js' },
-            { type: 'js', src: 'dm-funciones.js' },
-            { type: 'js', src: 'dm-react.js' },
-            { type: 'js', src: 'ejemplo-precios.js' },
+            ].map(def=>dmLibVersionada(def, desarrollo)),
+            { type: 'js', src: dmJsVersionado('adapt.js') },
+            { type: 'js', src: dmJsVersionado('dm-tipos.js') },
+            { type: 'js', src: dmJsVersionado('dm-funciones.js') },
+            { type: 'js', src: dmJsVersionado('dm-react.js') },
+            { type: 'js', src: dmJsVersionado('ejemplo-precios.js') },
             { type: 'css', file: 'ejemplo-precios.css' },
             { type: 'css', file: 'hoja-de-ruta.css' },
             { type: 'css', file: 'imp-formularios.css' },
