@@ -182,9 +182,25 @@ export function descripcionDeHojaDeRuta(hoja: HojaDeRutaCargada | null): string 
         'no tiene hoja de ruta cargada';
 }
 
+/** la advertencia previa a cerrar la sesión si el dispositivo tiene una hoja de ruta cargada que todavía no se descargó; null si no hay trabajo pendiente */
+export function advertenciaDeLogout(hoja: HojaDeRutaCargada | null): string | null {
+    if (!hoja || hoja.descargada) return null;
+    return `El dispositivo tiene la hoja de ruta ${hoja.periodo} (panel ${hoja.panel}, tarea ${hoja.tarea}) sin descargar. Cerrar la sesión no borra lo relevado, pero para descargarla va a tener que iniciar sesión de nuevo.`;
+}
+
 /** la advertencia de reinstalar un dispositivo que ya está instalado: de quién es y qué hoja de ruta tiene */
 export function advertenciaDeReinstalacion(actual: DispositivoInstalado, hoja: HojaDeRutaCargada | null): string {
     return `El dispositivo ya está instalado para el encuestador ${actual.encuestador}, ipad ${actual.ipad} y ${descripcionDeHojaDeRuta(hoja)}. Instalar de nuevo reemplaza la instalación actual.`;
+}
+
+/** reinstalar sólo es riesgoso (rojo) si el dispositivo tiene una hoja de ruta sin descargar, porque se podría perder lo relevado; si no, es una advertencia */
+export function tipoDeAvisoDeReinstalacion(hoja: HojaDeRutaCargada | null): TipoAviso {
+    return reinstalacionRequiereForzar(hoja) ? 'danger' : 'warning';
+}
+
+/** reinstalar un dispositivo con una hoja de ruta sin descargar pierde lo relevado: hay que forzarlo; si ya se descargó o no hay hoja, no se pierde nada */
+export function reinstalacionRequiereForzar(hoja: HojaDeRutaCargada | null): boolean {
+    return !!hoja && !hoja.descargada;
 }
 
 /* SINCRONIZAR */

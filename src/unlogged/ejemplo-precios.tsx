@@ -32,6 +32,7 @@ import {
 } from "@mui/material";
 import { Store } from "redux";
 import { irAPantalla, PantallaDm, TITULOS_DE_PANTALLA } from "./dm-navegacion";
+import { advertenciaDeLogout, hojaDeRutaCargada } from "./dm-servicio";
 
 type CommonAttributes = {className?:string,style?:React.CSSProperties,id?:string} // CSSProperties
 type BootstrapColors = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'light' | 'dark';
@@ -2154,12 +2155,15 @@ function FormularioVisitaWrapper(props:{relVisPk: RelVisPk}){
                     </ListItem>
                 ))}
                 <Divider/>
-                {ENTRADAS_MENU_DM.filter(({pantalla})=>pantalla!='hoja-de-ruta').map(({pantalla, icono:Icono})=>
-                    <ListItem key={pantalla} onClick={()=>irAPantalla(pantalla)}>
-                        <ListItemIcon><Icono/></ListItemIcon>
-                        <ListItemText primary={TITULOS_DE_PANTALLA[pantalla]} />
-                    </ListItem>
-                )}
+                {SECCIONES_MENU_DM.map((seccion:EntradaMenuDm[], i:number)=><React.Fragment key={i}>
+                    {i>0?<Divider/>:null}
+                    {seccion.filter(({pantalla})=>pantalla!='hoja-de-ruta').map(({pantalla, icono:Icono})=>
+                        <ListItem key={pantalla} onClick={()=>irAPantalla(pantalla)}>
+                            <ListItemIcon><Icono/></ListItemIcon>
+                            <ListItemText primary={TITULOS_DE_PANTALLA[pantalla]} />
+                        </ListItem>
+                    )}
+                </React.Fragment>)}
             </List>
         </Drawer>
     </>
@@ -2357,17 +2361,32 @@ const TOOLBAR_BUTTONS_STYLE:React.CSSProperties = {
     marginLeft: 'auto',
 };
 
-const ENTRADAS_MENU_DM:{pantalla:PantallaDm, icono:()=>JSX.Element}[] = [
-    {pantalla:'hoja-de-ruta', icono:DescriptionIcon},
-    {pantalla:'instalar'    , icono:ICON.SystemUpdate},
-    {pantalla:'sincronizar' , icono:SyncAltIcon},
-    {pantalla:'vaciar'      , icono:ICON.DeleteSweep},
+type EntradaMenuDm = {pantalla:PantallaDm, icono:()=>JSX.Element};
+/** lo de todos los días va junto; instalar se hace pocas veces y queda en otra sección */
+const SECCIONES_MENU_DM:EntradaMenuDm[][] = [
+    [
+        {pantalla:'hoja-de-ruta', icono:DescriptionIcon},
+        {pantalla:'sincronizar' , icono:SyncAltIcon},
+        {pantalla:'vaciar'      , icono:ICON.DeleteSweep},
+    ],
+    [
+        {pantalla:'instalar'    , icono:ICON.SystemUpdate},
+    ],
 ];
 
 /** menú de todo el DM: lleva a la hoja de ruta y a instalar, sincronizar y vaciar (las que no son la hoja de ruta necesitan conexión);
  *  sin hoja de ruta cargada no hay hoja de ruta que mostrar: el inicio es sincronizar y la entrada no está */
+/** en los avisos y advertencias lo que no se descargó se resalta, es lo que hace que se pueda perder lo relevado */
+export function resaltarSinDescargar(texto:string):React.ReactNode{
+    return texto.split(/(sin descargar)/).map((parte:string, i:number)=>
+        parte=='sin descargar' ? <strong key={i} style={{fontWeight:900, textDecoration:'underline'}}>{parte}</strong> : parte
+    );
+}
+
 export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()=>void}){
     const [online, setOnline] = useState(window.navigator.onLine);
+    const [advertenciaLogout, setAdvertenciaLogout] = useState<string|null>(null);
+    const cerrarSesion = ()=>location.assign(new URL('logout', location.href).href);
     useEffect(()=>{
         const actualizar = ()=>setOnline(window.navigator.onLine);
         window.addEventListener('online', actualizar);
@@ -2377,7 +2396,8 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
             window.removeEventListener('offline', actualizar);
         };
     },[]);
-    return props.open?
+    return <>
+    {props.open?
         <div
             onClick={props.onClose}
             style={{position:'fixed', top:0, left:0, width:'100%', height:'100%', zIndex:99998, backgroundColor:'rgba(0, 0, 0, 0.5)'}}
@@ -2392,7 +2412,9 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
                     <IconButton color="inherit" aria-label="cerrar menú" onClick={props.onClose}><ChevronLeftIcon/></IconButton>
                 </div>
                 <nav>
-                    {ENTRADAS_MENU_DM.filter(({pantalla})=>pantalla!='hoja-de-ruta' || hayHojaDeRuta()).map(({pantalla, icono:Icono})=>{
+                    {SECCIONES_MENU_DM.map((seccion:EntradaMenuDm[], i:number)=><React.Fragment key={i}>
+                    {i>0?<div style={{borderTop:'1px solid #e0e0e0', margin:'8px 0'}}/>:null}
+                    {seccion.filter(({pantalla})=>pantalla!='hoja-de-ruta' || hayHojaDeRuta()).map(({pantalla, icono:Icono})=>{
                         const habilitada = pantalla=='hoja-de-ruta' || online;
                         const seleccionada = pantalla==props.actual;
                         return <div
@@ -2416,11 +2438,40 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
                             </span>
                         </div>
                     })}
+                    </React.Fragment>)}
                 </nav>
+                <div style={{borderTop:'1px solid #e0e0e0', margin:'8px 0'}}/>
+                <div
+                    id="menu-dm-logout"
+                    role="button"
+                    onClick={()=>{
+                        props.onClose();
+                        const advertencia = advertenciaDeLogout(hojaDeRutaCargada());
+                        if(advertencia) setAdvertenciaLogout(advertencia); else cerrarSesion();
+                    }}
+                    style={{display:'flex', alignItems:'center', width:'100%', padding:'14px 20px', cursor:'pointer', color:'#444444'}}
+                >
+                    <span style={{minWidth:50}}><ExitToAppIcon/></span>
+                    <span>
+                        Logout
+                        {online?null:<small style={{display:'block'}}>requiere conexión</small>}
+                    </span>
+                </div>
             </div>
         </div>
     :
-        null;
+        null}
+    <Dialog open={!!advertenciaLogout} onClose={()=>setAdvertenciaLogout(null)}>
+        <DialogTitle>Cerrar sesión</DialogTitle>
+        <DialogContent>
+            <DialogContentText>{advertenciaLogout ? resaltarSinDescargar(advertenciaLogout) : null}</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+            <Button color="danger" variant="contained" onClick={cerrarSesion}>cerrar sesión</Button>
+            <Button color="primary" variant="text" style={{backgroundColor:'transparent', borderColor:'transparent', boxShadow:'none', color:'#666666'}} onClick={()=>setAdvertenciaLogout(null)}>cancelar</Button>
+        </DialogActions>
+    </Dialog>
+    </>;
 }
 
 /** la barra superior de las pantallas del DM: menú a la izquierda, volver (si hay a dónde), título y las acciones propias de la pantalla a la derecha */
@@ -2434,6 +2485,7 @@ export function BarraDm(props:{
     children?:any,
 }){
     const [menuAbierto, setMenuAbierto] = useState<boolean>(false);
+    const version = getCacheVersion();
     return (
         <>
             <AppBar position="fixed" style={props.alertaDescargada && hdrEstaDescargada()?{backgroundColor:'red'}:{backgroundColor:COLOR_BARRA}}>
@@ -2450,9 +2502,12 @@ export function BarraDm(props:{
                     :null}
                     <Typography variant="h6">{props.titulo}</Typography>
                 </AppBarGroup>
-                {props.children?
+                {props.children || version?
                     <AppBarGroup>
-                        <div style={TOOLBAR_BUTTONS_STYLE}>{props.children}</div>
+                        {[
+                            props.children?<div key="botones" style={TOOLBAR_BUTTONS_STYLE}>{props.children}</div>:null,
+                            version?<span key="version" id="version-dm" style={{padding:'5px 14px', border:'1px solid rgba(255, 255, 255, 0.8)', borderRadius:16, fontSize:'0.9rem', fontWeight:600, whiteSpace:'nowrap'}}>v. {version}</span>:null,
+                        ].filter((elemento:JSX.Element|null)=>elemento)}
                     </AppBarGroup>
                 :null}
             </AppBar>
@@ -2475,7 +2530,6 @@ function PantallaHojaDeRuta(_props:{}){
     const {informantes, periodo, panel, tarea, encuestador, nombreencuestador, apellidoencuestador, modalidad} = useSelector((hdr:HojaDeRuta)=>(hdr));
     const {letraGrandeFormulario, mostrarColumnasFaltantesYAdvertencias, posHdr, customDataMode} = useSelector((hdr:HojaDeRuta)=>(hdr.opciones));
     const dispatch = useDispatch();
-    const appVersion = getCacheVersion();
     const stylesTableHeader:React.CSSProperties = {fontSize: "1.2rem", padding:"15px 0", textAlign:"center"};
     const updateOnlineStatus = function(){
         setOnline(window.navigator.onLine);
@@ -2490,7 +2544,7 @@ function PantallaHojaDeRuta(_props:{}){
     window.addEventListener('offline', updateOnlineStatus);
     return (
         <>
-            <BarraDm titulo={`Hoja de ruta - ${appVersion}`} actual="hoja-de-ruta" sinMenu={customDataMode} alertaDescargada={true}>
+            <BarraDm titulo="Hoja de ruta" actual="hoja-de-ruta" sinMenu={customDataMode} alertaDescargada={true}>
                         <IconButton
                             color="inherit"
                             onClick={()=>
@@ -2600,15 +2654,7 @@ function PantallaHojaDeRuta(_props:{}){
                                     </Dialog>
                                 </>
                             :
-                                <IconButton
-                                    color="inherit"
-                                    onClick={()=>{
-                                        history.replaceState(null, '', `${location.origin+location.pathname}/../menu#i=dm2,sincronizar_dm2`);
-                                        location.reload();   
-                                    }}
-                                >
-                                    <ExitToAppIcon/>
-                                </IconButton>
+                                null
                         :null}
             </BarraDm>
             <main>

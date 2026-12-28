@@ -4,7 +4,7 @@ import {useState, useEffect} from "react";
 import {ThemeProvider, Paper} from "@mui/material";
 import {
     BarraDm, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography,
-    DEFAULT_ERROR_COLOR, COLOR_ADVERTENCIAS, ICON,
+    DEFAULT_ERROR_COLOR, COLOR_ADVERTENCIAS, ICON, resaltarSinDescargar,
     THEME, BOOTSTRAP_5_0_1_SRC, loadCSS, dmHojaDeRuta
 } from "./ejemplo-precios";
 import {LOCAL_STORAGE_STATE_NAME, hayHojaDeRuta} from "./dm-react";
@@ -13,7 +13,7 @@ import {
 } from "./dm-navegacion";
 import {
     Aviso, TipoAviso, DispositivoInstalado, InfoCarga, PreparacionInstalacion, PALABRA_PARA_FORZAR,
-    HojaDeRutaCargada, advertenciaDeReinstalacion, descripcionDeHojaDeRuta, dispositivoInstalado, hojaDeRutaCargada, prepararInstalacion, instalarDispositivo, situacionSincronizacion, esErrorSinConexion, consultarCarga, cargadaEnOtroDispositivo,
+    HojaDeRutaCargada, advertenciaDeReinstalacion, tipoDeAvisoDeReinstalacion, reinstalacionRequiereForzar, descripcionDeHojaDeRuta, dispositivoInstalado, hojaDeRutaCargada, prepararInstalacion, instalarDispositivo, situacionSincronizacion, esErrorSinConexion, consultarCarga, cargadaEnOtroDispositivo,
     cargarHojaDeRuta, descargarHojaDeRuta, situacionVaciado, vaciadoRequiereForzar, palabraDeForzarCorrecta, vaciarDispositivo
 } from "./dm-servicio";
 import {consultarSesion, EstadoSesion} from "./instalacion-dm";
@@ -68,7 +68,7 @@ function useSesion(enLinea: boolean): EstadoSesion {
 }
 
 function TextoAviso(props: {aviso: Aviso}) {
-    return <Typography component="p" style={{color: COLOR_AVISO[props.aviso.tipo], fontWeight: 600, padding: "5px 0"}}>{props.aviso.texto}</Typography>;
+    return <Typography component="p" style={{color: COLOR_AVISO[props.aviso.tipo], fontWeight: 600, padding: "5px 0"}}>{resaltarSinDescargar(props.aviso.texto)}</Typography>;
 }
 
 function mensajeDeError(err: unknown): string {
@@ -104,7 +104,7 @@ function Confirmacion(props: {pedido: PedidoDeConfirmacion, onAceptar: () => voi
         <Dialog open={true} onClose={props.onCancelar}>
             <DialogTitle>Confirmar</DialogTitle>
             <DialogContent>
-                <DialogContentText>{pedido.mensaje}</DialogContentText>
+                <DialogContentText>{resaltarSinDescargar(pedido.mensaje)}</DialogContentText>
                 {(pedido.avisos || []).map((aviso: Aviso, i: number) => <TextoAviso key={i} aviso={aviso}/>)}
                 {pedido.pedirForzar ?
                     <DialogContentText>
@@ -148,9 +148,10 @@ function PantallaInstalar() {
     var [palabra, setPalabra] = useState<string>('');
     var [dialogo, pedirConfirmacion] = useConfirmacion();
     var actual: DispositivoInstalado | null = dispositivoInstalado();
-    /** un dispositivo ya instalado sólo se reinstala forzando, igual que para vaciar */
-    var requiereForzar: boolean = !!actual && !instalado;
+    /** reinstalar un dispositivo con una hoja de ruta sin descargar sólo se hace forzando, igual que para vaciar; si no se pierde nada alcanza con la advertencia */
+    var yaInstalado: boolean = !!actual && !instalado;
     var hoja: HojaDeRutaCargada | null = hojaDeRutaCargada();
+    var requiereForzar: boolean = yaInstalado && reinstalacionRequiereForzar(hoja);
     var preparar = async () => {
         setOcupado(true);
         setError(null);
@@ -203,9 +204,9 @@ function PantallaInstalar() {
                         <input id="numero_ipad" className="form-control" value={numeroIpad} disabled={ocupado}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>) => setNumeroIpad(event.target.value)}/>
                     </div>
+                    {yaInstalado ? <TextoAviso aviso={{tipo: tipoDeAvisoDeReinstalacion(hoja), texto: advertenciaDeReinstalacion(actual!, hoja)}}/> : null}
                     {requiereForzar ?
                         <>
-                            <TextoAviso aviso={{tipo: 'danger', texto: advertenciaDeReinstalacion(actual!, hoja)}}/>
                             <div style={CAMPO_STYLE}>
                                 <label htmlFor="palabra-forzar" style={ETIQUETA_STYLE}>Se puede forzar la instalación, escriba "{PALABRA_PARA_FORZAR}"</label>
                                 <input id="palabra-forzar" className="form-control input-forzar" value={palabra} disabled={ocupado}
@@ -353,7 +354,7 @@ function PantallaVaciar() {
                 </>
             :
                 <>
-                    <Typography component="p" style={PARRAFO_STYLE}>El dispositivo {descripcionDeHojaDeRuta(hoja)}.</Typography>
+                    <Typography component="p" style={PARRAFO_STYLE}>El dispositivo {resaltarSinDescargar(descripcionDeHojaDeRuta(hoja))}.</Typography>
                     {requiereForzar ?
                         <>
                             <TextoAviso aviso={{tipo: 'danger', texto: 'Si lo vacía se pierde lo relevado que no se descargó.'}}/>

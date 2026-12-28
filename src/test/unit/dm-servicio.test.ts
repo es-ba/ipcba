@@ -235,6 +235,16 @@ describe("DM: instalar, sincronizar y vaciar", function(){
         it("sin hoja de ruta lo dice", function(){
             Assert.ok(servicio.advertenciaDeReinstalacion(actual, null).includes('no tiene hoja de ruta cargada'));
         });
+        it("es riesgosa (danger) sólo si hay una hoja de ruta sin descargar; si no, es una advertencia", function(){
+            Assert.strictEqual(servicio.tipoDeAvisoDeReinstalacion({periodo:'a2026m12', panel:1, tarea:2, descargada:false}), 'danger');
+            Assert.strictEqual(servicio.tipoDeAvisoDeReinstalacion({periodo:'a2026m12', panel:1, tarea:2, descargada:true}), 'warning');
+            Assert.strictEqual(servicio.tipoDeAvisoDeReinstalacion(null), 'warning');
+        });
+        it("sólo hay que forzar la reinstalación si se perdería lo relevado (hoja de ruta sin descargar)", function(){
+            Assert.strictEqual(servicio.reinstalacionRequiereForzar({periodo:'a2026m12', panel:1, tarea:2, descargada:false}), true);
+            Assert.strictEqual(servicio.reinstalacionRequiereForzar({periodo:'a2026m12', panel:1, tarea:2, descargada:true}), false);
+            Assert.strictEqual(servicio.reinstalacionRequiereForzar(null), false);
+        });
     });
 
     describe("sincronizar", function(){
@@ -364,6 +374,28 @@ describe("DM: instalar, sincronizar y vaciar", function(){
             posiciones.forEach((posicion, i)=>Assert.ok(posicion >= 0, orden[i]));
             Assert.deepStrictEqual([...posiciones].sort((a, b)=>a - b), posiciones);
         });
+        it("el DM ya no lleva al menú legacy y el menú lateral tiene Logout hacia /logout", function(){
+            var fuente:string = fs.readFileSync(path.join(RAIZ, "src/unlogged/ejemplo-precios.tsx"), "utf8");
+            Assert.ok(!fuente.includes("/../menu#"));
+            Assert.ok(fuente.includes("id=\"menu-dm-logout\""));
+            Assert.ok(fuente.includes("location.assign(new URL('logout', location.href).href)"));
+        });
+        it("en el menú lateral instalar va en otra sección, después de lo que se usa todos los días", function(){
+            var fuente:string = fs.readFileSync(path.join(RAIZ, "src/unlogged/ejemplo-precios.tsx"), "utf8");
+            var posiciones:number[] = ["hoja-de-ruta", "sincronizar", "vaciar", "instalar"].map(pantalla=>fuente.indexOf(`{pantalla:'${pantalla}'`));
+            posiciones.forEach((posicion, i)=>Assert.ok(posicion >= 0, String(i)));
+            Assert.deepStrictEqual([...posiciones].sort((x, y)=>x - y), posiciones);
+            var secciones:string = fuente.slice(fuente.indexOf("const SECCIONES_MENU_DM"), fuente.indexOf("{pantalla:'instalar'"));
+            Assert.strictEqual(secciones.split("],").length - 1, 1, "instalar queda en una segunda sección");
+        });
+        it("la versión se muestra en la barra común a todas las pantallas del DM y no sólo en la hoja de ruta", function(){
+            var fuente:string = fs.readFileSync(path.join(RAIZ, "src/unlogged/ejemplo-precios.tsx"), "utf8");
+            var barra:string = fuente.slice(fuente.indexOf("export function BarraDm("), fuente.indexOf("function PantallaHojaDeRuta("));
+            Assert.ok(barra.includes("getCacheVersion()") && barra.includes("id=\"version-dm\""));
+        });
+        it("la ruta /logout relativa a /dm del DM cae en el logout de la aplicación", function(){
+            Assert.strictEqual(new URL("logout", "http://localhost:3038/ipcba/dm").pathname, "/ipcba/logout");
+        });
         it("el menú del servidor ya no tiene las pantallas que se sacaron", function(){
             var servidor:string = fs.readFileSync(path.join(RAIZ, "src/server/server-ipcba.js"), "utf8");
             Assert.ok(!servidor.includes("menuType:'instalacion_actual'"));
@@ -441,5 +473,37 @@ describe("DM: errores cuando el servidor no contesta", function(){
         var servidor:string = fs.readFileSync(path.join(RAIZ, "src/server/server-ipcba.js"), "utf8");
         var declarados:string[] = Array.from(/PROCEDIMIENTOS_DE_SERVICIO_DM = \[([^\]]*)\]/.exec(servidor)![1].matchAll(/'(\w+)'/g)).map(m=>m[1]);
         Assert.deepStrictEqual(usados.filter(p=>declarados.indexOf(p) < 0), []);
+    });
+});
+
+describe("DM: advertencia antes del logout", function(){
+    before(function(){
+        definirGlobal('myOwn', myFalso);
+        definirGlobal('window', ventana);
+        dm = require("../../unlogged/dm-react");
+        servicio = require("../../unlogged/dm-servicio");
+    });
+    after(function(){
+        restaurarGlobales();
+    });
+    beforeEach(function(){
+        limpiarVariables();
+    });
+
+    it("sin hoja de ruta cargada no advierte", function(){
+        Assert.strictEqual(servicio.advertenciaDeLogout(servicio.hojaDeRutaCargada()), null);
+    });
+    it("con la hoja de ruta ya descargada no advierte", function(){
+        conHoja();
+        myFalso.setLocalVar('ipc2.0-descargado', true);
+        Assert.strictEqual(servicio.advertenciaDeLogout(servicio.hojaDeRutaCargada()), null);
+    });
+    it("con la hoja de ruta sin descargar advierte cuál es y que hay que iniciar sesión para descargarla", function(){
+        conHoja();
+        var advertencia:string|null = servicio.advertenciaDeLogout(servicio.hojaDeRutaCargada());
+        Assert.ok(advertencia);
+        Assert.ok(advertencia!.includes('a2026m12'));
+        Assert.ok(advertencia!.includes('panel 1, tarea 1'));
+        Assert.ok(advertencia!.includes('sin descargar'));
     });
 });
