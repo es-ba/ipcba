@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 186" width="380" height="186">
+  <defs>
+    <pattern id="cuadricula" width="30" height="30" patternUnits="userSpaceOnUse" x="8" y="6">
+      <path d="M30 0H0V30" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="380" height="186" fill="#009ce4"/>
+  <path d="M0 0H250C235 28 205 26 175 42C140 62 95 38 55 52C28 61 12 80 0 96Z" fill="#32b0ea"/>
+  <path d="M380 60C352 66 342 96 342 130C342 156 358 176 380 186Z" fill="#107daf"/>
+  <path d="M0 186V150C40 160 90 150 150 168C175 176 200 182 225 186Z" fill="#32b0ea" opacity="0.55"/>
+  <rect width="380" height="186" fill="url(#cuadricula)"/>
+  <g fill="none" stroke="#373435" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 66H38L50 106H88"/>
+    <path d="M42 80H92L86 98H49"/>
+    <path d="M55 80V72M61 80V68M67 80V62M73 80V70M79 80V64M85 80V74" stroke-width="3.5"/>
+  </g>
+  <circle cx="57" cy="117" r="5.5" fill="#373435"/>
+  <circle cx="83" cy="117" r="5.5" fill="#373435"/>
+  <path d="M30 92L51 84L65 90L86 76" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 74L88 75.5L86 84" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#373435" stroke-width="15">
+    <path d="M109.5 63V123"/>
+    <path d="M131.5 63V123M131.5 70.5H149A10 10 0 0 1 149 90.5H131.5"/>
+    <path d="M221.7 77.95A22.5 22.5 0 1 0 221.7 108.05"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M246 70.5V115.5M246 70.5H264A11.25 11.25 0 0 1 264 93H246M246 93H268A11.25 11.25 0 0 1 268 115.5H246"/>
+    <path d="M289 115.5L314.5 70.5L340 115.5M299 104H330"/>
+  </g>
+</svg>
