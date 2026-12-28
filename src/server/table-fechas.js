@@ -12,7 +12,7 @@ module.exports = function(context){
             {name:'visible_planificacion'      , typeName:'text' , allow:{update:puedeEditar}, postInput:'upperSpanish'},
             {name:'seleccionada_planificacion' , typeName:'text' , allow:{update:puedeEditar}, postInput:'upperSpanish'},
             {name:'visible_ingreso'            , typeName:'text' , allow:{update:puedeEditar}, postInput:'upperSpanish', defaultdbValue:'S'},
-            {name:'panel'                      , typeName:'text' , allow:{update:false}},
+            {name:'panel'                      , typeName:'text' , allow:{update:false}, inTable:false},
         ],
         primaryKey:['fecha'],
         filterColumns:[
