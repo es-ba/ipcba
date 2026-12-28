@@ -568,8 +568,8 @@ class AppIpcba extends backendPlus.AppBackend{
                   "icons": ICONOS_DM.map(icono=>({...icono, src:'../'+icono.src})),
                   "start_url": "../dm",
                   "display": "standalone",
-                  "theme_color": "#3F51B5",
-                  "background_color": "#FED214"
+                  "theme_color": "#1976D2",
+                  "background_color": "#1976D2"
                 }
                 MiniTools.serveText(JSON.stringify(content), 'application/json')(req,res);
             }catch(err){
