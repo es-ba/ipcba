@@ -189,7 +189,7 @@ function PantallaInstalar() {
             {instalado ?
                 <>
                     <TextoAviso aviso={{tipo: 'all-ok', texto: 'instalacion finalizada! Ya puede sincronizar el dispositivo.'}}/>
-                    <Button color="primary" variant="outline" onClick={() => irAPantalla('sincronizar')}>Sincronizar</Button>
+                    <Button color="primary" variant="outline" onClick={() => irAPantalla('sincronizar')}><ICON.SyncAlt/> sincronizar</Button>
                 </>
             :
                 <>
