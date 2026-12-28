@@ -155,7 +155,7 @@ describe("DM: caché y funcionamiento sin conexión", function(){
         var servicios = express();
         servicios.use(function(req, _res, next){
             // lo que en el servidor completo ponen los middlewares de backend-plus y el login
-            Object.assign(req, {useragent:{browser:"chrome", version:"120.0", source:"prueba"}, user:{usu_usu:"prueba", rol:"encuestador"}, session:{}});
+            Object.assign(req, {useragent:{browser:"chrome", version:"120.0", source:"prueba"}, user:req.headers["x-sin-usuario"] ? undefined : {usu_usu:"prueba", rol:"encuestador"}, session:{}});
             next();
         });
         configOriginal = be.config;
@@ -194,6 +194,12 @@ describe("DM: caché y funcionamiento sin conexión", function(){
             await silenciar(()=>sw.instalar());
             return sw;
         }
+
+        it("sin usuario /dm redirige al login y vuelve a /dm después de ingresar", async function(){
+            var respuesta = await fetch(base + "dm", {redirect:"manual", headers:{"x-sin-usuario":"1"}});
+            Assert.strictEqual(respuesta.status, 302);
+            Assert.strictEqual(respuesta.headers.get("location"), "/login#w=path&path=/dm");
+        });
 
         describe("lista de recursos", function(){
             it("el service worker del servidor lleva la versión y los recursos de la lista", function(){

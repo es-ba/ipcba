@@ -522,7 +522,7 @@ class AppIpcba extends backendPlus.AppBackend{
         mainApp.get(baseUrl+'/dm',async function(req,res,_next){
             var {user} = req;
             if(!user){
-                res.redirect(401, baseUrl+'/login#w=path&path=/dm')
+                res.redirect(baseUrl+'/login#w=path&path=/dm')
             }else{
                 var webManifestPath = 'carga-dm/web-manifest.webmanifest';
                 var {useragent, user} = req;
