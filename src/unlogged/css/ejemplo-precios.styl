@@ -19,7 +19,8 @@ ancho_tipo_precio = 8%
 .hdr-tr-informante
   border-top 1px solid gray
 
-[my_w="relevamiento"]
+// sólo la hoja de ruta en modo gabinete (tiene un main): la grilla de relevamiento es más ancha y con este límite la barra de menú dejaba de acompañar el scroll horizontal
+[my_w="relevamiento"]:has(main)
   max-width: 1024px
   
 body
