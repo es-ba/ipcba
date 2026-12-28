@@ -12,7 +12,8 @@
   "dependencies": {
     "@mui/material": "^5.16.7",
     "ajax-best-promise": "^0.3.7",
-    "backend-plus": "^2.7.2",
+    "backend-plus": "^2.10.3",
+    "backend-skins": "^0.1.44",
     "best-globals": "^2.2.2",
     "clsx": "^2.1.0",
     "like-ar": "^0.5.4",
@@ -35,7 +36,6 @@
     "@types/react-dom": "^17.0.8",
     "@types/react-redux": "^7.1.16",
     "@types/react-window": "^1.8.3",
-    "backend-skins": "^0.1.43",
     "mixin-patch": "^0.5.0",
     "mocha": "^12.0.0",
     "nyc": "^17.1.0",
