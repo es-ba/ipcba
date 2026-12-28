@@ -27,12 +27,15 @@ const COLOR_AVISO: Record<TipoAviso, string> = {
     'all-ok': '#4caf50',
 };
 
-const TARJETA_STYLE: React.CSSProperties = {maxWidth: "640px", padding: "15px"};
+const TARJETA_STYLE: React.CSSProperties = {width: "100%", padding: "15px"};
+/** los datos que se escriben son cortos: el campo no necesita todo el ancho */
+/** lo que se ve en el campo vacío donde hay que escribir la palabra para forzar */
+const TEXTO_PARA_FORZAR: string = `escriba "${PALABRA_PARA_FORZAR}"`;
+const INPUT_STYLE: React.CSSProperties = {width: "25ch", maxWidth: "100%"};
 const PARRAFO_STYLE: React.CSSProperties = {fontSize: "1.2rem", fontWeight: 600, padding: "5px 0"};
 const ETIQUETA_STYLE: React.CSSProperties = {fontWeight: 600, paddingBottom: "4px"};
 const CAMPO_STYLE: React.CSSProperties = {paddingBottom: "15px"};
 /** el mismo aviso oscuro con borde azul que se muestra al instalar una versión nueva sin sesión: se tiene que ver */
-const SESION_VENCIDA_STYLE: React.CSSProperties = {backgroundColor: "#2c3e50", color: "#ffffff", padding: "16px", borderRadius: "8px", borderLeft: "5px solid #3498db"};
 const ACCIONES_STYLE: React.CSSProperties = {display: "flex", gap: "10px", flexWrap: "wrap", paddingTop: "10px"};
 
 /** instalar, cargar, descargar o vaciar cambian lo que el dispositivo guarda: la hoja de ruta se vuelve a mostrar recargando */
@@ -88,9 +91,6 @@ type PedidoDeConfirmacion = {
     alAceptar: () => void,
 };
 
-/** cancelar no se destaca: sin relleno ni borde (el skin pinta de color los botones con color) */
-const CANCELAR_STYLE: React.CSSProperties = {backgroundColor: 'transparent', borderColor: 'transparent', boxShadow: 'none', color: '#666666'};
-
 function Confirmacion(props: {pedido: PedidoDeConfirmacion, onAceptar: () => void, onCancelar: () => void}) {
     var [palabra, setPalabra] = useState<string>('');
     var {pedido} = props;
@@ -109,7 +109,7 @@ function Confirmacion(props: {pedido: PedidoDeConfirmacion, onAceptar: () => voi
                 {pedido.pedirForzar ?
                     <DialogContentText>
                         Para continuar escriba "{PALABRA_PARA_FORZAR}": <input
-                            className="form-control input-forzar"
+                            className="form-control input-forzar" style={INPUT_STYLE} placeholder={TEXTO_PARA_FORZAR}
                             value={palabra}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>) => setPalabra(event.target.value)}
                         />
@@ -118,7 +118,7 @@ function Confirmacion(props: {pedido: PedidoDeConfirmacion, onAceptar: () => voi
             </DialogContent>
             <DialogActions>
                 {sePuedeAceptar && pedido.peligrosa ? aceptar : null}
-                <Button color="primary" variant="text" style={CANCELAR_STYLE} onClick={props.onCancelar}>{sePuedeAceptar ? 'cancelar' : 'cerrar'}</Button>
+                <Button color="secondary" variant="outline" onClick={props.onCancelar}>{sePuedeAceptar ? 'cancelar' : 'cerrar'}</Button>
                 {sePuedeAceptar && !pedido.peligrosa ? aceptar : null}
             </DialogActions>
         </Dialog>
@@ -158,7 +158,7 @@ function PantallaInstalar() {
         try {
             var preparacion: PreparacionInstalacion = await prepararInstalacion(numeroEncuestador, numeroIpad);
             pedirConfirmacion({
-                mensaje: `¿confirma instalación para encuestador ${numeroEncuestador}, ipad ${numeroIpad}?`,
+                mensaje: `¿confirma instalación para encuestador ${numeroEncuestador}, dispositivo ${numeroIpad}?`,
                 avisos: preparacion.avisos,
                 pedirForzar: false,
                 puedeAceptar: preparacion.puedeInstalar,
@@ -190,18 +190,18 @@ function PantallaInstalar() {
             {instalado ?
                 <>
                     <TextoAviso aviso={{tipo: 'all-ok', texto: 'instalacion finalizada! Ya puede sincronizar el dispositivo.'}}/>
-                    <Button color="primary" variant="outline" onClick={() => irAPantalla('sincronizar')}><ICON.SyncAlt/> sincronizar</Button>
+                    <Button color="primary" variant="contained" onClick={() => irAPantalla('sincronizar')}><ICON.SyncAlt/> sincronizar</Button>
                 </>
             :
                 <>
                     <div style={CAMPO_STYLE}>
-                        <label htmlFor="numero_encuestador" style={ETIQUETA_STYLE}>número de encuestador</label>
-                        <input id="numero_encuestador" className="form-control" value={numeroEncuestador} disabled={ocupado}
+                        <label htmlFor="numero_encuestador" style={ETIQUETA_STYLE}>Nº Encuestador</label>
+                        <input id="numero_encuestador" className="form-control" placeholder="Ingrese Nº Encuestador" style={INPUT_STYLE} value={numeroEncuestador} disabled={ocupado}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>) => setNumeroEncuestador(event.target.value)}/>
                     </div>
                     <div style={CAMPO_STYLE}>
-                        <label htmlFor="numero_ipad" style={ETIQUETA_STYLE}>número de ipad</label>
-                        <input id="numero_ipad" className="form-control" value={numeroIpad} disabled={ocupado}
+                        <label htmlFor="numero_ipad" style={ETIQUETA_STYLE}>Nº de dispositivo</label>
+                        <input id="numero_ipad" className="form-control" placeholder="Ingrese Nº de dispositivo" style={INPUT_STYLE} value={numeroIpad} disabled={ocupado}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>) => setNumeroIpad(event.target.value)}/>
                     </div>
                     {yaInstalado ? <TextoAviso aviso={{tipo: tipoDeAvisoDeReinstalacion(hoja), texto: advertenciaDeReinstalacion(actual!, hoja)}}/> : null}
@@ -209,16 +209,16 @@ function PantallaInstalar() {
                         <>
                             <div style={CAMPO_STYLE}>
                                 <label htmlFor="palabra-forzar" style={ETIQUETA_STYLE}>Se puede forzar la instalación, escriba "{PALABRA_PARA_FORZAR}"</label>
-                                <input id="palabra-forzar" className="form-control input-forzar" value={palabra} disabled={ocupado}
+                                <input id="palabra-forzar" className="form-control input-forzar" style={INPUT_STYLE} placeholder={TEXTO_PARA_FORZAR} value={palabra} disabled={ocupado}
                                     onChange={(event: React.ChangeEvent<HTMLInputElement>) => setPalabra(event.target.value)}/>
                             </div>
                         </>
                     : null}
                     <div style={ACCIONES_STYLE}>
-                        <Button id="cancelar-instalacion" color="primary" variant="text" style={CANCELAR_STYLE} disabled={ocupado} onClick={() => irAPantalla('hoja-de-ruta')}>
+                        <Button id="cancelar-instalacion" color="secondary" variant="outline" disabled={ocupado} onClick={() => irAPantalla('hoja-de-ruta')}>
                             cancelar
                         </Button>
-                        <Button id="instalar" color="primary" variant="outline" disabled={ocupado || !numeroEncuestador || !numeroIpad || (requiereForzar && !palabraDeForzarCorrecta(palabra))} onClick={preparar}>
+                        <Button id="instalar" color={requiereForzar ? 'danger' : 'primary'} variant="contained" disabled={ocupado || !numeroEncuestador || !numeroIpad || (requiereForzar && !palabraDeForzarCorrecta(palabra))} onClick={preparar}>
                             <ICON.SystemUpdate/> instalar
                         </Button>
                     </div>
@@ -301,12 +301,12 @@ function PantallaSincronizar() {
             {situacion == 'sin-instalar' ?
                 <>
                     <Typography component="p" style={PARRAFO_STYLE}>No hay token de instalación, por favor instale el dispositivo</Typography>
-                    <Button color="primary" variant="outline" onClick={() => irAPantalla('instalar')}>Instalar</Button>
+                    <Button color="primary" variant="contained" onClick={() => irAPantalla('instalar')}>Instalar</Button>
                 </>
             : situacion == 'por-descargar' ?
                 <>
                     <Typography component="p" style={PARRAFO_STYLE}>El dispositivo tiene información cargada</Typography>
-                    <Button id="descargar" color="primary" variant="outline" disabled={ocupado}
+                    <Button id="descargar" color="primary" variant="contained" disabled={ocupado}
                         onClick={() => pedirConfirmacion({mensaje: '¿confirma descarga del dispositivo?', pedirForzar: false, alAceptar: descargar})}
                     ><ICON.CloudUpload/> descargar</Button>
                 </>
@@ -315,7 +315,7 @@ function PantallaSincronizar() {
                     <Typography component="p" style={PARRAFO_STYLE}>
                         {hayHojaDeRuta() ? 'el dispositivo tiene su hoja de ruta ya descargada' : 'El dispositivo no tiene hoja de ruta cargada'}
                     </Typography>
-                    <Button id="cargar" color="primary" variant="outline" disabled={ocupado} onClick={consultarYCargar}><ICON.CloudDownload/> cargar</Button>
+                    <Button id="cargar" color="primary" variant="contained" disabled={ocupado} onClick={consultarYCargar}><ICON.CloudDownload/> cargar</Button>
                 </>
             }
             {mensaje ? <TextoAviso aviso={mensaje}/> : null}
@@ -345,12 +345,12 @@ function PantallaVaciar() {
             {situacion == 'sin-instalar' ?
                 <>
                     <Typography component="p" style={PARRAFO_STYLE}>No hay token de instalación, por favor instale el dispositivo</Typography>
-                    <Button color="primary" variant="outline" onClick={() => irAPantalla('instalar')}>Instalar</Button>
+                    <Button color="primary" variant="contained" onClick={() => irAPantalla('instalar')}>Instalar</Button>
                 </>
             : situacion == 'vaciado' ?
                 <>
                     <Typography component="p" style={PARRAFO_STYLE}>El dispositivo está vacío.</Typography>
-                    <Button color="primary" variant="outline" onClick={() => irAPantalla('sincronizar')}><ICON.SyncAlt/> sincronizar</Button>
+                    <Button color="primary" variant="contained" onClick={() => irAPantalla('sincronizar')}><ICON.SyncAlt/> sincronizar</Button>
                 </>
             :
                 <>
@@ -360,19 +360,15 @@ function PantallaVaciar() {
                             <TextoAviso aviso={{tipo: 'danger', texto: 'Si lo vacía se pierde lo relevado que no se descargó.'}}/>
                             <div style={CAMPO_STYLE}>
                                 <label htmlFor="palabra-forzar" style={ETIQUETA_STYLE}>Se puede forzar el vaciado, escriba "{PALABRA_PARA_FORZAR}"</label>
-                                <input id="palabra-forzar" className="form-control input-forzar" value={palabra}
+                                <input id="palabra-forzar" className="form-control input-forzar" style={INPUT_STYLE} placeholder={TEXTO_PARA_FORZAR} value={palabra}
                                     onChange={(event: React.ChangeEvent<HTMLInputElement>) => setPalabra(event.target.value)}/>
                             </div>
                         </>
                     : null}
-                    <Button id="vaciar" color={requiereForzar ? 'danger' : 'primary'} variant="outline"
+                    <Button id="vaciar" color={requiereForzar ? 'danger' : 'primary'} variant="contained" disabled={requiereForzar && !palabraDeForzarCorrecta(palabra)}
                         onClick={() => {
-                            if (requiereForzar && !palabraDeForzarCorrecta(palabra)) {
-                                setMensaje({tipo: 'warning', texto: 'si necesita vaciar el dispositivo puede forzar.'});
-                            } else {
-                                setMensaje(null);
-                                pedirConfirmacion({mensaje: '¿confirma vaciado del dispositivo?', pedirForzar: false, peligrosa: requiereForzar, alAceptar: vaciar});
-                            }
+                            setMensaje(null);
+                            pedirConfirmacion({mensaje: '¿confirma vaciado del dispositivo?', pedirForzar: false, peligrosa: requiereForzar, alAceptar: vaciar});
                         }}
                     ><ICON.DeleteSweep/> vaciar dispositivo</Button>
                 </>
@@ -400,10 +396,8 @@ function PantallaServicio(props: {pantalla: PantallaDm}) {
                     {!enLinea ?
                         <TextoAviso aviso={{tipo: 'warning', texto: 'No hay conexión a internet, por favor conecte el dispositivo a una red para usar esta pantalla.'}}/>
                     : sesion == 'vencida' ?
-                        <div id="aviso-sesion-vencida" style={SESION_VENCIDA_STYLE}>
-                            <Typography component="p" style={{fontSize: "1.1rem", fontWeight: 600, paddingBottom: "10px"}}>
-                                La sesión venció, hay que iniciar sesión nuevamente para continuar.
-                            </Typography>
+                        <div id="aviso-sesion-vencida">
+                            <TextoAviso aviso={{tipo: 'warning', texto: 'La sesión venció, hay que iniciar sesión nuevamente para continuar.'}}/>
                             <Button color="primary" variant="contained" onClick={() => { location.href = `${location.origin + location.pathname}/../login#w=path&path=/dm`; }}>
                                 Iniciar sesión
                             </Button>

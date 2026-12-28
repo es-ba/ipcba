@@ -252,8 +252,11 @@ export const Button = (props:{
     const {...other} = props;
     const variant = props.variant || 'contained';
     const color = props.color || 'light';
+    // el skin dibuja distinto los botones con atributo outline=true (borde y texto de color, sin relleno)
+    const atributoOutline = variant=='outline'?{outline:'true'}:{};
     return <button 
         {...other}
+        {...atributoOutline}
         id={props.id}
         className={`
             btn 
@@ -266,8 +269,10 @@ export const Button = (props:{
         style={{ 
             ...{
                 width:props.fullwidth?'100%':'none',
-                color: props.disabled?'rgba(0, 0, 0, 0.12)':'',
-                border: props.disabled?'1px solid rgba(0, 0, 0, 0.12)':'',
+                // deshabilitado se ve apagado pero el texto se lee (antes tenía el 12% de opacidad y no se distinguía)
+                color: props.disabled?'rgba(0, 0, 0, 0.55)':'',
+                border: props.disabled?'1px solid rgba(0, 0, 0, 0.3)':'',
+                backgroundColor: props.disabled && variant=='contained'?'#e0e0e0':'',
                 whiteSpace: 'unset'
             }, 
             ...props.style
@@ -616,7 +621,7 @@ export const AppBarGroup = (props:{children:any})=>
     <span className={"navbar-nav"} style={{flexWrap:'unset', alignItems:'center', flexDirection:'row'}}>
         {React.Children.map(props.children, child => (
             <span className="nav-item">
-                <span className="nav-link active">
+                <span className="nav-link active" style={{paddingLeft:'0.5rem', paddingRight:'0.5rem'}}>
                     {child}
                 </span>
             </span>
@@ -2411,15 +2416,15 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
         };
     },[]);
     return <>
-    {props.open?
+    {
         <div
             onClick={props.onClose}
-            style={{position:'fixed', top:0, left:0, width:'100%', height:'100%', zIndex:99998, backgroundColor:'rgba(0, 0, 0, 0.5)'}}
+            style={{position:'fixed', top:0, left:0, width:'100%', height:'100%', zIndex:99998, backgroundColor:'rgba(0, 0, 0, 0.5)', opacity:props.open?1:0, visibility:props.open?'visible':'hidden', transition:'opacity 0.3s ease, visibility 0.3s'}}
         >
             <div
                 id="menu-dm"
                 onClick={(event)=>event.stopPropagation()}
-                style={{width:300, maxWidth:'85%', height:'100%', backgroundColor:'#ffffff', overflowY:'auto', boxShadow:'2px 0 8px rgba(0,0,0,0.3)'}}
+                style={{width:300, maxWidth:'85%', height:'100%', backgroundColor:'#ffffff', overflowY:'auto', boxShadow:'2px 0 8px rgba(0,0,0,0.3)', transform:props.open?'translateX(0)':'translateX(-100%)', transition:'transform 0.3s ease'}}
             >
                 <div style={{display:'flex', alignItems:'center', justifyContent:'space-between', padding:'8px 8px 8px 20px', height:70, color:'#ffffff', backgroundColor:COLOR_BARRA}}>
                     <Typography variant="h6">IPCBA PWA</Typography>
@@ -2473,8 +2478,7 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
                 </div>
             </div>
         </div>
-    :
-        null}
+    }
     <Dialog open={!!advertenciaLogout} onClose={()=>setAdvertenciaLogout(null)}>
         <DialogTitle>Cerrar sesión</DialogTitle>
         <DialogContent>
@@ -2482,7 +2486,7 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
         </DialogContent>
         <DialogActions>
             <Button color="danger" variant="contained" onClick={cerrarSesion}>cerrar sesión</Button>
-            <Button color="primary" variant="text" style={{backgroundColor:'transparent', borderColor:'transparent', boxShadow:'none', color:'#666666'}} onClick={()=>setAdvertenciaLogout(null)}>cancelar</Button>
+            <Button color="secondary" variant="outline" onClick={()=>setAdvertenciaLogout(null)}>cancelar</Button>
         </DialogActions>
     </Dialog>
     </>;
@@ -2750,7 +2754,6 @@ export function PantallaOpciones(props:{customDataMode?:boolean, volver?:()=>voi
                 titulo="Opciones del dispositivo móvil"
                 actual="opciones"
                 sinMenu={customDataMode}
-                alertaDescargada={true}
                 volver={props.volver}
             />
             <main>
@@ -2770,7 +2773,7 @@ export function PantallaOpciones(props:{customDataMode?:boolean, volver?:()=>voi
                                 inputProps={{ 'aria-label': 'primary checkbox' }}
                             />
                         </Grid>
-                        <Grid item>Grande</Grid>
+                        <Grid item>grande</Grid>
                     </Grid>            
                 </Typography>
                 <Typography>
@@ -2819,21 +2822,13 @@ export function PantallaOpciones(props:{customDataMode?:boolean, volver?:()=>voi
                                 </DialogContentText>
                                 <TextField
                                     hasError={false}
+                                    placeholder={`escriba "${FRASE_BORRADO}"`}
                                     onChange={(event)=>
                                         setHabilitarBorrar(event.target.value.toLowerCase()==FRASE_BORRADO)
                                     }
                                 />
                             </DialogContent>
                             <DialogActions>
-                                <Button 
-                                    onClick={()=>{
-                                        setMensajeBorrar(null)
-                                    }} 
-                                    color="primary" 
-                                    variant="outline"
-                                >
-                                    Cancelar
-                                </Button>
                                 <Button 
                                     onClick={async ()=>{
                                         setMensajeBorrar("descartando hoja de ruta...")
@@ -2845,10 +2840,19 @@ export function PantallaOpciones(props:{customDataMode?:boolean, volver?:()=>voi
                                         }
                                     }} 
                                     color="danger" 
-                                    variant="outline"
+                                    variant="contained"
                                     disabled={!habilitarBorrar}
                                 >
                                     No guardar
+                                </Button>
+                                <Button 
+                                    onClick={()=>{
+                                        setMensajeBorrar(null)
+                                    }} 
+                                    color="secondary" 
+                                    variant="outline"
+                                >
+                                    Cancelar
                                 </Button>
                             </DialogActions>
                         </Dialog>
