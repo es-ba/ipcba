@@ -237,7 +237,7 @@ describe("DM: instalar, sincronizar y vaciar", function(){
         var actual = {token:'tk', ipad:'ipad7', encuestador:'12'};
         it("dice de quién es el dispositivo y qué hoja de ruta tiene", function(){
             var texto = servicio.advertenciaDeReinstalacion(actual, {periodo:'a2026m12', panel:1, tarea:2, descargada:false});
-            Assert.ok(texto.includes('encuestador 12, ipad ipad7'));
+            Assert.ok(texto.includes('encuestador 12, dispositivo ipad7'));
             Assert.ok(texto.includes('a2026m12 (panel 1, tarea 2) sin descargar'));
             Assert.ok(texto.includes('reemplaza la instalación actual'));
             Assert.ok(servicio.advertenciaDeReinstalacion(actual, {periodo:'a2026m12', panel:1, tarea:2, descargada:true}).includes('ya descargada'));
@@ -359,7 +359,9 @@ describe("DM: instalar, sincronizar y vaciar", function(){
             conHoja();
             Assert.strictEqual(servicio.vaciadoRequiereForzar(), true);
             Assert.strictEqual(servicio.palabraDeForzarCorrecta('forzar'), true);
-            Assert.strictEqual(servicio.palabraDeForzarCorrecta('Forzar'), false);
+            Assert.strictEqual(servicio.palabraDeForzarCorrecta('Forzar'), true);
+            Assert.strictEqual(servicio.palabraDeForzarCorrecta(' FORZAR '), true);
+            Assert.strictEqual(servicio.palabraDeForzarCorrecta('forzarr'), false);
             Assert.strictEqual(servicio.palabraDeForzarCorrecta(''), false);
             myFalso.setLocalVar('ipc2.0-descargado', true);
             Assert.strictEqual(servicio.vaciadoRequiereForzar(), false);

@@ -97,7 +97,7 @@ export function interpretarPreparacion(resultado: ResultadoPreparar): Preparacio
         sinAdvertencias = false;
         avisos.push({
             tipo: 'danger',
-            texto: `El encuestador ${ipadSinDescargar.nombre_encuestador} ${ipadSinDescargar.apellido_encuestador} tiene el ipad ${ipadSinDescargar.ipad} sin descargar, se perderán los datos del dispositivo!`
+            texto: `El encuestador ${ipadSinDescargar.nombre_encuestador} ${ipadSinDescargar.apellido_encuestador} tiene el dispositivo ${ipadSinDescargar.ipad} sin descargar, se perderán los datos del dispositivo!`
         });
     }
     var ipadAnterior: EncuestadorConIpad | undefined = resultado.tiene_otro_ipad[0];
@@ -105,7 +105,7 @@ export function interpretarPreparacion(resultado: ResultadoPreparar): Preparacio
         sinAdvertencias = false;
         avisos.push({
             tipo: 'warning',
-            texto: `El encuestador ${ipadAnterior.nombre_encuestador} ${ipadAnterior.apellido_encuestador} ya tiene el ipad ${ipadAnterior.ipad} asignado.`
+            texto: `El encuestador ${ipadAnterior.nombre_encuestador} ${ipadAnterior.apellido_encuestador} ya tiene el dispositivo ${ipadAnterior.ipad} asignado.`
         });
     }
     if (resultado.supera_tolerancia) {
@@ -190,7 +190,7 @@ export function advertenciaDeLogout(hoja: HojaDeRutaCargada | null): string | nu
 
 /** la advertencia de reinstalar un dispositivo que ya está instalado: de quién es y qué hoja de ruta tiene */
 export function advertenciaDeReinstalacion(actual: DispositivoInstalado, hoja: HojaDeRutaCargada | null): string {
-    return `El dispositivo ya está instalado para el encuestador ${actual.encuestador}, ipad ${actual.ipad} y ${descripcionDeHojaDeRuta(hoja)}. Instalar de nuevo reemplaza la instalación actual.`;
+    return `El dispositivo ya está instalado para el encuestador ${actual.encuestador}, dispositivo ${actual.ipad} y ${descripcionDeHojaDeRuta(hoja)}. Instalar de nuevo reemplaza la instalación actual.`;
 }
 
 /** reinstalar sólo es riesgoso (rojo) si el dispositivo tiene una hoja de ruta sin descargar, porque se podría perder lo relevado; si no, es una advertencia */
@@ -290,8 +290,9 @@ export function vaciadoRequiereForzar(): boolean {
     return !!hoja && !hoja.descargada;
 }
 
+/** no distingue mayúsculas de minúsculas ni espacios de los costados: el teclado del dispositivo suele poner la primera letra en mayúscula */
 export function palabraDeForzarCorrecta(texto: string): boolean {
-    return texto == PALABRA_PARA_FORZAR;
+    return texto.trim().toLowerCase() == PALABRA_PARA_FORZAR;
 }
 
 export function vaciarDispositivo(): void {
