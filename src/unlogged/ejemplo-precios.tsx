@@ -33,6 +33,7 @@ import {
 import { Store } from "redux";
 import { irAPantalla, PantallaDm, TITULOS_DE_PANTALLA } from "./dm-navegacion";
 import { advertenciaDeLogout, hojaDeRutaCargada } from "./dm-servicio";
+import { OpcionesDm, leerOpcionesDm, guardarOpcionesDm, EVENTO_OPCIONES_DM } from "./dm-opciones";
 
 type CommonAttributes = {className?:string,style?:React.CSSProperties,id?:string} // CSSProperties
 type BootstrapColors = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'light' | 'dark';
@@ -1858,7 +1859,8 @@ function RelevamientoPrecios(props:{
     razonPositiva:boolean,
     compactar: boolean,
 }){
-    const {queVer, searchString, allForms, idActual, observacionesFiltradasIdx, observacionesFiltradasEnOtrosIdx, letraGrandeFormulario} = useSelector((hdr:HojaDeRuta)=>hdr.opciones);
+    const {queVer, searchString, allForms, idActual, observacionesFiltradasIdx, observacionesFiltradasEnOtrosIdx} = useSelector((hdr:HojaDeRuta)=>hdr.opciones);
+    const {letraGrandeFormulario} = useOpcionesDm();
     const dispatch = useDispatch();
     var cantidadResultados = observacionesFiltradasIdx.length;
     const getItemSize = (index:number) => {
@@ -2051,7 +2053,8 @@ function RazonFormulario(props:{relVis:RelVis, relInf:RelInf}){
 }
 
 function FormularioVisitaWrapper(props:{relVisPk: RelVisPk}){
-    const {queVer, searchString, compactar, allForms, letraGrandeFormulario} = useSelector((hdr:HojaDeRuta)=>hdr.opciones);
+    const {queVer, searchString, compactar, allForms} = useSelector((hdr:HojaDeRuta)=>hdr.opciones);
+    const {letraGrandeFormulario} = useOpcionesDm();
     const dispatch = useDispatch();
     const hdr = useSelector((hdr:HojaDeRuta)=>hdr);
     const relInf = hdr.informantes.find((relInf: RelInf)=>relInf.informante==props.relVisPk.informante)!;
@@ -2225,19 +2228,18 @@ function FormularioVisita(props:{relVisPk: RelVisPk}){
 }
 
 function FormulariosCols(props:{informante:RelInf, relVis:RelVis}){
-    const opciones = useSelector((hdr:HojaDeRuta)=>(hdr.opciones));
     const errorStyles = {backgroundColor: COLOR_ERRORES, color:"white"};
     const advStyles = {backgroundColor: COLOR_ADVERTENCIAS, color:"white"};
     const pendentStyles = {backgroundColor: COLOR_PENDIENTES, color:"white"};
     const dispatch = useDispatch();
-    const {mostrarColumnasFaltantesYAdvertencias} = useSelector((hdr:HojaDeRuta)=>(hdr.opciones));
+    const {mostrarColumnasFaltantesYAdvertencias} = useOpcionesDm();
     const informante = props.informante;
     const relVis = props.relVis;
     var misObservaciones = informante.observaciones.filter((relPre:RelPre)=>relPre.formulario == relVis.formulario);
     var cantPendientes = misObservaciones.filter((relPre:RelPre)=>precioEstaPendiente(relPre, relVis, estructura)).length;
     var cantAdvertencias = misObservaciones.filter((relPre:RelPre)=>precioTieneAdvertencia(relPre, relVis, estructura)).length;
     var cantErrores = misObservaciones.filter((relPre:RelPre)=>precioTieneError(relPre, relVis, estructura)).length;
-    var todoListo = cantAdvertencias == 0 && cantPendientes == 0 && !opciones.mostrarColumnasFaltantesYAdvertencias && relVis.razon
+    var todoListo = cantAdvertencias == 0 && cantPendientes == 0 && !mostrarColumnasFaltantesYAdvertencias && relVis.razon
     var numbersStyles : {textAlign:'right', paddingRight:string} = {
         textAlign: 'right',
         paddingRight: '15px'
@@ -2287,7 +2289,7 @@ function FormulariosCols(props:{informante:RelInf, relVis:RelVis}){
 
 function InformanteRow(props:{informante:RelInf}){
     const dispatch = useDispatch();
-    const opciones = useSelector((hdr:HojaDeRuta)=>(hdr.opciones));
+    const {letraGrandeFormulario} = useOpcionesDm();
     const informante = props.informante;
     const contacto = estructura.informantes[informante.informante].contacto;
     const telcontacto = estructura.informantes[informante.informante].telcontacto;
@@ -2300,12 +2302,12 @@ function InformanteRow(props:{informante:RelInf}){
                     <>
                         <TableRow key={relVis.informante+'/'+relVis.formulario} style={{
                             verticalAlign:'top',
-                            borderTop:opciones.letraGrandeFormulario?"2px solid":"none"
+                            borderTop:letraGrandeFormulario?"2px solid":"none"
                         }}>
                             {index==0?
                                 <TableCell 
-                                    rowSpan={opciones.letraGrandeFormulario?1:informante.formularios.length}
-                                    colSpan={opciones.letraGrandeFormulario?4:1}
+                                    rowSpan={letraGrandeFormulario?1:informante.formularios.length}
+                                    colSpan={letraGrandeFormulario?4:1}
                                 >
                                     <div>{informante.informante} {informante.nombreinformante}</div>
                                     <div className='direccion-informante'>{estructura.informantes[informante.informante].direccion}</div>
@@ -2336,11 +2338,11 @@ function InformanteRow(props:{informante:RelInf}){
                                     </div>
                                 </TableCell>
                             :null}
-                            {opciones.letraGrandeFormulario?null:
+                            {letraGrandeFormulario?null:
                                 <FormulariosCols informante={props.informante} relVis={relVis}/>
                             }
                         </TableRow>
-                        {opciones.letraGrandeFormulario?
+                        {letraGrandeFormulario?
                             <TableRow key={relVis.informante+'/'+relVis.formulario+'_letra_grande'}>
                                 <FormulariosCols informante={props.informante} relVis={relVis}/>
                             </TableRow>
@@ -2350,6 +2352,17 @@ function InformanteRow(props:{informante:RelInf}){
             })}
         </>
     )
+}
+
+/** las opciones del dispositivo (no son de la hoja de ruta: no pasan por redux); se actualiza cuando se guardan desde la pantalla de opciones */
+function useOpcionesDm():OpcionesDm{
+    const [opciones, setOpciones] = useState<OpcionesDm>(leerOpcionesDm);
+    useEffect(()=>{
+        const actualizar = ()=>setOpciones(leerOpcionesDm());
+        window.addEventListener(EVENTO_OPCIONES_DM, actualizar);
+        return ()=>window.removeEventListener(EVENTO_OPCIONES_DM, actualizar);
+    },[]);
+    return opciones;
 }
 
 const TABLE_ROOT_STYLE:React.CSSProperties = {
@@ -2362,7 +2375,7 @@ const TOOLBAR_BUTTONS_STYLE:React.CSSProperties = {
 };
 
 type EntradaMenuDm = {pantalla:PantallaDm, icono:()=>JSX.Element};
-/** lo de todos los días va junto; instalar se hace pocas veces y queda en otra sección */
+/** lo de todos los días va junto; instalar se hace pocas veces y queda en otra sección, junto con las opciones del dispositivo */
 const SECCIONES_MENU_DM:EntradaMenuDm[][] = [
     [
         {pantalla:'hoja-de-ruta', icono:DescriptionIcon},
@@ -2371,6 +2384,7 @@ const SECCIONES_MENU_DM:EntradaMenuDm[][] = [
     ],
     [
         {pantalla:'instalar'    , icono:ICON.SystemUpdate},
+        {pantalla:'opciones'    , icono:SettingsIcon},
     ],
 ];
 
@@ -2415,7 +2429,7 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
                     {SECCIONES_MENU_DM.map((seccion:EntradaMenuDm[], i:number)=><React.Fragment key={i}>
                     {i>0?<div style={{borderTop:'1px solid #e0e0e0', margin:'8px 0'}}/>:null}
                     {seccion.filter(({pantalla})=>pantalla!='hoja-de-ruta' || hayHojaDeRuta()).map(({pantalla, icono:Icono})=>{
-                        const habilitada = pantalla=='hoja-de-ruta' || online;
+                        const habilitada = pantalla=='hoja-de-ruta' || pantalla=='opciones' || online;
                         const seleccionada = pantalla==props.actual;
                         return <div
                             key={pantalla}
@@ -2528,7 +2542,9 @@ function PantallaHojaDeRuta(_props:{}){
     });
     const hdr = useSelector((hdr:HojaDeRuta)=>(hdr));
     const {informantes, periodo, panel, tarea, encuestador, nombreencuestador, apellidoencuestador, modalidad} = useSelector((hdr:HojaDeRuta)=>(hdr));
-    const {letraGrandeFormulario, mostrarColumnasFaltantesYAdvertencias, posHdr, customDataMode} = useSelector((hdr:HojaDeRuta)=>(hdr.opciones));
+    const {posHdr, customDataMode} = useSelector((hdr:HojaDeRuta)=>(hdr.opciones));
+    const {letraGrandeFormulario, mostrarColumnasFaltantesYAdvertencias} = useOpcionesDm();
+    const [verOpciones, setVerOpciones] = useState<boolean>(false);
     const dispatch = useDispatch();
     const stylesTableHeader:React.CSSProperties = {fontSize: "1.2rem", padding:"15px 0", textAlign:"center"};
     const updateOnlineStatus = function(){
@@ -2542,17 +2558,20 @@ function PantallaHojaDeRuta(_props:{}){
     const [descargando, setDescargando] = useState<boolean|null>(false);
     window.addEventListener('online',  updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
+    if(verOpciones){
+        return <PantallaOpciones customDataMode={customDataMode} volver={()=>setVerOpciones(false)}/>;
+    }
     return (
         <>
             <BarraDm titulo="Hoja de ruta" actual="hoja-de-ruta" sinMenu={customDataMode} alertaDescargada={true}>
-                        <IconButton
-                            color="inherit"
-                            onClick={()=>
-                                dispatch(dispatchers.SET_OPCION({variable:'pantallaOpciones',valor:true}))
-                            }
-                        >
-                            <SettingsIcon/>
-                        </IconButton>
+                        {customDataMode?
+                            <IconButton
+                                color="inherit"
+                                onClick={()=>setVerOpciones(true)}
+                            >
+                                <SettingsIcon/>
+                            </IconButton>
+                        :null}
                         {online?
                             customDataMode?
                                 <>
@@ -2712,9 +2731,10 @@ function PantallaHojaDeRuta(_props:{}){
     );
 }
 
-function PantallaOpciones(){
-    const {letraGrandeFormulario, mostrarColumnasFaltantesYAdvertencias, customDataMode} = useSelector((hdr:HojaDeRuta)=>hdr.opciones)
-    const dispatch = useDispatch();
+/** opciones del dispositivo: en el DM es una pantalla más del menú; en modo gabinete (sin menú) se abre desde la hoja de ruta y tiene volver */
+export function PantallaOpciones(props:{customDataMode?:boolean, volver?:()=>void}){
+    const customDataMode = !!props.customDataMode;
+    const {letraGrandeFormulario, mostrarColumnasFaltantesYAdvertencias} = useOpcionesDm();
     const [mensajeBorrar, setMensajeBorrar] = useState<string|null>(null);
     const [habilitarBorrar, setHabilitarBorrar] = useState<boolean>(false);
     const [online, setOnline] = useState(window.navigator.onLine);
@@ -2728,12 +2748,10 @@ function PantallaOpciones(){
         <>
             <BarraDm
                 titulo="Opciones del dispositivo móvil"
-                actual="hoja-de-ruta"
+                actual="opciones"
                 sinMenu={customDataMode}
                 alertaDescargada={true}
-                volver={()=>
-                    dispatch(dispatchers.SET_OPCION({variable:'pantallaOpciones',valor:false}))
-                }
+                volver={props.volver}
             />
             <main>
                 <Typography>
@@ -2744,7 +2762,7 @@ function PantallaOpciones(){
                             <Switch
                                 checked={letraGrandeFormulario}
                                 onChange={(event)=>{
-                                    dispatch(dispatchers.SET_OPCION({variable:'letraGrandeFormulario',valor:event.target.checked}));
+                                    guardarOpcionesDm({letraGrandeFormulario:event.target.checked, mostrarColumnasFaltantesYAdvertencias});
                                     document.documentElement.setAttribute('pos-productos',event.target.checked?'arriba':'izquierda');
                                 }}
                                 value="letraGrandeEnFormulario"
@@ -2763,7 +2781,7 @@ function PantallaOpciones(){
                             <Switch
                                 checked={mostrarColumnasFaltantesYAdvertencias}
                                 onChange={(event)=>{
-                                    dispatch(dispatchers.SET_OPCION({variable:'mostrarColumnasFaltantesYAdvertencias',valor:event.target.checked}));
+                                    guardarOpcionesDm({letraGrandeFormulario, mostrarColumnasFaltantesYAdvertencias:event.target.checked});
                                 }}
                                 value="mostrarColumnasFaltantesYAdvertencias"
                                 color="primary"
@@ -2859,14 +2877,11 @@ export function OpenedTabs(){
 }
 
 function AppDmIPCOk(){
-    const {relVisPk, letraGrandeFormulario, pantallaOpciones/*, refreshKey*/} = useSelector((hdr:HojaDeRuta)=>hdr.opciones);
+    const {relVisPk/*, refreshKey*/} = useSelector((hdr:HojaDeRuta)=>hdr.opciones);
+    const {letraGrandeFormulario} = useOpcionesDm();
     document.documentElement.setAttribute('pos-productos', letraGrandeFormulario?'arriba':'izquierda');
     if(relVisPk == undefined){
-        if(pantallaOpciones){
-            return <PantallaOpciones/>
-        }else{
-            return <PantallaHojaDeRuta/>
-        }
+        return <PantallaHojaDeRuta/>
     }else{
         return <FormularioVisita relVisPk={relVisPk}/>
     }

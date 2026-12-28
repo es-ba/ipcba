@@ -5,7 +5,7 @@ import {ThemeProvider, Paper} from "@mui/material";
 import {
     BarraDm, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography,
     DEFAULT_ERROR_COLOR, COLOR_ADVERTENCIAS, ICON, resaltarSinDescargar,
-    THEME, BOOTSTRAP_5_0_1_SRC, loadCSS, dmHojaDeRuta
+    THEME, BOOTSTRAP_5_0_1_SRC, loadCSS, dmHojaDeRuta, PantallaOpciones
 } from "./ejemplo-precios";
 import {LOCAL_STORAGE_STATE_NAME, hayHojaDeRuta} from "./dm-react";
 import {
@@ -421,6 +421,16 @@ function PantallaServicio(props: {pantalla: PantallaDm}) {
     );
 }
 
+/** las opciones del dispositivo no necesitan conexión ni hoja de ruta cargada */
+function PantallaOpcionesDm() {
+    return (
+        <>
+            <style>{`#main-top-bar{ display: none }`}</style>
+            <PantallaOpciones/>
+        </>
+    );
+}
+
 /* ARRANQUE Y CAMBIO DE PANTALLA */
 
 var bootstrapCargado: Promise<void> | null = null;
@@ -440,6 +450,9 @@ export async function dmMostrarPantalla(): Promise<void> {
     if (pantallaDeServicio(pantalla)) {
         await cargarBootstrap();
         ReactDOM.render(<ThemeProvider theme={THEME}><PantallaServicio pantalla={pantalla}/></ThemeProvider>, raiz);
+    } else if (pantalla == 'opciones') {
+        await cargarBootstrap();
+        ReactDOM.render(<ThemeProvider theme={THEME}><PantallaOpcionesDm/></ThemeProvider>, raiz);
     } else if (hayCambiosSinRecargar) {
         volverAHojaDeRutaRecargando();
     } else {

@@ -5,7 +5,7 @@
  * Sin hash (o con uno que no se conoce) se muestra la hoja de ruta, o la pantalla inicial si el dispositivo no tiene carga.
  */
 
-export type PantallaDm = 'hoja-de-ruta' | 'instalar' | 'sincronizar' | 'vaciar';
+export type PantallaDm = 'hoja-de-ruta' | 'instalar' | 'sincronizar' | 'vaciar' | 'opciones';
 
 export const PANTALLAS_DE_SERVICIO: PantallaDm[] = ['instalar', 'sincronizar', 'vaciar'];
 
@@ -14,6 +14,7 @@ export const TITULOS_DE_PANTALLA: Record<PantallaDm, string> = {
     'instalar': 'Instalar',
     'sincronizar': 'Sincronizar',
     'vaciar': 'Vaciar',
+    'opciones': 'Opciones',
 };
 
 const PARAMETRO_PANTALLA: string = 'pantalla';

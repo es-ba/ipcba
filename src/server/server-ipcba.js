@@ -1161,6 +1161,7 @@ class AppIpcba extends backendPlus.AppBackend{
             { type: 'js', src: 'instalacion-dm.js' },
             { type: 'js', src: 'dm-navegacion.js' },
             { type: 'js', src: 'dm-servicio.js' },
+            { type: 'js', src: 'dm-opciones.js' },
             { type: 'js', src: 'ejemplo-precios.js' },
             { type: 'js', src: 'dm-pantallas-servicio.js' },
             { type: 'css', file: 'ejemplo-precios.css' },

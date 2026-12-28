@@ -251,8 +251,8 @@ describe("DM: store y hoja de ruta", function(){
             store.dispatch(dm.dispatchers.SET_FORM_POSITION({formulario:11, position:6}));
             store.dispatch(dm.dispatchers.SET_FORM_POSITION({formulario:10, position:7}));
             Assert.deepStrictEqual(store.getState().opciones.posFormularios, [{formulario:10, position:7}, {formulario:11, position:6}]);
-            store.dispatch(dm.dispatchers.SET_OPCION({variable:'letraGrandeFormulario', valor:true}));
-            Assert.strictEqual(store.getState().opciones.letraGrandeFormulario, true);
+            store.dispatch(dm.dispatchers.SET_OPCION({variable:'verRazon', valor:false}));
+            Assert.strictEqual(store.getState().opciones.verRazon, false);
             store.dispatch(dm.dispatchers.RESET_OPCIONES({}));
             Assert.deepStrictEqual(store.getState().opciones, getDefaultOptions(true));
         });

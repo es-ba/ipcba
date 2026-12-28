@@ -174,12 +174,9 @@ export type RelInf={
 export type QueVer = 'todos'|'pendientes'|'advertencias';
 
 export type OpcionesHojaDeRuta={
-    pantallaOpciones: boolean
     queVer: QueVer
     idActual:string|null
     relVisPk:RelVisPk | null
-    letraGrandeFormulario:boolean
-    mostrarColumnasFaltantesYAdvertencias: boolean
     allForms: boolean
     searchString: string
     verRazon: boolean
@@ -193,12 +190,9 @@ export type OpcionesHojaDeRuta={
 
 export function getDefaultOptions(customDataMode:boolean):OpcionesHojaDeRuta{
     return {
-        pantallaOpciones: false,
         queVer: 'todos',
         idActual: null,
         relVisPk: null,
-        letraGrandeFormulario: false,
-        mostrarColumnasFaltantesYAdvertencias: false,
         allForms: false,
         searchString: '',
         verRazon: true,

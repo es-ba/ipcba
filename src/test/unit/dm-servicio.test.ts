@@ -70,6 +70,7 @@ describe("DM: navegación entre pantallas", function(){
         Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=hoja-de-ruta', false), 'sincronizar');
         Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=instalar', false), 'instalar');
         Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=vaciar', false), 'vaciar');
+        Assert.strictEqual(navegacion.pantallaAMostrar('#pantalla=opciones', false), 'opciones');
     });
     it("con hoja de ruta cargada el inicio es la hoja de ruta", function(){
         Assert.strictEqual(navegacion.pantallaAMostrar('', true), 'hoja-de-ruta');
@@ -378,7 +379,7 @@ describe("DM: instalar, sincronizar y vaciar", function(){
             var unlogged:string = fs.readFileSync(path.join(RAIZ, "src/unlogged/unlogged.ts"), "utf8");
             Assert.ok(/import\s*\{\s*dmArrancar\s*\}\s*from\s*"\.\.\/unlogged\/dm-pantallas-servicio"/.test(unlogged));
             var servidor:string = fs.readFileSync(path.join(RAIZ, "src/server/server-ipcba.js"), "utf8");
-            var orden:string[] = ['dm-navegacion.js', 'dm-servicio.js', 'ejemplo-precios.js', 'dm-pantallas-servicio.js'];
+            var orden:string[] = ['dm-navegacion.js', 'dm-servicio.js', 'dm-opciones.js', 'ejemplo-precios.js', 'dm-pantallas-servicio.js'];
             var posiciones:number[] = orden.map(script=>servidor.indexOf(`src: '${script}'`));
             posiciones.forEach((posicion, i)=>Assert.ok(posicion >= 0, orden[i]));
             Assert.deepStrictEqual([...posiciones].sort((a, b)=>a - b), posiciones);
