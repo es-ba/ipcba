@@ -1489,7 +1489,21 @@ my.wScreens.planificar_recepcion=function(addrParams){
 }
 
 my.wScreens.planificar_envio=function(addrParams){
+    var layout = document.getElementById('main_layout');
+    if(layout){
+        layout.appendChild(html.div({class:'titulo-form'}, [html.img({src:'img/loading16.gif'}), ' cargando planificación...']).create());
+    }
+    var urlAnterior = location.href;
     history.replaceState(null, '', `${location.origin+location.pathname}/../planificacion`);
+    // si antes de que llegue la respuesta se elige otra opción del menú, se cancela la carga (y se vuelve a la url anterior) para que la respuesta no pise la pantalla elegida
+    document.addEventListener('click', function cancelarCarga(event){
+        var elemento = event.target;
+        if(elemento instanceof Element && elemento.closest('.menu-item')){
+            document.removeEventListener('click', cancelarCarga, true);
+            window.stop();
+            history.replaceState(null, '', urlAnterior);
+        }
+    }, true);
     location.reload();
 }
 
