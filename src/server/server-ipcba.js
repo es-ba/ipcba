@@ -11,7 +11,7 @@ var {changing, datetime} = require('best-globals');
 const { json } = require('backend-plus');
 var html = require('js-to-html').html;
 
-const APP_DM_VERSION="#26-12-22";
+const APP_DM_VERSION="#26-12-28";
 // todo el JS que pide la página (propio, librerías y de backend-plus) se pide con la versión en la url: si la página nueva se pidiera con el mismo nombre,
 // el service worker viejo (cache first) le daría el JS viejo con el HTML nuevo, y la aplicación no arranca hasta recargar (por ejemplo al cambiar de librería de componentes)
 const dmJsVersionado = (archivo)=>archivo+(archivo.includes('?')?'&':'?')+'v='+APP_DM_VERSION.replace(/^#/, '');
