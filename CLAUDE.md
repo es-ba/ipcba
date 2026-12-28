@@ -52,6 +52,18 @@ Las tablas siguen la convención de `backend-plus`: cada tabla tiene su archivo 
 
 ---
 
+## Interfaz: botones y colores
+
+- **Rojo (`danger`) sólo cuando se pierden datos** (por ejemplo vaciar un dispositivo con una hoja de ruta sin descargar, descartar cambios, cerrar sesión con trabajo sin descargar). Si no hay riesgo de perder datos, la advertencia va en amarillo (`warning`) y la acción en azul.
+- **Los botones de acción son rellenos (`contained`)**: azul (`primary`) para la acción normal y rojo (`danger`) para la que pierde datos. **Cancelar es neutro y con borde (`outline`, `secondary`)**, nunca relleno ni de color.
+- **Orden: el rojo a la izquierda, el azul a la derecha.** El rojo va a la izquierda de cancelar (`[rojo] [cancelar]`) y el azul a su derecha (`[cancelar] [azul]`).
+- Cuando una acción exige forzar escribiendo una palabra, el botón queda **deshabilitado hasta que se escribe** y la palabra se acepta sin distinguir mayúsculas ni espacios a los costados. El campo muestra un placeholder que dice qué escribir (`escriba "forzar"`).
+- Los campos de texto cortos (números, palabras de confirmación) no ocupan todo el ancho: unos 25 caracteres. Los campos llevan placeholder (`Ingrese Nº Encuestador`).
+- El menú muestra "requiere conexión" pero no bloquea las opciones, y las acciones que se hacen pocas veces (instalar) van en una sección aparte.
+- En los avisos, lo que hace perder datos (por ejemplo "sin descargar") se resalta en negrita.
+
+---
+
 ## Compilación
 
 - **Compilación sin fallbacks**: el build no tolera errores. No agregar `|| echo "continue w/error"` a los scripts de `package.json`. Un error de compilación se corrige en el código.
