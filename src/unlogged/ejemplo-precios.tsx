@@ -2400,13 +2400,12 @@ export function MenuLateralDm(props:{open:boolean, actual:PantallaDm, onClose:()
                             id={`menu-dm-${pantalla}`}
                             role="button"
                             onClick={()=>{
-                                if(!habilitada) return;
                                 props.onClose();
                                 if(!seleccionada) irAPantalla(pantalla);
                             }}
                             style={{
-                                display:'flex', alignItems:'center', width:'100%', padding:'14px 20px', cursor:habilitada?'pointer':'default',
-                                opacity:habilitada?1:0.4, color:seleccionada?COLOR_BARRA:'#444444', backgroundColor:seleccionada?'#e3f2fd':'transparent',
+                                display:'flex', alignItems:'center', width:'100%', padding:'14px 20px', cursor:'pointer',
+                                color:seleccionada?COLOR_BARRA:'#444444', backgroundColor:seleccionada?'#e3f2fd':'transparent',
                                 fontWeight:seleccionada?600:400,
                             }}
                         >
