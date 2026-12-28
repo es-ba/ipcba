@@ -125,13 +125,22 @@ describe("DM: instalar, sincronizar y vaciar", function(){
     });
 
     describe("compatibilidad con lo que ya guardan los dispositivos", function(){
-        it("usa las mismas claves del dispositivo que las pantallas del menú", function(){
-            var fuenteMenu:string = fs.readFileSync(path.join(RAIZ, "src/client/hoja-de-ruta-react.ts"), "utf8");
-            [
-                servicio.CLAVE_ID_INSTALACION, servicio.CLAVE_TOKEN_INSTALACION, servicio.CLAVE_FECHA_HORA_INSTALACION, servicio.CLAVE_ENCUESTADOR,
-                servicio.CLAVE_IPAD, servicio.CLAVE_DESCARGADO, servicio.CLAVE_VACIADO
-            ].forEach(clave=>{
-                Assert.ok(fuenteMenu.includes(`'${clave}'`), clave);
+        it("las claves del dispositivo no cambian: los dispositivos en campo ya las tienen guardadas", function(){
+            Assert.deepStrictEqual(
+                [
+                    servicio.CLAVE_ID_INSTALACION, servicio.CLAVE_TOKEN_INSTALACION, servicio.CLAVE_FECHA_HORA_INSTALACION, servicio.CLAVE_ENCUESTADOR,
+                    servicio.CLAVE_IPAD, servicio.CLAVE_DESCARGADO, servicio.CLAVE_VACIADO
+                ],
+                [
+                    'ipc2.0-id_instalacion', 'ipc2.0-token_instalacion', 'ipc2.0-fecha_hora_instalacion', 'ipc2.0-encuestador',
+                    'ipc2.0-ipad', 'ipc2.0-descargado', 'ipc2.0-vaciado'
+                ]
+            );
+        });
+        it("dm-react lee las mismas claves de token, descargado y vaciado", function(){
+            var fuente:string = fs.readFileSync(path.join(RAIZ, "src/unlogged/dm-react.ts"), "utf8");
+            [servicio.CLAVE_TOKEN_INSTALACION, servicio.CLAVE_DESCARGADO, servicio.CLAVE_VACIADO].forEach(clave=>{
+                Assert.ok(fuente.includes(`'${clave}'`), clave);
             });
         });
     });

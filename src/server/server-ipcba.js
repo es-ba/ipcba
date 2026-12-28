@@ -741,7 +741,6 @@ class AppIpcba extends backendPlus.AppBackend{
             //"client/imp-formularios.js",
             //"client/client.js",
             //"client/menu.js",
-            //"client/hoja-de-ruta.js",
             //"client/hoja-de-ruta-react.js",
             //"dialog-promise/dialog-promise.css",
             //"pikaday/pikaday.css",
@@ -796,21 +795,9 @@ class AppIpcba extends backendPlus.AppBackend{
         var jefeRecepcion = {role:'jefe_recepcion'};
         const analistaCanastas = {role:'ccc_analista'};
         if(this.config.server.policy=='web'){
-            var asignadores=[programador, analista, coordinador, jefeCampo, recepcionista, jefeRecepcion, recepGabinete, supervisor, encuestador]
             return {menu:[
-                //{menuType:'hoja_ruta', name:'hoja_de_ruta', label: 'hoja de ruta DM 1', showInOfflineMode: true, selectedByDefault: true},
-                //{menuType:'menu', name:'dm', label:'D.M.', onlyVisibleFor:asignadores, menuContent:[
-                //    {menuType:'preparar_instalacion', name:'instalar_dm', label: 'instalar', showInOfflineMode: false, onlyVisibleFor:asignadores},
-                //    {menuType:'sincronizar', name:'sincronizar', showInOfflineMode: false},
-                //    {menuType:'vaciar', name:'vaciar_dm', label:'vaciar', showInOfflineMode: false},
-                //]},
-                {menuType:'menu', name:'dm2', label:'DM 2.0', menuContent:[
-                    {menuType:'hoja_ruta_2', name:'hoja_de_ruta_2', label: 'hoja de ruta', showInOfflineMode: true },
-                    {menuType:'preparar_instalacion2', name:'instalar_dm2', label: 'instalar', showInOfflineMode: false, onlyVisibleFor:asignadores},
-                    {menuType:'sincronizar_dm2', name:'sincronizar_dm2', label:'sincronizar', showInOfflineMode: false, onlyVisibleFor:asignadores},
-                    {menuType:'vaciar_dm2', name:'vaciar_dm2', label:'vaciar', showInOfflineMode: false, onlyVisibleFor:asignadores},
-                    //{menuType:'planificar_envio', name:'planificar_envio', label:'planificacion', showInOfflineMode: false, onlyVisibleFor:asignadores},
-                ]},
+                // el DM es una aplicación aparte (/dm): esta entrada sólo lleva a ella, por si se cae en el menú
+                {menuType:'dm', name:'dm', label:'DM', showInOfflineMode: true},
             ]};
         }
         if(this.config.server.policy=='canastas'){
@@ -1146,7 +1133,6 @@ class AppIpcba extends backendPlus.AppBackend{
         var loggedResources = req && opts && !opts.skipMenu;
         var menuedResources=loggedResources ? [
             { type: 'js', src: 'client/client.js' },
-            { type: 'js', src: 'client/hoja-de-ruta.js' },
             { type: 'js', src: 'client/hoja-de-ruta-react.js' },
             { type: 'js', src: 'client/cuadros.js' },
             { type: 'js', src: 'client/imp-formularios.js' },
@@ -1361,11 +1347,7 @@ class AppIpcba extends backendPlus.AppBackend{
             {name: 'relvis', path: __dirname},
             {name: 'relvis_pt', path: __dirname},
             {name: 'parametros', path: __dirname},
-            {name: 'mobile_hoja_de_ruta', path: __dirname},
             {name: 'matriz_de_un_producto', path: __dirname},
-            {name: 'mobile_visita', path: __dirname},
-            {name: 'mobile_precios', path: __dirname},
-            {name: 'mobile_atributos', path: __dirname},
             {name: 'tipopre', path: __dirname},
             {name: 'tipopre_encuestador', path: __dirname},
             {name: 'relpre', path: __dirname},

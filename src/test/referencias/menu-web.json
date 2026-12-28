@@ -1,71 +1,44 @@
 {
  "admin": [
-  "dm2/hoja_de_ruta_2"
+  "dm"
  ],
  "analista": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "ccc_analista": [
-  "dm2/hoja_de_ruta_2"
+  "dm"
  ],
  "coordinador": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "encuestador": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "ingresador": [
-  "dm2/hoja_de_ruta_2"
+  "dm"
  ],
  "jefe_campo": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "jefe_recepcion": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "migracion": [
-  "dm2/hoja_de_ruta_2"
+  "dm"
  ],
  "programador": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "recep_gabinete": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "recepcionista": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "supervisor": [
-  "dm2/hoja_de_ruta_2",
-  "dm2/instalar_dm2",
-  "dm2/sincronizar_dm2",
-  "dm2/vaciar_dm2"
+  "dm"
  ],
  "sin_rol": [
-  "dm2/hoja_de_ruta_2"
+  "dm"
  ]
 }

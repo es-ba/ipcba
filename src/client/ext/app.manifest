@@ -33,7 +33,6 @@ CACHE:
 ../lib/my-skin.js
 ../lib/cliente-en-castellano.js
 ../client/client.js
-../client/hoja-de-ruta.js
 
 #------------------------------ CSS ---------------------------------
 ../dialog-promise/dialog-promise.css

@@ -9,6 +9,12 @@ var TypedControls=require('typed-controls');
 
 var my = myOwn;
 
+DialogPromise.defaultOpts.autoFocus=false;
+
+myOwn.autoSetupFunctions.push(function autoSetupMyTables(){
+    TypedControls.showLupa=true;
+});
+
 const ABRIR_TAB = "_abrir";
 
 my.tableAction.showImg={
@@ -129,10 +135,6 @@ my.esValorNormal = function(atributo){
     return (atributo.especificaciones__mostrar_cant_um==='N' && atributo.prodatr__valornormal && atributo.valor==atributo.prodatr__valornormal)
 }
 
-my.esNormalizableSinValor = function esNormalizableSinValor(atributo, precio){
-    return (atributo.prodatr__valornormal && atributo.prodatr__normalizable==='S' && atributo.valor == null && precio.precio);
-}
-
 my.clientSides.control_altura = {
     prepare: function (depot, fieldName) {},
     update: function (depot, fieldName) {
@@ -158,23 +160,9 @@ my.clientSides.control_rangos = {
             td.controledType.typeInfo=TypeStore.typerFrom(td.controledType.typeInfo);
             td.controledType.typeInfo.postInput='parseDecimal';
         }
-        if(depot.def.name == 'mobile_atributos' && depot.row['opciones']!='N'){
-            td.disable(true);
-            td.autoExpander=true;
-            td.contentEditable=false;
-            td.addEventListener('click', function(event){
-                my.autoShowReferences(depot, fieldName);
-                event.preventDefault();
-            });
-        }
     },
     update: function (depot, fieldName) {
         var td = depot.rowControls[fieldName];
-        if(depot.def.name == 'mobile_atributos' && depot.row['opciones']!='N'){
-            td.disable(true);
-            td.autoExpander=true;
-            td.contentEditable=false;
-        }
         td.style.backgroundColor='';
         //Atributo fuera de rango: #FFCE33 (amarillo
         if(my.esValidoAtributo(depot.row)||my.esValorNormal(depot.row)){
@@ -194,28 +182,8 @@ my.clientSides.control_rangos = {
             }
         }
         //Normalizable sin valor: #FF9333 (naranja)
-        if(my.offline.mode){
-            var key = ['periodo','informante','visita','formulario','producto','observacion'].map(function(fname){
-                return depot.row[fname];
-            });
-            my.ldb.getOne('mobile_precios', key).then(function(precio){
-                //Normalizable sin valor: #FF9333 (naranja)
-                if(my.esNormalizableSinValor(depot.row,precio)){
-                    var td = depot.rowControls[fieldName];
-                    td.style.backgroundColor='#FF9333';
-                }
-                if(my.wait4preciosGridFromAtributos){
-                    my.wait4preciosGridFromAtributos.then(function(preciosGrid){
-                        var depot = preciosGrid.depots[0];
-                        var fieldDef = depot.def.field['precio']
-                        my.clientSides[fieldDef.clientSide].update(depot, fieldDef.name);
-                    })
-                }
-            })
-        }else{
-            if(depot.row.normalizable==='S'){
-                td.style.backgroundColor='#FF9333';
-            }
+        if(depot.row.normalizable==='S'){
+            td.style.backgroundColor='#FF9333';
         }
 
         if(!depot.row.validar_con_prodatrval && depot.row.prodatr__validaropciones){
@@ -225,17 +193,6 @@ my.clientSides.control_rangos = {
     }
 };
 
-my.clientSides.copiar_atributo = {
-    update: true,
-    prepare: function (depot, fieldName) {
-        var td = depot.rowControls[fieldName];
-        td.style.fontSize='120%';
-        td.onclick=function(){
-            var valor=depot.rowControls.valoranterior.getTypedValue()
-            depot.rowControls.valor.setTypedValue(valor, true);
-        }
-    },
-}
 my.clientSides.control_razones = {
     prepare: function (depot, fieldName) {
         var td = depot.rowControls[fieldName];
@@ -281,23 +238,6 @@ my.clientSides.navegar_cambio = {
     update: true
 };
 
-my.clientSides.control_razones_mobile = {
-    prepare: function (depot, fieldName) {
-        var td = depot.rowControls[fieldName];
-        td.disable(true);
-        td.autoExpander=true;
-        td.contentEditable=false;
-        td.addEventListener('click', function(event){
-            my.autoShowReferences(depot, fieldName);
-            event.preventDefault();
-        });
-        my.clientSides.control_razones.prepare(depot, fieldName);
-    },
-    update: function (depot, fieldName) {
-        my.clientSides.control_razones.update(depot, fieldName);
-    }
-};
-
 my.clientSides.control_precio = {
     prepare: function (depot, fieldName){
         var td = depot.rowControls[fieldName];
@@ -309,8 +249,6 @@ my.clientSides.control_precio = {
         if (depot.row.tipoprecio === 'S' && depot.row.sinpreciohace4meses === 'S'){
             td.style.backgroundColor='#3399FF'; //azul
         }
-        var normsindato;
-        var fueraderango;
         /*
         var agregarVisitaTd = depot.rowControls['agregarvisita'];
         if (depot.row.puedeagregarvisita === 'N'){
@@ -319,63 +257,24 @@ my.clientSides.control_precio = {
             agregarVisitaTd.disabled = "false";
 		}
         */
-        var myPromise = Promise.resolve();
-        if(my.offline.mode){
-            var key = ['periodo','informante','visita', 'formulario', 'producto','observacion'].map(function(fname){
-                return depot.row[fname];
-            });
-            myPromise = myPromise.then(function(){
-                return my.ldb.getChild('mobile_atributos', key).then(function(atributos){
-                    atributos.forEach(function(atributo, i){
-                        var attrTd = depot.atributosActualesTds[atributo.nombreatributo];
-                        if(!my.esValidoAtributo(atributo) && !my.esValorNormal(atributo) && depot.row['tipopre__espositivo'] == 'S'){
-                            attrTd.style.backgroundColor='#FFCE33';
-                            fueraderango = "S";
-                        }
-                        if(my.esNormalizableSinValor(atributo,depot.row)){
-                            normsindato = "S";
-                            attrTd.style.backgroundColor='#FF9333';
-                        }
-                        if(fueraderango!="S" && normsindato != "S"){
-                            attrTd.style.backgroundColor='#FFFFFF';
-                        }
-                    });
-                });
-            })
-        }else{
-            normsindato = depot.row.normsindato;
-            fueraderango = depot.row.fueraderango;
-        }
+        var normsindato = depot.row.normsindato;
+        var fueraderango = depot.row.fueraderango;
 
-        myPromise = myPromise.then(function(){
-            var tieneAdvertencias;
+        Promise.resolve().then(function(){
             if(depot.row.precio &&
-               (((depot.row.comentariosrelpre == null && my.offline.mode || !my.offline.mode)  && depot.row.precionormalizado_1 && (depot.row.precionormalizado < depot.row.precionormalizado_1/2 || depot.row.precionormalizado > depot.row.precionormalizado_1*2)) ||
-                ((depot.row.comentariosrelpre == null && my.offline.mode || !my.offline.mode)  && depot.row.promobs_1 && (depot.row.precionormalizado < depot.row.promobs_1/2 || depot.row.precionormalizado > depot.row.promobs_1*2)) ||
+               ((depot.row.precionormalizado_1 && (depot.row.precionormalizado < depot.row.precionormalizado_1/2 || depot.row.precionormalizado > depot.row.precionormalizado_1*2)) ||
+                (depot.row.promobs_1 && (depot.row.precionormalizado < depot.row.promobs_1/2 || depot.row.precionormalizado > depot.row.promobs_1*2)) ||
                 normsindato === 'S' || fueraderango === 'S'
                )
             ){
                 td.style.backgroundColor='#FF9333'; //naranja
-                tieneAdvertencias = true;
             }else{
                 td.style.backgroundColor='#FFFFFF'; //blanco
-                tieneAdvertencias = false;
-            }
-            if(my.offline.mode && tieneAdvertencias != depot.row.adv){
-                depot.row['adv'] = tieneAdvertencias;
-                depot.connector.saveRecord(depot,{});
             }
             if(!depot.row.validar_pav_y_o && depot.row.tipopre__espositivo === 'S'){
 			    td.style.backgroundColor='#FF9333';
             }
         });
-    }
-};
-
-my.clientSides.colorSample={
-    action: function(depot, fieldName){
-        depot.row[fieldName]=depot.row.color;
-        depot.rowControls[fieldName].style.backgroundColor='#'+depot.row[fieldName];
     }
 };
 
