@@ -24,6 +24,44 @@ export const CLAVE_VACIADO: string = 'ipc2.0-vaciado';
 export const PALABRA_PARA_FORZAR: string = 'forzar';
 export const MENSAJE_DESCARGA_COMPLETA: string = 'descarga completa';
 
+/* LLAMADAS AL SERVIDOR */
+
+export const MENSAJE_SIN_CONEXION: string = 'No se pudo comunicar con el servidor. Compruebe la conexión a internet e intente de nuevo.';
+
+type ErrorDeAjax = { message?: string, status?: number };
+
+/** el servidor no contestó: sin red, sin servidor o sin puerta de enlace. El cliente de backend-plus los informa con textos poco claros ("404 Cannot POST ... (ProgressEvent)", "Boxed error ...") */
+export function esErrorDeConexion(err: unknown): boolean {
+    var { message, status } = (err || {}) as ErrorDeAjax;
+    return (typeof status == 'number' && [0, 502, 503, 504].indexOf(status) >= 0)
+        || /\(ProgressEvent\)|^Boxed error|Failed to fetch|NetworkError|Load failed/i.test(message || '');
+}
+
+/** el error es el que arma llamarAlServidor cuando no hay comunicación con el servidor */
+export function esErrorSinConexion(err: unknown): boolean {
+    return (err as ErrorDeAjax | null | undefined)?.message === MENSAJE_SIN_CONEXION;
+}
+
+/** la respuesta que da el service worker (fallback-ajax) cuando no llega al servidor */
+export function esRespuestaDeFallback(respuesta: unknown): boolean {
+    var { ok, error } = (respuesta || {}) as { ok?: unknown, error?: { sinConexion?: unknown } };
+    return ok === false && !!error && error.sinConexion === true;
+}
+
+/** llama a un procedimiento del servidor; si no hay comunicación el error dice eso, sea cual sea el modo en que falló */
+export async function llamarAlServidor<T>(procedimiento: string, parametros: { [nombre: string]: unknown }): Promise<T> {
+    var respuesta: unknown;
+    try {
+        respuesta = await my.ajax[procedimiento](parametros);
+    } catch (err: unknown) {
+        throw esErrorDeConexion(err) || !window.navigator.onLine ? new Error(MENSAJE_SIN_CONEXION) : err;
+    }
+    if (esRespuestaDeFallback(respuesta)) {
+        throw new Error(MENSAJE_SIN_CONEXION);
+    }
+    return respuesta as T;
+}
+
 export type TipoAviso = 'danger' | 'warning' | 'all-ok';
 export type Aviso = { tipo: TipoAviso, texto: string };
 
@@ -85,7 +123,7 @@ export function interpretarPreparacion(resultado: ResultadoPreparar): Preparacio
 }
 
 export async function prepararInstalacion(numeroEncuestador: string, numeroIpad: string): Promise<PreparacionInstalacion> {
-    var resultado: ResultadoPreparar = await my.ajax.instalacion_preparar({
+    var resultado: ResultadoPreparar = await llamarAlServidor<ResultadoPreparar>('instalacion_preparar', {
         numero_encuestador: numeroEncuestador,
         numero_ipad: numeroIpad,
         fecha_ipad: datetime.now()
@@ -99,7 +137,7 @@ export function versionDelSistema(): string | null {
 
 /** instala el dispositivo: guarda el token y deja sin hoja de ruta, sin marca de descargada y sin marca de vaciada */
 export async function instalarDispositivo(numeroEncuestador: string, numeroIpad: string): Promise<void> {
-    var creada: InstalacionCreada = await my.ajax.instalacion_crear({
+    var creada: InstalacionCreada = await llamarAlServidor<InstalacionCreada>('instalacion_crear', {
         numero_encuestador: numeroEncuestador,
         numero_ipad: numeroIpad,
         token_original: my.getLocalVar(CLAVE_TOKEN_INSTALACION),
@@ -174,7 +212,7 @@ export type InfoCarga = {
 
 /** pregunta al servidor qué hoja de ruta le toca cargar al dispositivo; falla si la sincronización está deshabilitada o vencida */
 export async function consultarCarga(token: string): Promise<InfoCarga> {
-    return await my.ajax.hojaderuta_traer2({ token_instalacion: token });
+    return await llamarAlServidor<InfoCarga>('hojaderuta_traer2', { token_instalacion: token });
 }
 
 /** la hoja de ruta está cargada en otro dispositivo y todavía no se descargó: cargarla acá obliga a forzar y el otro dispositivo ya no podrá descargarla */
@@ -198,8 +236,8 @@ export function cargarEstructura(periodo: string, panel: number, tarea: number):
 /** carga la hoja de ruta en el dispositivo y lo deja listo para relevar (no descargada y no vaciada) */
 export async function cargarHojaDeRuta(token: string, info: InfoCarga, cargador: CargadorDeEstructura = cargarEstructura): Promise<void> {
     var { periodo, panel, tarea } = info;
-    await my.ajax.dm2_cargar({ periodo, panel, tarea, token_instalacion: token });
-    var hdr: HojaDeRuta = await my.ajax.hdr_json_leer({ periodo, panel, tarea });
+    await llamarAlServidor<unknown>('dm2_cargar', { periodo, panel, tarea, token_instalacion: token });
+    var hdr: HojaDeRuta = await llamarAlServidor<HojaDeRuta>('hdr_json_leer', { periodo, panel, tarea });
     my.setLocalVar(LOCAL_STORAGE_STATE_NAME, hdr);
     var estructura: Estructura = await cargador(periodo, panel, tarea);
     my.setLocalVar(LOCAL_STORAGE_ESTRUCTURA_NAME, estructura);
@@ -209,7 +247,7 @@ export async function cargarHojaDeRuta(token: string, info: InfoCarga, cargador:
 
 /** devuelve al servidor la hoja de ruta del dispositivo; si la descarga se completó queda marcada como descargada */
 export async function descargarHojaDeRuta(token: string): Promise<string> {
-    var mensaje: string = await my.ajax.dm2_descargar({
+    var mensaje: string = await llamarAlServidor<string>('dm2_descargar', {
         token_instalacion: token,
         hoja_de_ruta: my.getLocalVar(LOCAL_STORAGE_STATE_NAME),
         custom_data: false,

@@ -13,7 +13,7 @@ import {
 } from "./dm-navegacion";
 import {
     Aviso, TipoAviso, DispositivoInstalado, InfoCarga, PreparacionInstalacion, PALABRA_PARA_FORZAR,
-    HojaDeRutaCargada, advertenciaDeReinstalacion, descripcionDeHojaDeRuta, dispositivoInstalado, hojaDeRutaCargada, prepararInstalacion, instalarDispositivo, situacionSincronizacion, consultarCarga, cargadaEnOtroDispositivo,
+    HojaDeRutaCargada, advertenciaDeReinstalacion, descripcionDeHojaDeRuta, dispositivoInstalado, hojaDeRutaCargada, prepararInstalacion, instalarDispositivo, situacionSincronizacion, esErrorSinConexion, consultarCarga, cargadaEnOtroDispositivo,
     cargarHojaDeRuta, descargarHojaDeRuta, situacionVaciado, vaciadoRequiereForzar, palabraDeForzarCorrecta, vaciarDispositivo
 } from "./dm-servicio";
 import {consultarSesion, EstadoSesion} from "./instalacion-dm";
@@ -275,7 +275,10 @@ function PantallaSincronizar() {
         } catch (err: unknown) {
             setMensaje({
                 tipo: 'danger',
-                texto: `La sincronización se encuentra deshabilitada o vencida para el encuestador ${dispositivo!.encuestador}. E:${mensajeDeError(err)}`
+                texto: esErrorSinConexion(err) ?
+                    mensajeDeError(err)
+                :
+                    `La sincronización se encuentra deshabilitada o vencida para el encuestador ${dispositivo!.encuestador}. E:${mensajeDeError(err)}`
             });
             setOcupado(false);
             return;

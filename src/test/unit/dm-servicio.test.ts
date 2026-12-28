@@ -18,7 +18,7 @@ var navegacion:DmNavegacion;
 var dm:DmReact;
 var atributoApp:string|null = null;
 var eventos:string[] = [];
-var ventana = {ultimoStore:0, dispatchEvent:(evento:Event)=>{ eventos.push(evento.type); return true; }};
+var ventana = {ultimoStore:0, navigator:{onLine:true}, dispatchEvent:(evento:Event)=>{ eventos.push(evento.type); return true; }};
 
 const ESTRUCTURA:Estructura = estructura([prodAtr(1)]);
 const HDR = {periodo:'a2026m12', panel:1, tarea:1} as unknown as HojaDeRuta;
@@ -369,5 +369,77 @@ describe("DM: instalar, sincronizar y vaciar", function(){
             Assert.ok(!servidor.includes("menuType:'instalacion_actual'"));
             Assert.ok(!servidor.includes("menuType:'demo_dm'"));
         });
+    });
+});
+
+describe("DM: errores cuando el servidor no contesta", function(){
+    this.timeout(20000);
+    var enLinea:boolean = true;
+    before(function(){
+        definirGlobal('myOwn', myFalso);
+        definirGlobal('window', {...ventana, navigator:{get onLine(){ return enLinea; }}});
+        dm = require("../../unlogged/dm-react");
+        servicio = require("../../unlogged/dm-servicio");
+    });
+    after(function(){
+        restaurarGlobales();
+    });
+    beforeEach(function(){
+        limpiarVariables();
+        myFalso.ajax = {};
+        enLinea = true;
+    });
+
+    it("reconoce los errores de conexión del cliente de backend-plus", function(){
+        Assert.ok(servicio.esErrorDeConexion(new Error('404 Cannot POST /dm/dm2_cargar (ProgressEvent)')));
+        Assert.ok(servicio.esErrorDeConexion(new Error('Boxed error [object ProgressEvent]')));
+        Assert.ok(servicio.esErrorDeConexion(new TypeError('Failed to fetch')));
+        [0, 502, 503, 504].forEach(status=>Assert.ok(servicio.esErrorDeConexion({status, message:'x'}), String(status)));
+        Assert.ok(!servicio.esErrorDeConexion(new Error('no autorizado')));
+        Assert.ok(!servicio.esErrorDeConexion({status:403, message:'prohibido'}));
+        Assert.ok(!servicio.esErrorDeConexion(null));
+    });
+    it("reconoce la respuesta del fallback del service worker y nada más", function(){
+        Assert.ok(servicio.esRespuestaDeFallback({ok:false, error:{sinConexion:true, message:'x'}}));
+        Assert.ok(!servicio.esRespuestaDeFallback({ok:false, error:{message:'x'}}));
+        Assert.ok(!servicio.esRespuestaDeFallback({ok:true}));
+        Assert.ok(!servicio.esRespuestaDeFallback(undefined));
+        Assert.ok(!servicio.esRespuestaDeFallback('<html>offline</html>'));
+    });
+    it("llamarAlServidor devuelve lo que contesta el servidor", async function(){
+        myFalso.ajax.dm2_cargar = async parametros=>({recibido:parametros});
+        Assert.deepStrictEqual(await servicio.llamarAlServidor('dm2_cargar', {a:1}), {recibido:{a:1}});
+    });
+    it("un error de conexión sale con el mensaje claro", async function(){
+        myFalso.ajax.dm2_cargar = async ()=>{ throw new Error('404 Cannot POST /dm/dm2_cargar (ProgressEvent)'); };
+        await Assert.rejects(servicio.llamarAlServidor('dm2_cargar', {}), {message:servicio.MENSAJE_SIN_CONEXION});
+    });
+    it("la respuesta del fallback sale con el mensaje claro", async function(){
+        myFalso.ajax.dm2_cargar = async ()=>({ok:false, error:{sinConexion:true, message:'otro texto'}});
+        await Assert.rejects(servicio.llamarAlServidor('dm2_cargar', {}), {message:servicio.MENSAJE_SIN_CONEXION});
+    });
+    it("sin conexión del navegador cualquier falla sale con el mensaje claro", async function(){
+        enLinea = false;
+        myFalso.ajax.dm2_cargar = async ()=>{ throw new Error('algo raro'); };
+        await Assert.rejects(servicio.llamarAlServidor('dm2_cargar', {}), {message:servicio.MENSAJE_SIN_CONEXION});
+    });
+    it("esErrorSinConexion distingue el error de falta de conexión de los demás", async function(){
+        myFalso.ajax.hojaderuta_traer2 = async ()=>{ throw new Error('404 Cannot POST (ProgressEvent)'); };
+        var error:unknown = await servicio.consultarCarga('tk').then(()=>null, (err:unknown)=>err);
+        Assert.ok(servicio.esErrorSinConexion(error));
+        Assert.ok(!servicio.esErrorSinConexion(new Error('sincronizacion deshabilitada')));
+        Assert.ok(!servicio.esErrorSinConexion(null));
+    });
+    it("con conexión un error del servidor pasa sin cambios", async function(){
+        myFalso.ajax.dm2_cargar = async ()=>{ throw new Error('no autorizado'); };
+        await Assert.rejects(servicio.llamarAlServidor('dm2_cargar', {}), {message:'no autorizado'});
+    });
+    it("todo procedimiento que llama dm-servicio tiene su fallback en el service worker", function(){
+        var fuente:string = fs.readFileSync(path.join(RAIZ, "src/unlogged/dm-servicio.ts"), "utf8");
+        var usados:string[] = Array.from(fuente.matchAll(/llamarAlServidor<[^>]+>\('(\w+)'/g)).map(m=>m[1]);
+        Assert.ok(usados.length >= 6, 'procedimientos encontrados: ' + usados.join(','));
+        var servidor:string = fs.readFileSync(path.join(RAIZ, "src/server/server-ipcba.js"), "utf8");
+        var declarados:string[] = Array.from(/PROCEDIMIENTOS_DE_SERVICIO_DM = \[([^\]]*)\]/.exec(servidor)![1].matchAll(/'(\w+)'/g)).map(m=>m[1]);
+        Assert.deepStrictEqual(usados.filter(p=>declarados.indexOf(p) < 0), []);
     });
 });

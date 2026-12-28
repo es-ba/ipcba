@@ -20,7 +20,7 @@ import { AppDePrueba, RAIZ, cargarApp } from "./app-de-prueba";
  * No reemplazan la prueba en un navegador real.
  */
 
-type ListaDeCache = {version:string, appName:string, cache:(string|{src:string})[], defaultFallback:string};
+type ListaDeCache = {version:string, appName:string, cache:(string|{src:string})[], defaultFallback:string, fallbacks:{path:string, fallback:string}[]};
 // excepción de tipado: la aplicación está escrita en JavaScript, acá se declara la parte que usan estos tests
 type ConfigConSkin = {server:{policy?:string}, devel?:{useFileDevelopment?:boolean}, "client-setup":{skin?:string}};
 type AppConServicios = AppDePrueba & {
@@ -294,6 +294,18 @@ describe("DM: caché y funcionamiento sin conexión", function(){
                     Assert.strictEqual(respuesta.status, 200, url);
                 }
                 Assert.deepStrictEqual(sw.red.pedidos, []);
+            });
+            it("sin conexión los procedimientos del DM contestan con el fallback JSON y no con la página offline", async function(){
+                Assert.ok(lista.fallbacks.length >= 6);
+                Assert.ok(urls.indexOf("fallback-ajax") >= 0);
+                var sw = await instalado();
+                sw.red.conexion = false;
+                for(var f of lista.fallbacks){
+                    var respuesta = await silenciar(()=>sw.pedir(f.path));
+                    var json = await respuesta.json() as {ok:boolean, error:{sinConexion:boolean}};
+                    Assert.strictEqual(json.ok, false, f.path);
+                    Assert.strictEqual(json.error.sinConexion, true, f.path);
+                }
             });
             it("sin conexión Material-UI sale del caché igual que en el servidor", async function(){
                 var nombreMui = desarrollo ? "material-ui.development.js" : "material-ui.production.min.js";

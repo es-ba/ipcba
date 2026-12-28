@@ -17,6 +17,9 @@ const APP_DM_VERSION="#26-12-22";
 const dmJsVersionado = (archivo)=>archivo+(archivo.includes('?')?'&':'?')+'v='+APP_DM_VERSION.replace(/^#/, '');
 // íconos de la aplicación: los pide el manifiesto (web-manifest.webmanifest) y tienen que estar en el caché del service worker
 const ICONOS_DM = [32, 48, 64, 72, 192, 512].map(tamano=>({src:`img/logo-dm-${tamano}.png`, sizes:`${tamano}x${tamano}`, type:'image/png'}));
+// procedimientos que usan las pantallas de instalar, sincronizar y vaciar del DM (dm-servicio.ts). Si el servidor no responde, el service worker contesta con
+// una respuesta de error (fallback-ajax) en vez de la página "offline", que el cliente no puede interpretar
+const PROCEDIMIENTOS_DE_SERVICIO_DM = ['instalacion_preparar', 'instalacion_crear', 'hojaderuta_traer2', 'dm2_cargar', 'hdr_json_leer', 'dm2_descargar'];
 class AppIpcba extends backendPlus.AppBackend{
     isAdmin(reqOrContext){
         var be = this;
@@ -507,6 +510,15 @@ class AppIpcba extends backendPlus.AppBackend{
             var htmlMain=be.mainPage({useragent}, false, {skipMenu:true}).toHtmlDoc();
             MiniTools.serveText(htmlMain,'html')(req,res);
         });
+        mainApp.get(baseUrl+'/fallback-ajax', function(req, res, next){
+            MiniTools.serveJson({
+                ok: false,
+                error: {
+                    sinConexion: true,
+                    message: 'No se logró establecer la conexión con el servidor, compruebe su conexión a internet y vuelva a intentarlo.'
+                }
+            })(req, res, next);
+        });
         mainApp.get(baseUrl+'/dm',async function(req,res,_next){
             var {user} = req;
             if(!user){
@@ -530,7 +542,7 @@ class AppIpcba extends backendPlus.AppBackend{
                 .replace("'/*version*/'", JSON.stringify(manifest.version))
                 .replace("'/*appName*/'", JSON.stringify(manifest.appName))
                 .replace(/\[\s*\/\*urlsToCache\*\/\s*\]/, JSON.stringify(manifest.cache))
-                .replace(/\[\s*\/\*fallbacks\*\/\s*\]/, JSON.stringify(manifest.fallback || []))
+                .replace(/\[\s*\/\*fallbacks\*\/\s*\]/, JSON.stringify(manifest.fallbacks || []))
                 .replace("'/*defaultFallback*/'", JSON.stringify(manifest.defaultFallback))
             return swManifest
         }
@@ -718,6 +730,7 @@ class AppIpcba extends backendPlus.AppBackend{
         jsonResult.cache=[
             "dm",
             "offline",
+            "fallback-ajax",
             "lib/index.js",
             "client/menu.js",
             "carga-dm/web-manifest.webmanifest",
@@ -766,6 +779,7 @@ class AppIpcba extends backendPlus.AppBackend{
                 }
             }
         });
+        jsonResult.fallbacks=PROCEDIMIENTOS_DE_SERVICIO_DM.map(procedimiento=>({path:procedimiento, fallback:'fallback-ajax'}));
         jsonResult.defaultFallback="offline";
         return jsonResult
     }
