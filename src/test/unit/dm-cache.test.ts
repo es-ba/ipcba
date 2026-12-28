@@ -201,6 +201,12 @@ describe("DM: caché y funcionamiento sin conexión", function(){
             Assert.strictEqual(respuesta.headers.get("location"), "/login#w=path&path=/dm");
         });
 
+        it("sin usuario /planificacion redirige al login", async function(){
+            var respuesta = await fetch(base + "planificacion", {redirect:"manual", headers:{"x-sin-usuario":"1"}});
+            Assert.strictEqual(respuesta.status, 302);
+            Assert.strictEqual(respuesta.headers.get("location"), "/login");
+        });
+
         describe("lista de recursos", function(){
             it("el service worker del servidor lleva la versión y los recursos de la lista", function(){
                 Assert.ok(codigoSw.includes(JSON.stringify(lista.version)));

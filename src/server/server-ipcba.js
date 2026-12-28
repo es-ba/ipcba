@@ -582,7 +582,7 @@ class AppIpcba extends backendPlus.AppBackend{
             var {user, useragent} = req;
             var {periodo, encuestador} = req.query;
             if(!user){
-                res.redirect(401, baseUrl+`/login`)
+                res.redirect(baseUrl+`/login`)
             }else{
                 await be.inDbClient(req, async function(client){
                     try{
