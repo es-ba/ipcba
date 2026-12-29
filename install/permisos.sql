@@ -248,3 +248,33 @@ grant update on table his.relsup to cvp_administrador;
 grant delete, insert, select, update on table his.tokens to cvp_administrador;
 grant insert, select, update on table his.tokens to cvp_recepcionista;
 grant update on table ipcba.usuarios to cvp_usuarios;
+-------------------Funciones del esquema comun---
+REVOKE ALL ON FUNCTION comun.maxlen_fin(boolean) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_fin(boolean) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_fin(date) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_fin(date) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_fin(double precision) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_fin(double precision) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_fin(integer) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_fin(integer) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_fin(text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_fin(text) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_unir(boolean, boolean) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_unir(boolean, boolean) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_unir(date, date) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_unir(date, date) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_unir(double precision, double precision) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_unir(double precision, double precision) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_unir(integer, integer) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_unir(integer, integer) FROM cvpowner;
+
+REVOKE ALL ON FUNCTION comun.maxlen_unir(text, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION comun.maxlen_unir(text, text) FROM cvpowner;
