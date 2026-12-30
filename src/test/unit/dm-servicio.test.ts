@@ -159,10 +159,11 @@ describe("DM: instalar, sincronizar y vaciar", function(){
         });
         it("las advertencias se muestran todas, en orden, se puede instalar y no dice que está todo bien", function(){
             var persona = {nombre_encuestador:'Ana', apellido_encuestador:'Paz', ipad:'ipad3'};
-            var preparacion = servicio.interpretarPreparacion({tiene_ipad_sin_descargar:[persona], tiene_otro_ipad:[persona], supera_tolerancia:false, supera_advertencia:true});
+            var preparacion = servicio.interpretarPreparacion({tiene_ipad_sin_descargar:[{...persona, periodo:'a2026m11', panel:3, tarea:7}], tiene_otro_ipad:[persona], supera_tolerancia:false, supera_advertencia:true});
             Assert.strictEqual(preparacion.puedeInstalar, true);
-            Assert.deepStrictEqual(preparacion.avisos.map(aviso=>aviso.tipo), ['danger', 'warning', 'warning']);
+            Assert.deepStrictEqual(preparacion.avisos.map(aviso=>aviso.tipo), ['warning', 'warning', 'warning'], 'la hoja sin descargar en otro lado es informativa: lo que se pierde en este dispositivo lo frena el forzar local');
             Assert.ok(preparacion.avisos[0].texto.includes('Ana Paz') && preparacion.avisos[0].texto.includes('ipad3'));
+            Assert.ok(preparacion.avisos[0].texto.includes('(período a2026m11, panel 3, tarea 7)'), preparacion.avisos[0].texto);
         });
         it("prepara la instalación con la fecha del dispositivo", async function(){
             var recibido:Parametros|null = null;

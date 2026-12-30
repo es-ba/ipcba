@@ -68,9 +68,11 @@ export type Aviso = { tipo: TipoAviso, texto: string };
 /* INSTALAR */
 
 type EncuestadorConIpad = { nombre_encuestador: string, apellido_encuestador: string, ipad: string };
+/** la hoja de ruta que quedó cargada y sin descargar en ese dispositivo */
+type EncuestadorConHoja = EncuestadorConIpad & { periodo: string, panel: string | number, tarea: string | number };
 
 export type ResultadoPreparar = {
-    tiene_ipad_sin_descargar: EncuestadorConIpad[],
+    tiene_ipad_sin_descargar: EncuestadorConHoja[],
     tiene_otro_ipad: EncuestadorConIpad[],
     supera_tolerancia: boolean,
     supera_advertencia: boolean,
@@ -92,12 +94,13 @@ export type InstalacionCreada = {
 export function interpretarPreparacion(resultado: ResultadoPreparar): PreparacionInstalacion {
     var avisos: Aviso[] = [];
     var sinAdvertencias: boolean = true;
-    var ipadSinDescargar: EncuestadorConIpad | undefined = resultado.tiene_ipad_sin_descargar[0];
+    var ipadSinDescargar: EncuestadorConHoja | undefined = resultado.tiene_ipad_sin_descargar[0];
     if (ipadSinDescargar) {
         sinAdvertencias = false;
         avisos.push({
-            tipo: 'danger',
-            texto: `El encuestador ${ipadSinDescargar.nombre_encuestador} ${ipadSinDescargar.apellido_encuestador} tiene el dispositivo ${ipadSinDescargar.ipad} sin descargar, se perderán los datos del dispositivo!`
+            // instalar no toca la hoja de ruta del servidor: lo que se perdería en este dispositivo ya lo frena la pantalla (forzar); esto es informativo
+            tipo: 'warning',
+            texto: `El encuestador ${ipadSinDescargar.nombre_encuestador} ${ipadSinDescargar.apellido_encuestador} tiene la hoja de ruta (período ${ipadSinDescargar.periodo}, panel ${ipadSinDescargar.panel}, tarea ${ipadSinDescargar.tarea}) sin descargar en el dispositivo ${ipadSinDescargar.ipad}. Descárguela desde ese dispositivo antes de cargarla en otro: después ya no se podrá descargar.`
         });
     }
     var ipadAnterior: EncuestadorConIpad | undefined = resultado.tiene_otro_ipad[0];
