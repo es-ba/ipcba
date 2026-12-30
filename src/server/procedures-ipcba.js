@@ -1283,7 +1283,7 @@ ProceduresIpcba = [
         ).fetchAll();
         result.tiene_otro_ipad = tiene_otro_ipad.rows;
         var tiene_ipad_sin_descargar = await context.client.query(
-          `select rt.panel, rt.tarea, rt.cargado, p.nombre as nombre_encuestador,
+          `select rt.periodo, rt.panel, rt.tarea, rt.cargado, p.nombre as nombre_encuestador,
                             p.apellido as apellido_encuestador, i.ipad
                         from reltar rt
                             join instalaciones i using (id_instalacion)

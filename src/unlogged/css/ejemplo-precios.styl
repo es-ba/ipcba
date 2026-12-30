@@ -23,6 +23,36 @@ ancho_tipo_precio = 8%
 [my_w="relevamiento"]:has(main)
   max-width: 1024px
   
+// zonas donde el skin pisa lo propio: la raíz y lo que se abre fuera de ella, directo en el body (menúes de opciones y diálogos)
+zonas(raiz)
+  return raiz ('body:has(' + raiz + ') .dropdown-menu-container') ('body:has(' + raiz + ') .modal-dialog')
+
+// el skin fuerza su fuente en todo; el relevamiento y el DM conservan la de siempre (Arial)
+fuente_de_siempre()
+  font-family Arial, Helvetica, sans-serif !important
+
+for zona in zonas('[my_w="relevamiento"]')
+  {zona} *
+    fuente_de_siempre()
+  // el skin da a todo elemento con atributo color espaciado de letras y más relleno: los botones (por ejemplo "obs") quedan como antes del skin nuevo (relleno de bootstrap, mayúsculas)
+  {zona} button[color]
+    letter-spacing normal
+    font-weight 400
+    // el skin recorta la caja del texto (text-box) y pone padding-block en em con un selector con #id: se pide lo de bootstrap (.btn) con !important
+    text-box normal
+    padding .375rem .75rem !important
+    border-radius 3px
+    box-shadow none
+
+for zona in zonas('.sin-skin')
+  {zona} *
+    fuente_de_siempre()
+
+// el DM (sin-skin) no recibe las reglas del skin: los botones del formulario conservan las mayúsculas de siempre
+.sin-skin .informante-visita button[color],
+.sin-skin .alert-dialog-blanqueos button[color]
+  text-transform uppercase
+
 body
   overscroll-behavior contain
   margin 0px
@@ -193,9 +223,6 @@ body
         text-align left
       span.special-right
         justify-content right
-.flecha-volver-hdr
-  width 60px
-
 main
   padding 75px 0
 

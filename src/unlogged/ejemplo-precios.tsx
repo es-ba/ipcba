@@ -252,8 +252,9 @@ export const Button = (props:{
     const {...other} = props;
     const variant = props.variant || 'contained';
     const color = props.color || 'light';
-    // el skin dibuja distinto los botones con atributo outline=true (borde y texto de color, sin relleno)
-    const atributoOutline = variant=='outline'?{outline:'true'}:{};
+    // el skin dibuja distinto los botones con atributo outline=true (borde y texto de color, sin relleno):
+    // sólo el neutro (cancelar), los de color de las pantallas de relevamiento siguen rellenos
+    const atributoOutline = variant=='outline' && color=='secondary'?{outline:'true'}:{};
     return <button 
         {...other}
         {...atributoOutline}
@@ -2087,6 +2088,7 @@ function FormularioVisitaWrapper(props:{relVisPk: RelVisPk}){
                     <IconButton
                         color="inherit"
                         aria-label="open drawer"
+                        style={ICON_BUTTON_V4_STYLE}
                         onClick={handleDrawerOpen}
                     >
                         <MenuIcon/>
@@ -2144,9 +2146,9 @@ function FormularioVisitaWrapper(props:{relVisPk: RelVisPk}){
                 padding: "8px 8px",
                 justifyContent: "flex-end",
             }}>
-                <IconButton onClick={handleDrawerToggle}><MenuIcon /></IconButton>
+                <IconButton style={ICON_BUTTON_V4_STYLE} onClick={handleDrawerToggle}><MenuIcon /></IconButton>
             </div>
-            <List>
+            <List style={LISTA_DRAWER_STYLE}>
                 <ListItem className="flecha-volver-hdr" onClick={()=>
                     dispatch(dispatchers.UNSET_FORMULARIO_ACTUAL({}))
                 }>
@@ -2162,16 +2164,6 @@ function FormularioVisitaWrapper(props:{relVisPk: RelVisPk}){
                         <ListItemText primary={estructura.formularios[relVis.formulario].nombreformulario} />
                     </ListItem>
                 ))}
-                <Divider/>
-                {SECCIONES_MENU_DM.map((seccion:EntradaMenuDm[], i:number)=><React.Fragment key={i}>
-                    {i>0?<Divider/>:null}
-                    {seccion.filter(({pantalla})=>pantalla!='hoja-de-ruta').map(({pantalla, icono:Icono})=>
-                        <ListItem key={pantalla} onClick={()=>irAPantalla(pantalla)}>
-                            <ListItemIcon><Icono/></ListItemIcon>
-                            <ListItemText primary={TITULOS_DE_PANTALLA[pantalla]} />
-                        </ListItem>
-                    )}
-                </React.Fragment>)}
             </List>
         </Drawer>
     </>
@@ -2377,6 +2369,23 @@ const TABLE_ROOT_STYLE:React.CSSProperties = {
 
 const TOOLBAR_BUTTONS_STYLE:React.CSSProperties = {
     marginLeft: 'auto',
+};
+
+/** MUI 5 achicó el relleno del IconButton de 12px a 8px: en la barra del formulario y su drawer se mantiene el de siempre */
+const ICON_BUTTON_V4_STYLE:React.CSSProperties = {padding:12};
+
+/** la lista es un dropdown-menu de bootstrap (absoluto, con margen y borde): dentro del drawer tiene que ocupar todo el ancho */
+const LISTA_DRAWER_STYLE:React.CSSProperties = {
+    // el List trae display:unset (inline para un ul): estático dejaría de ser un bloque y el relleno vertical no se aplicaría
+    display: "block",
+    position: "static",
+    float: "none",
+    width: "100%",
+    margin: 0,
+    // sin línea visible pero con el mismo 1px de borde que tenía
+    border: "1px solid transparent",
+    borderRadius: 0,
+    boxShadow: "none",
 };
 
 type EntradaMenuDm = {pantalla:PantallaDm, icono:()=>JSX.Element};
