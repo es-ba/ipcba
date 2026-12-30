@@ -17,5 +17,6 @@ select ccc.enance_table('ccc.prodperagr', 'producto,perfil,agrupacion');
 select ccc.enance_table('ccc.productos_ccc', 'producto');
 select ccc.enance_table('cvp.calculos', 'periodo,calculo');
 select ccc.enance_table('ipcba.usuarios', 'usu_usu');
+select ccc.enance_table('ccc.hogpargru','hogar,parametro,agrupacion,grupo');
 
 set search_path = cvp, public;
