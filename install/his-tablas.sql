@@ -16,6 +16,10 @@ alter table his.relvis alter column "tarea" set not null;
 alter table his.relvis alter column "visita" set not null;
 alter table his.relvis alter column "ultimavisita" set not null;
 alter table his.relvis alter column "preciosgenerados" set not null;
+ALTER TABLE his.relvis ALTER COLUMN preciosgenerados SET DEFAULT false;
+ALTER TABLE his.relvis ALTER COLUMN ultimavisita SET DEFAULT 1;
+ALTER TABLE his.relvis ALTER COLUMN verificado_rec SET DEFAULT 'N'::character varying;
+ALTER TABLE his.relvis ALTER COLUMN visita SET DEFAULT 1;
 grant select on table his.relvis to cvp_administrador;
 
 drop table if exists his.relpre;
@@ -26,6 +30,8 @@ alter table his.relpre alter column "observacion" set not null;
 alter table his.relpre alter column "informante" set not null;
 alter table his.relpre alter column "formulario" set not null;
 alter table his.relpre alter column "visita" set not null;
+ALTER TABLE his.relpre ALTER COLUMN "esvisiblecomentarioendm" SET DEFAULT false;
+ALTER TABLE his.relpre ALTER COLUMN "visita" SET DEFAULT 1;
 grant select on table his.relpre to cvp_administrador;
 
 drop table if exists his.relatr;
@@ -36,6 +42,7 @@ alter table his.relatr alter column "observacion" set not null;
 alter table his.relatr alter column "informante" set not null;
 alter table his.relatr alter column "atributo" set not null;
 alter table his.relatr alter column "visita" set not null;
+ALTER TABLE his.relatr ALTER COLUMN "visita" SET DEFAULT 1;
 grant select on table his.relatr to cvp_administrador;
 
 drop table if exists his.novobs;
@@ -45,6 +52,7 @@ alter table his.novobs alter column "calculo" set not null;
 alter table his.novobs alter column "producto" set not null;
 alter table his.novobs alter column "informante" set not null;
 alter table his.novobs alter column "observacion" set not null;
+alter table his.novobs alter column "revisar_recep" SET DEFAULT false;
 grant select on table his.novobs to cvp_administrador;
 
 drop table if exists his.novprod;
@@ -63,6 +71,8 @@ alter table his.novpre alter column "observacion" set not null;
 alter table his.novpre alter column "informante" set not null;
 alter table his.novpre alter column "visita" set not null;
 alter table his.novpre alter column "confirma" set not null;
+ALTER TABLE his.novpre ALTER COLUMN "revisar_recep" SET DEFAULT false;
+ALTER TABLE his.novpre ALTER COLUMN "visita" SET DEFAULT 1;
 grant select on table his.novpre to cvp_administrador;
 
 drop table if exists his.relsup;
